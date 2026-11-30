@@ -1,44 +1,40 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74AC5606A31C
-	for <linux-erofs@archiver.kernel.org>; Mon, 30 Nov 2026 02:22:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 728B7606A32A
+	for <linux-erofs@archiver.kernel.org>; Mon, 30 Nov 2026 08:00:17 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=deepseek.com header.i=@deepseek.com header.a=rsa-sha256 header.s=default header.b=KR1ogtgT
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jd77r0LWjz2y1Y;
-	Mon, 30 Nov 2026 13:22:00 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=156.147.23.51
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796005319;
-	cv=none; b=jJH6a46Ttaj0CmHJ4ox1iZajgCrVhMADqfV19rIEoVkYgiiW+l0UPrW56ZTErWbyllzatiwyBoi3BEDDCrd7ApZ0pEA+ygqFA9cVkNz/WGzvQynIh7k2btYLjbGtNWjjitUPHQZM3eOrdDVumiWDIMjOGYVpChGopW98mr368xbKjYuJufLor5xhj70M9w+6K2yqijuwNDm5/IyfgC5+EPeJ5DXAJcJwi3H3eK7Yr2EhhHNnIowt7y2iphUglV2sckgQBETEt2M5VimNwx+XTLJ5oAeUVLIs1nTv0msD8eevyM6AuMMOAHZb+ytJuVLCasBSk6clKptL8VdnXKyhJA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jdGf80br1z2xL5;
+	Mon, 30 Nov 2026 19:00:16 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=47.88.81.143
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796025615;
+	cv=none; b=XHy58D4UmxYVVhQ2t8OmAe+tkYbw7+/8ztkUIq/77bI0qNpTu2aGlWO943BmP+INd2MHt/U3f2xO6I+x+E3/XU71q5l+kVSkzJ2m9cep0O+fOqlEGkRiWEKlwrgPUWdmEOjVK9YsZvolcuB8Wux3wbfYjhhx9PpMMRLc1lOFVuxhq2ivyEFj4zqMEwN87mA0AlrIaahr9WMjreFEPxZmzitbskJNVVk7qa0Qa6GjUYVeU/CDTI4KqU7AcTXFYx/WoZkpWMWjfKwSnbW0QtRzqW3ga0vQ+cGxjgElPul6bfJ4az4zMd1GwALgc0v0w4/hZNwdNUoakmR/pw6eOQcYOQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796005319; c=relaxed/relaxed;
-	bh=pwyN2kFQSmMeKmw3yhSOogjdCnhW2ypMoGGdCKyIwsU=;
-	h=From:To:Cc:Subject:Date:Message-Id:MIME-Version; b=LpcWeygNbCOGO0Y1EDKz5qc+EwTDP6dk1JlfdrhxYADOyuNtjpQ8tfsiTloqtI4d5/S5NYGT1hsnQeUmLsVKjnhFWeVWPwc4wibXHPOwF0Q/imswd6piWT3tnbFY1thSQa/5A3ojawfk3cvdpheFzkmPvKzpTx6wuPupbrQfSUJUSKWakZ+Cdyh0AgJ/OIz0gaOSTltLQ0ASHIl0WUnS1iHZIIm1FDcpG0Jktw2xWpqrHHLSO6n5OceQaoctcC0IJkRycVVeTtpYTB2b/vidoKX8kT9dVrHcpMbbmp0PYrHUvDH9ePPrlzHJ7GPa2+YPLzZPxOEqRdE0KVPGz+7dyg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=lge.com; spf=pass (client-ip=156.147.23.51; helo=lgeamrelo11.lge.com; envelope-from=seula2.lee@lge.com; receiver=lists.ozlabs.org) smtp.mailfrom=lge.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=lge.com
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=lge.com (client-ip=156.147.23.51; helo=lgeamrelo11.lge.com; envelope-from=seula2.lee@lge.com; receiver=lists.ozlabs.org)
-X-Greylist: delayed 1797 seconds by postgrey-1.37 at boromir; Mon, 30 Nov 2026 13:21:58 AEDT
-Received: from lgeamrelo11.lge.com (lgeamrelo11.lge.com [156.147.23.51])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	t=1796025615; c=relaxed/relaxed;
+	bh=K4wwH3Okr0kUt7QKVt9dCMuPwywHPZB8oOe4LxusIHQ=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=LHPGGodmBUDh02oEvgJcB5nQIL6u53SScEo3veAnO3bZLfmzpBjYdDjt3RgWTrXn9eywo5aIueOWMaxp2zuSGw8qnFA2LngTv3DGSRf0RuW0Whzz84y9L5EqHdS4NJ8JBrn+rbo2UNYK1jIqDup4gVyEQCMg1Ml9AaMRXrMvwWRHm4QYMjGoEFLHdAIH/DvfbX5xmzegfus6TA9XFzs46jNYiwJHdnav/E00tWMEhZzpWXFCAteDnECVszeGbSqQhUmypfhwoHu+YhF8bNhkeL07ARQafd+Xqb2tI1WuvY04Ih4csgd4il444ihtdF0YpgPY94oq4qPgo2Qjfl3nWA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=deepseek.com; dkim=pass (1024-bit key; unprotected) header.d=deepseek.com header.i=@deepseek.com header.a=rsa-sha256 header.s=default header.b=KR1ogtgT; dkim-atps=neutral; spf=pass (client-ip=47.88.81.143; helo=mail-m81143.netease.com; envelope-from=sereno.xu@deepseek.com; receiver=lists.ozlabs.org) smtp.mailfrom=deepseek.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=deepseek.com
+Authentication-Results: lists.ozlabs.org;
+	dkim=pass (1024-bit key; unprotected) header.d=deepseek.com header.i=@deepseek.com header.a=rsa-sha256 header.s=default header.b=KR1ogtgT;
+	dkim-atps=neutral
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=deepseek.com (client-ip=47.88.81.143; helo=mail-m81143.netease.com; envelope-from=sereno.xu@deepseek.com; receiver=lists.ozlabs.org)
+X-Greylist: delayed 306 seconds by postgrey-1.37 at boromir; Mon, 30 Nov 2026 19:00:11 AEDT
+Received: from mail-m81143.netease.com (mail-m81143.netease.com [47.88.81.143])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jd77p3mcvz2xRv
-	for <linux-erofs@lists.ozlabs.org>; Mon, 30 Nov 2026 13:21:58 +1100 (AEDT)
-Received: from unknown (HELO lgeamrelo04.lge.com) (156.147.1.127)
-	by 156.147.23.51 with ESMTP; 30 Nov 2026 10:51:56 +0900
-X-Original-SENDERIP: 156.147.1.127
-X-Original-MAILFROM: seula2.lee@lge.com
-Received: from unknown (HELO aotp..) (10.157.70.65)
-	by 156.147.1.127 with ESMTP; 30 Nov 2026 10:51:56 +0900
-X-Original-SENDERIP: 10.157.70.65
-X-Original-MAILFROM: seula2.lee@lge.com
-From: Seula Lee <seula2.lee@lge.com>
-To: linux-erofs@lists.ozlabs.org
-Cc: Gao Xiang <hsiangkao@linux.alibaba.com>,
-	seula2.lee@lge.com
-Subject: [PATCH] erofs-utils: lib: keep existing packed data on incremental builds
-Date: Mon, 30 Nov 2026 10:51:53 +0900
-Message-Id: <20261130015153.1063115-1-seula2.lee@lge.com>
-X-Mailer: git-send-email 2.34.1
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdGf35wMBz2xH7
+	for <linux-erofs@lists.ozlabs.org>; Mon, 30 Nov 2026 19:00:10 +1100 (AEDT)
+Received: from [192.168.18.44] (unknown [115.199.251.241])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 567b2dab2;
+	Mon, 30 Nov 2026 15:54:52 +0800 (GMT+08:00)
+Message-ID: <5539e991-43e1-4129-9334-096b97cf67da@deepseek.com>
+Date: Mon, 30 Nov 2026 15:54:46 +0800
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -50,114 +46,260 @@ List-Subscribe: <mailto:linux-erofs+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 10/10] erofs-utils: mkfs: support file deltas in
+ manifests
+To: Gao Xiang <xiang.gao@docker.com>, linux-erofs@lists.ozlabs.org
+Cc: Yifan Zhao <stopire@gmail.com>
+References: <20261126120221.4384-1-xiang.gao@docker.com>
+ <20261127040427.99710-1-xiang.gao@docker.com>
+ <20261127040427.99710-4-xiang.gao@docker.com>
+From: "wy.xu" <sereno.xu@deepseek.com>
+In-Reply-To: <20261127040427.99710-4-xiang.gao@docker.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-HM-Tid: 0aa22b73175a03a3kunmc73a6f19c9f03e
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGUxLVkNMQ05CHxlJQ0xPS1YVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlKSk5VSkJCVUlOSlVJT0pZV1kWGg8SFR0UWUFZT0tIVU
+	pLSUJNS0pVSktLVUtZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=KR1ogtgT4U7Mn8x7Xy/BilSDe6TOe19eMdVj5GExzHXn/cYOKtKmUAJk+guwGzyJyWHs8gAkj8XQXv7pl7a9PH9RLIJda9UpvKzNJHoHCvEABD1JuDA4vFgH2PsIDfCKpesoO7954staffJcbY9McCdMT2mXqgy6zTKv5wrAjUQ=; c=relaxed/relaxed; s=default; d=deepseek.com; v=1;
+	bh=K4wwH3Okr0kUt7QKVt9dCMuPwywHPZB8oOe4LxusIHQ=;
+	h=date:mime-version:subject:message-id:from;
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On incremental builds, erofs_packedfile_init() reserves the range of
-the old packed inode in the temporary packed file, but only blocks
-read back for fragment deduplication are written to it, and the rest
-is left as a hole.  erofs_flush_packed_inode() then builds the new
-packed inode from the whole file, so existing fragments become zeroes:
 
-$ mkfs.erofs -zlz4 -Efragments img.erofs dir1
-$ mkfs.erofs -zlz4 -Efragments --incremental=data img.erofs dir2
-$ fsck.erofs --extract=out img.erofs && cmp dir1/a1 out/a1
-dir1/a1 out/a1 differ: byte 1, line 1
+在 2026/11/27 12:04, Gao Xiang 写道:
+>   static int erofs_manifest_parse_record(struct erofs_importer *im,
+> -				 struct erofs_inode *root, char *line)
+> +		struct erofs_inode *root,
+> +		char *line)
+>   {
+> -	char *fields[2], *token, *path;
+> -	int i, ret;
+> +	char *fields[3], *token, *imagepath, *srcpath;
+> +	unsigned int nr = 0;
+> +	bool dm_snap = false;
+> +	int ret;
+>   
+> -	for (i = 0; i < ARRAY_SIZE(fields); ++i) {
+> -		do {
+> -			token = strsep(&line, " ");
+> -		} while (token && !*token);
+> -		if (!token)
+> +	while ((token = strsep(&line, " "))) {
+> +		if (!*token)
+> +			continue;
+> +		if (nr == ARRAY_SIZE(fields))
+>   			return -EINVAL;
+> -		fields[i] = token;
+> +		fields[nr++] = token;
+>   	}
+> -	while ((token = strsep(&line, " ")))
+> -		if (*token)
+> -			return -EINVAL;
+> +	if (!nr)
+> +		return -EINVAL;
+> +	if (!strncmp(fields[0], "DIFF[", 5)) {
+> +		size_t len = strlen(fields[0]);
+>   
+> -	if (erofs_manifest_decode(fields[0]) || *fields[0] != '/' ||
+> -	    erofs_manifest_decode(fields[1]))
+> +		if (len <= 6 || fields[0][len - 1] != ']' || nr != 3)
+> +			return -EINVAL;
+> +		fields[0][len - 1] = '\0';
+> +		if (strcmp(fields[0] + 5, "DM_SNAP"))
+> +			return -EOPNOTSUPP;
+> +		dm_snap = true;
+> +	}
+> +	if (nr != (dm_snap ? 3 : 2))
+>   		return -EINVAL;
+> -	if (asprintf(&path, "%s/%s", im->params->source, fields[1]) < 0)
+> +	imagepath = fields[dm_snap ? 1 : 0];
+> +	token = fields[dm_snap ? 2 : 1];
 
-Using `--xattr-prefix` or `--zD` without `-Efragments` also triggers
-the issue.
+Can we get a more meaningful name here instead of "token"?
 
-Write the whole old packed inode to the temporary file first.
 
-Fixes: f511cfbbc0da ("erofs-utils: introduce fragment cache")
-Signed-off-by: Seula Lee <seula2.lee@lge.com>
----
- lib/fragments.c | 52 +++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
+> +	if (erofs_manifest_decode(imagepath) || *imagepath != '/' ||
+> +	    erofs_manifest_decode(token))
+> +		return -EINVAL;
+> +	if (asprintf(&srcpath, "%s/%s", im->params->source, token) < 0)
+>   		return -ENOMEM;
+> -	ret = erofs_manifest_load_local(im, root, fields[0], path);
+> -	free(path);
+> +	ret = erofs_manifest_load_local(im, root,
+> +				       imagepath, srcpath, dm_snap);
+> +	free(srcpath);
+>   	return ret;
+>   }
+>   
+> -/* The importer has not taken ownership of the tree on a parse error. */
+> +/* The importer has not taken ownership of a new tree on a load error. */
+>   static void erofs_manifest_drop_children(struct erofs_inode *dir)
+>   {
+>   	struct erofs_dentry *d, *next;
+> @@ -253,18 +308,26 @@ static void erofs_manifest_drop_children(struct erofs_inode *dir)
+>   
+>   int erofs_manifest_load(struct erofs_importer *im, FILE *fp)
+>   {
+> -	struct erofs_inode *root;
+> +	struct erofs_inode *root = im->root;
+> +	bool newroot = !root;
 
-diff --git a/lib/fragments.c b/lib/fragments.c
-index 9f83afe..69a57c7 100644
---- a/lib/fragments.c
-+++ b/lib/fragments.c
-@@ -382,11 +382,56 @@ int erofs_fragment_commit(struct erofs_inode *inode, u32 tofh)
- 	return 0;
- }
- 
-+static int erofs_packedfile_preload_all(struct erofs_sb_info *sbi)
+It seems that im->root is always non-NULL.
+
+
+> @@ -976,10 +977,14 @@ static int mkfs_parse_sources(int argc, char *argv[], int optind)
+>   {
+>   	erofs_os_stat_t st;
+>   	int err, fd;
+> -	char *s;
+> +	char *s, *datadir = NULL;
+>   
+> +	if (manifest_file) {
+> +		datadir = argv[--argc];
+> +		if (optind == argc)
+> +			goto out_datadir;
+> +	}
+
+
+Can we simplify the logic a bit here? somethig like:
+
+
+```
+
+-static int mkfs_parse_sources(int argc, char *argv[], int optind)
++static int mkfs_parse_rebuild_sources(int argc, char *argv[])
 +{
-+	struct erofs_packed_inode *epi = sbi->packedinode;
-+	struct erofs_inode pi = {
-+		.sbi = sbi,
-+		.nid = sbi->packed_nid,
-+	};
-+	unsigned int bsz = erofs_blksiz(sbi);
-+	struct erofs_vfile vf;
-+	erofs_off_t pos, len;
-+	char *buf;
-+	ssize_t ret;
++    for (i = 0; i < argc; ++i) {
 +
-+	ret = erofs_read_inode_from_disk(&pi);
-+	if (ret)
-+		return ret;
-+	ret = erofs_iopen(&vf, &pi);
-+	if (ret)
-+		return ret;
-+
-+	buf = malloc(EROFS_FRAGMENT_INMEM_SZ_MAX);
-+	if (!buf)
-+		return -ENOMEM;
-+	for (pos = 0; pos < pi.i_size; pos += len) {
-+		len = min_t(erofs_off_t, pi.i_size - pos,
-+			    EROFS_FRAGMENT_INMEM_SZ_MAX);
-+		ret = erofs_pread(&vf, buf, len, pos);
-+		if (ret)
-+			break;
-+		ret = __erofs_io_pwrite(epi->fd, buf, len, pos);
-+		if (ret != len) {
-+			ret = ret < 0 ? ret : -EIO;
-+			break;
-+		}
-+		ret = 0;
-+	}
-+	free(buf);
-+	if (ret)
-+		return ret;
-+	for (pos = 0; pos < pi.i_size; pos += bsz)
-+		__erofs_set_bit(erofs_blknr(sbi, pos), epi->uptodate);
-+	return 0;
++        err = erofs_dev_open(src, argv[i], O_RDONLY);
+
+            ...
+
 +}
 +
- int erofs_flush_packed_inode(struct erofs_importer *im)
- {
- 	struct erofs_sb_info *sbi = im->sbi;
- 	struct erofs_packed_inode *epi = sbi->packedinode;
- 	struct erofs_inode *inode;
-+	int err;
- 
- 	if (!epi || !erofs_sb_has_fragments(sbi))
- 		return 0;
-@@ -394,6 +439,13 @@ int erofs_flush_packed_inode(struct erofs_importer *im)
- 	if (!epi->pos)
- 		return 0;
- 
-+	/* the base image has a packed inode: keep its data in the new one */
-+	if (epi->uptodate) {
-+		err = erofs_packedfile_preload_all(sbi);
-+		if (err)
-+			return err;
-+	}
++static int mkfs_parse_manifest_sources(int argc, char *argv[])
++{
++    const char *datadir = argv[argc - 1];
++    erofs_os_stat_t st;
 +
- 	erofs_update_progressinfo("Processing packed data ...");
- 	inode = erofs_mkfs_build_special_from_fd(im, epi->fd,
- 						 EROFS_PACKED_INODE);
++    if (erofs_os_stat(datadir, &st))
++        return -errno;
++    if (!S_ISDIR(st.st_mode))
++        return -ENOTDIR;
++    cfg.c_src_path = erofs_os_realpath(datadir, NULL);
++    if (!cfg.c_src_path)
++        return -errno;
++    if (argc == 1)
++        return 0;
++    return mkfs_parse_rebuild_sources(argc - 1, argv);
++}
++
++static int mkfs_parse_sources(int argc, char *argv[])
+  {
++
++    if (manifest_file)
++        return mkfs_parse_manifest_sources(argc, argv);
 
-base-commit: 7e52cbffa83fbe9eb10bbf110cb12d503a048081
--- 
-2.53.0
+-    if (manifest_file) {
+-        datadir = argv[--argc];
+-        if (optind == argc)
+-            goto out_datadir;
+-    }
+      switch (source_mode) {
+      case EROFS_MKFS_SOURCE_LOCALDIR:
+-        err = erofs_os_lstat((s = argv[optind++]), &st);
+-        if (err) {
++        if (erofs_os_lstat(s, &st)) {
+              erofs_err("failed to stat %s: %s", s,
+                    erofs_strerror(-errno));
+              return -ENOENT;
+          }
+-        if (S_ISDIR(st.st_mode)) {
+-            if (datadir)
+-                return -EINVAL;
+-            cfg.c_src_path = erofs_os_realpath(s, NULL);
+-            if (!cfg.c_src_path) {
+-                erofs_err("failed to parse source directory: %s",
+-                      erofs_strerror(-errno));
+-                return -ENOENT;
+-            }
+-            erofs_set_fs_root(cfg.c_src_path);
+-        } else {
+-            cfg.c_src_path = strdup(s);
+-            if (!cfg.c_src_path)
+-                return -ENOMEM;
+-            source_mode = EROFS_MKFS_SOURCE_REBUILD;
++        if (!S_ISDIR(st.st_mode))
++            return mkfs_parse_rebuild_sources(argc, argv);
++
++        cfg.c_src_path = erofs_os_realpath(s, NULL);
++        if (!cfg.c_src_path) {
++            erofs_err("failed to parse source directory: %s",
++                  erofs_strerror(-errno));
++            return -ENOENT;
+          }
++        erofs_set_fs_root(cfg.c_src_path);
+          break;
+...
+
+-    if (source_mode == EROFS_MKFS_SOURCE_REBUILD) {
+-        char *srcpath = cfg.c_src_path;
+-        struct erofs_sb_info *src;
+-
+-        do {
+-            src = calloc(1, sizeof(struct erofs_sb_info));
+-            if (!src) {
+-                erofs_rebuild_cleanup();
+-                return -ENOMEM;
+-            }
+-
+-            err = erofs_dev_open(src, srcpath, O_RDONLY);
+-            if (err) {
+-                free(src);
+-                erofs_rebuild_cleanup();
+-                return err;
+-            }
+-
+-            /* extra device index starts from 1 */
+-            src->dev = ++rebuild_src_count;
+-            list_add(&src->list, &rebuild_src_list);
+-        } while (optind < argc && (srcpath = argv[optind++]));
+-    } else if (optind < argc) {
+-        erofs_err("unexpected argument: %s\n", argv[optind]);
++    if (argc > 1) {
++        erofs_err("unexpected argument: %s\n", argv[1]);
+          return -EINVAL;
+      }
+-out_datadir:
+-    if (datadir) {
+-        if (erofs_os_stat(datadir, &st))
+-            return -errno;
+-        if (!S_ISDIR(st.st_mode))
+-            return -ENOTDIR;
+-        s = erofs_os_realpath(datadir, NULL);
+-        if (!s)
+-            return -errno;
+-        free(cfg.c_src_path);
+-        cfg.c_src_path = s;
+-    }
+      return 0;
+  }
+
+```
+
+
+Thansk,
+
+Wenyuan
 
 
