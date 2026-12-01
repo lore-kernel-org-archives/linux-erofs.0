@@ -2,53 +2,45 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA28C606A31A
-	for <linux-erofs@archiver.kernel.org>; Tue,  1 Dec 2026 01:55:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82BA6606A325
+	for <linux-erofs@archiver.kernel.org>; Tue,  1 Dec 2026 02:58:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=unisoc.com header.i=@unisoc.com header.a=rsa-sha256 header.s=default header.b=hCkRpE/k
+	dkim=pass (1024-bit key, unprotected) header.d=deepseek.com header.i=@deepseek.com header.a=rsa-sha256 header.s=default header.b=awaqNiM4
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jdkVT4Cxsz2xGg;
-	Tue, 01 Dec 2026 12:55:13 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=222.66.158.135
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796090113;
-	cv=none; b=CAYsOQx6laBs7J9+wGcPMuxpWHDnOcLv8tmsvnUwu7SC6SwnnZJUaY3h02RxMAqZz1hWBJ9cKW34bGw4BQUlbjhEJ9C+xOSeU4vg2ITS6axPAH8TkpxWZhLphcSvfQ66HCSB5BI4R+eJIAQ+kV6ob2C2W79AaFe7pAglOXqfjzItV6yJMldnpaNtndIHEPjjnKAaE9yYxXWhL8E5iQc4RL0mz1MaCv50qfscYzVW5yIZY1d90WPwbdFDSwrGqdiWKtPKjhxlQznDCxerT+p1GwpkXfFZaUIB4L/hlvzsGT5UuarrEUSSogB1ClfjI2bKboPaS3TdWTTucICm/CtTdg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jdlvj4YSzz2yCP;
+	Tue, 01 Dec 2026 13:58:41 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=156.224.82.13
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796093921;
+	cv=none; b=nwaAiSvuS+jbBa0QMH2vXs5OQ8nzJBYvGig3StXWgYYEdzRFmh1DPFfy0K7j4Qo5LdnckOUQENRMYTLO5uGCqRXVwU3G3YP5VDl/LBb4uOt/A1tpia3LW9gU2QasYOX06Eck9sVfMJ8FypeiR7EEPvJKJuA5X13vTkVZb+bCRlLq0sx60uo9CgtXbr+sj7mg2j3Q44Yr6w0zfHJMY7E0gqSaKtMXHRm9G/tG03qKRBqlJ6Zla8Zku+yTwqibhjK8w3gTJnZZc38T+kXwfgNY7olajBgVfvRAu2u6yf+Xk16X/tOwAMmrhKmo2spWes8G0oDATtZLZYfsqSLhGGbtbA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796090113; c=relaxed/relaxed;
-	bh=UPTD6vFEoL23CCxlSDs4gfrxfXFA8rVSPTMuMfllg6I=;
-	h=From:To:CC:Subject:Date:Message-ID:MIME-Version:Content-Type; b=U8lCSWY24NVfq9e5Wthr5LQe5QNCMWM7gvZm28cLcfcwopdNthrMtI/+GGee6XNZADQplR9woD2cWU2ncmpAadZt5XFMLv25ltXl4ci3Zcs5bP1oVJhJHOaPQybIiLmJAHKAmYUpzF1WCjrnxE8uk5jI77EOtTlAyVnOHnFyEeQUIz17mU/SKypeVqbJtuP7e8vxNUiEAF9zS7dkr5/UUljJhNBiRCvG6HO+YSTpT7TG3TBKlcWNzZNab4eBy8lW8D1dug30vtrUZi37JqJve+DLiVIqT3OYUbR7YOXPl8p6rhfJnET17jWSOb6x0mRVKRd0EuzkE35gXQJBOmj11Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=unisoc.com; dkim=pass (2048-bit key; unprotected) header.d=unisoc.com header.i=@unisoc.com header.a=rsa-sha256 header.s=default header.b=hCkRpE/k; dkim-atps=neutral; spf=pass (client-ip=222.66.158.135; helo=shsqr01.spreadtrum.com; envelope-from=zhiguo.niu@unisoc.com; receiver=lists.ozlabs.org) smtp.mailfrom=unisoc.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=unisoc.com
+	t=1796093921; c=relaxed/relaxed;
+	bh=yA5roHkAT5SOdihf/hyvwiDbezw9o2Rvql9G1Er+Cpo=;
+	h=From:To:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version; b=e18kDiwZyqQELmqdWubLtMA3xmN/QKyJJ5R0CQRr1qEN54u3O1XCkqTRIbVjDdzajotavPQCXZrlUvmJngxnqDYDad/hcGq5diFICTP7XqcsWo07dAvAWZ5MlECRPWtWHvKfHbo3APOGPgwyf3VO4qdWrquwdWDm36MO/GWj2JcBoKrtSzfHd6lc6Z4Qk0cs9cSZt4OQYG60QQU6T3x3nsYCTkuw2JTC7lLnd7KEwmQ/iT+1m3/W8zhj/3K3GgCq/ZnCbXdy3jQxRY55RN2+r+qveunaPqTc9syQnm1mnRSm2sApSNdjCRSPRIjNxhCun3DJggyG0FgtBx5DuNQHwA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=deepseek.com; dkim=pass (1024-bit key; unprotected) header.d=deepseek.com header.i=@deepseek.com header.a=rsa-sha256 header.s=default header.b=awaqNiM4; dkim-atps=neutral; spf=pass (client-ip=156.224.82.13; helo=mail-m8213.xmail.ntesmail.com; envelope-from=sereno.xu@deepseek.com; receiver=lists.ozlabs.org) smtp.mailfrom=deepseek.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=deepseek.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=unisoc.com header.i=@unisoc.com header.a=rsa-sha256 header.s=default header.b=hCkRpE/k;
+	dkim=pass (1024-bit key; unprotected) header.d=deepseek.com header.i=@deepseek.com header.a=rsa-sha256 header.s=default header.b=awaqNiM4;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=unisoc.com (client-ip=222.66.158.135; helo=shsqr01.spreadtrum.com; envelope-from=zhiguo.niu@unisoc.com; receiver=lists.ozlabs.org)
-Received: from SHSQR01.spreadtrum.com (unknown [222.66.158.135])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=deepseek.com (client-ip=156.224.82.13; helo=mail-m8213.xmail.ntesmail.com; envelope-from=sereno.xu@deepseek.com; receiver=lists.ozlabs.org)
+Received: from mail-m8213.xmail.ntesmail.com (mail-m8213.xmail.ntesmail.com [156.224.82.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdkVQ1LmGz2x9N
-	for <linux-erofs@lists.ozlabs.org>; Tue, 01 Dec 2026 12:55:05 +1100 (AEDT)
-Received: from dlp.unisoc.com ([10.29.3.83])
-	by SHSQR01.spreadtrum.com with ESMTPS id 6B11rQjg072975
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Tue, 1 Dec 2026 09:53:26 +0800 (+08)
-	(envelope-from Zhiguo.Niu@unisoc.com)
-Received: from SHDLP.spreadtrum.com (BJMBX02.spreadtrum.com [10.0.64.8])
-	by dlp.unisoc.com (SkyGuard) with ESMTPS id 4jdkSH5VWhz1VVX;
-	Tue,  1 Dec 2026 09:53:19 +0800 (CST)
-Received: from bj08434pcu10.spreadtrum.com (10.0.70.50) by
- BJMBX02.spreadtrum.com (10.0.64.8) with Microsoft SMTP Server (TLS) id
- 15.0.1497.48; Tue, 1 Dec 2026 09:53:24 +0800
-From: Zhiguo Niu <zhiguo.niu@unisoc.com>
-To: <xiang@kernel.org>, <chao@kernel.org>
-CC: <niuzhiguo84@gmail.com>, <zhiguo.niu@unisoc.com>, <ke.wang@unisoc.com>,
-        <zbestahu@gmail.com>, <jefflexu@163.com>, <dhavale@google.com>,
-        <hongbohbli@tencent.com>, <guochunhai@vivo.com>,
-        <linux-erofs@lists.ozlabs.org>
-Subject: [PATCH v2] erofs: print error code in erofs_err() of erofs_readdir
-Date: Tue, 1 Dec 2026 09:53:07 +0800
-Message-ID: <20261201015307.1883761-1-zhiguo.niu@unisoc.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdlvf2npTz2xlq
+	for <linux-erofs@lists.ozlabs.org>; Tue, 01 Dec 2026 13:58:35 +1100 (AEDT)
+Received: from localhost.localdomain (unknown [124.243.154.171])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 569a38185;
+	Tue, 1 Dec 2026 10:58:27 +0800 (GMT+08:00)
+From: Wenyuan Xu <sereno.xu@deepseek.com>
+To: xiang@kernel.org,
+	linux-erofs@lists.ozlabs.org
+Subject: [PATCH] erofs-utils: mkfs: simplify manifest and rebuild source argument parsing
+Date: Tue,  1 Dec 2026 02:58:22 +0000
+Message-ID: <20261201025822.722343-1-sereno.xu@deepseek.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261127040427.99710-4-xiang.gao@docker.com>
+References: <20261127040427.99710-4-xiang.gao@docker.com>
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -61,20 +53,16 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SHCAS03.spreadtrum.com (10.0.1.207) To
- BJMBX02.spreadtrum.com (10.0.64.8)
-X-MAIL:SHSQR01.spreadtrum.com 6B11rQjg072975
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=unisoc.com;
-	s=default; t=1796090026;
-	bh=UPTD6vFEoL23CCxlSDs4gfrxfXFA8rVSPTMuMfllg6I=;
-	h=From:To:CC:Subject:Date;
-	b=hCkRpE/knoBFM5HrOfJn5DLYkVTwsuKcvUodMFKhKVhJ47cUNEWAsc8U0TFpTrIRa
-	 rxmqcJdOZa7QK93hIXPpzMwe9zwStMN/HPwOjmb445bSvzFe57+m8/gslStjNOBEIy
-	 wNMcUlaXuZ7eoBrLfhQPta8xHRxARez3KkNvoJyGkjY5V7eZGBtjES6nqd34gyJ592
-	 1rI0OjggYZ6ek39prF4DXPIt8+8r7x+wjvdLuZfrIeEHEMv5Fj2ITadeA6AFI6Y3Yy
-	 malFOuk6nS7spwk5XUqkZr1ZGVjFqxz9f4u6SMAiB2B/cIOZzFYiLBsoScEwp0X8Gm
-	 or+4IMdmymGeg==
+X-HM-Tid: 0aa22f8a0ff303a3kunm546a9de2d2f225
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHklDVklCHkhITB5OQxgdTFYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlKSU9VSU9IVUpOT1VKTEpZV1kWGg8SFR0UWUFZT0tIVU
+	pLSU9PT0hVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=awaqNiM4KZPhYfbHVjlSKByOPbgs5KfvEjeeoaYQquQKqrUlaSYUoWIsvqp6z5rBUjFwFgiX8p19Cbk3NdBohmusnQ8uJvpLthCuAeOzyPpigHDlmj2Og3SGET3sX8jISQOQR+JBanvFOTaFMW+APYcJNbC5A/GnH+h2ttWDh84=; c=relaxed/relaxed; s=default; d=deepseek.com; v=1;
+	bh=yA5roHkAT5SOdihf/hyvwiDbezw9o2Rvql9G1Er+Cpo=;
+	h=date:mime-version:subject:message-id:from;
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -82,90 +70,189 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Under system stress tests, the following log frequently shows up:
-erofs: (device dm-8): erofs_readdir: failed to readdir of logical
-block 0 of nid 124
+Extract helpers for opening rebuild sources and parsing manifest
+arguments. Handle the trailing DATADIR in the manifest parser and
+reuse the rebuild parser for both forms of image input.
 
-Without the err value, it is hard to tell whether the failure was
-caused by an interrupted read (e.g. -EINTR) or a real I/O problem.
-Print the error code so that we can get more clues to the problem.
+Also drop the redundant bounds check for OCI source argument parsing
+as the caller enters mkfs_parse_sources() only when optind < argc.
 
-Also fix the similar codes in other erofs_err() call sites where a
-real error code is available but not printed:
-- erofs_read_superblock: "cannot read erofs superblock"
-- z_erofs_init_pcpu_workers: per-cpu workers allocation and CPU
-  hotplug init
-- z_erofs_readahead: "readahead error at folio ... @ nid ..."
-
-Signed-off-by: Zhiguo Niu <zhiguo.niu@unisoc.com>
+Signed-off-by: Wenyuan Xu <sereno.xu@deepseek.com>
 ---
-v2: use %pe for print err pointer suggested by Xiang
----
- fs/erofs/dir.c   | 5 +++--
- fs/erofs/super.c | 2 +-
- fs/erofs/zdata.c | 8 ++++----
- 3 files changed, 8 insertions(+), 7 deletions(-)
+ mkfs/main.c | 127 +++++++++++++++++++++++++++-------------------------
+ 1 file changed, 65 insertions(+), 62 deletions(-)
 
-diff --git a/fs/erofs/dir.c b/fs/erofs/dir.c
-index 4aa52a5f204a..a39489fe7df2 100644
---- a/fs/erofs/dir.c
-+++ b/fs/erofs/dir.c
-@@ -83,8 +83,9 @@ static int erofs_readdir(struct file *f, struct dir_context *ctx)
+diff --git a/mkfs/main.c b/mkfs/main.c
+index 0601b83..c154333 100644
+--- a/mkfs/main.c
++++ b/mkfs/main.c
+@@ -973,41 +973,83 @@ static void erofs_rebuild_cleanup(void)
+ 	rebuild_src_count = 0;
+ }
  
- 		de = erofs_bread(&buf, dbstart, true);
- 		if (IS_ERR(de)) {
--			erofs_err(sb, "failed to readdir of logical block %llu of nid %llu",
--				  erofs_blknr(sb, dbstart), EROFS_I(dir)->nid);
-+			if (de != ERR_PTR(-EINTR))
-+				erofs_err(sb, "failed to readdir of logical block %llu of nid %llu: %pe",
-+					  erofs_blknr(sb, dbstart), EROFS_I(dir)->nid, de);
- 			err = PTR_ERR(de);
- 			break;
++static int mkfs_parse_rebuild_sources(int argc, char *argv[], int optind)
++{
++	while (optind < argc) {
++		const char *path = argv[optind++];
++		struct erofs_sb_info *src;
++		int err;
++
++		src = calloc(1, sizeof(*src));
++		if (!src) {
++			erofs_rebuild_cleanup();
++			return -ENOMEM;
++		}
++
++		err = erofs_dev_open(src, path, O_RDONLY);
++		if (err) {
++			free(src);
++			erofs_rebuild_cleanup();
++			return err;
++		}
++
++		/* extra device index starts from 1 */
++		src->dev = ++rebuild_src_count;
++		list_add(&src->list, &rebuild_src_list);
++	}
++	source_mode = EROFS_MKFS_SOURCE_REBUILD;
++	return 0;
++}
++
++static int mkfs_parse_manifest_sources(int argc, char *argv[], int optind)
++{
++	const char *s;
++	erofs_os_stat_t st;
++
++	if (erofs_os_stat((s = argv[argc - 1]), &st))
++		return -ENOENT;
++	if (!S_ISDIR(st.st_mode))
++		return -ENOTDIR;
++	cfg.c_src_path = erofs_os_realpath(s, NULL);
++	if (!cfg.c_src_path)
++		return -ENOENT;
++	if (optind == argc - 1)
++		return 0;
++	return mkfs_parse_rebuild_sources(argc - 1, argv, optind);
++}
++
+ static int mkfs_parse_sources(int argc, char *argv[], int optind)
+ {
+ 	erofs_os_stat_t st;
+ 	int err, fd;
+-	char *s, *datadir = NULL;
++	const char *s;
++
++	if (manifest_file)
++		return mkfs_parse_manifest_sources(argc, argv, optind);
+ 
+-	if (manifest_file) {
+-		datadir = argv[--argc];
+-		if (optind == argc)
+-			goto out_datadir;
+-	}
+ 	switch (source_mode) {
+ 	case EROFS_MKFS_SOURCE_LOCALDIR:
+-		err = erofs_os_lstat((s = argv[optind++]), &st);
++		err = erofs_os_lstat((s = argv[optind]), &st);
+ 		if (err) {
+ 			erofs_err("failed to stat %s: %s", s,
+ 				  erofs_strerror(-errno));
+ 			return -ENOENT;
  		}
-diff --git a/fs/erofs/super.c b/fs/erofs/super.c
-index e92a7fa90ae3..ce1191c83079 100644
---- a/fs/erofs/super.c
-+++ b/fs/erofs/super.c
-@@ -273,7 +273,7 @@ static int erofs_read_superblock(struct super_block *sb)
- 
- 	data = erofs_read_metabuf(&buf, sb, 0, false);
- 	if (IS_ERR(data)) {
--		erofs_err(sb, "cannot read erofs superblock");
-+		erofs_err(sb, "cannot read erofs superblock: %pe", data);
- 		return PTR_ERR(data);
+-		if (S_ISDIR(st.st_mode)) {
+-			if (datadir)
+-				return -EINVAL;
+-			cfg.c_src_path = erofs_os_realpath(s, NULL);
+-			if (!cfg.c_src_path) {
+-				erofs_err("failed to parse source directory: %s",
+-					  erofs_strerror(-errno));
+-				return -ENOENT;
+-			}
+-			erofs_set_fs_root(cfg.c_src_path);
+-		} else {
++		if (!S_ISDIR(st.st_mode)) {
+ 			cfg.c_src_path = strdup(s);
+ 			if (!cfg.c_src_path)
+ 				return -ENOMEM;
+-			source_mode = EROFS_MKFS_SOURCE_REBUILD;
++			return mkfs_parse_rebuild_sources(argc, argv, optind);
+ 		}
++
++		optind++;
++		cfg.c_src_path = erofs_os_realpath(s, NULL);
++		if (!cfg.c_src_path) {
++			erofs_err("failed to parse source directory: %s",
++				  erofs_strerror(-errno));
++			return -ENOENT;
++		}
++		erofs_set_fs_root(cfg.c_src_path);
+ 		break;
+ 	case EROFS_MKFS_SOURCE_TAR:
+ 		cfg.c_src_path = strdup(argv[optind++]);
+@@ -1043,14 +1085,9 @@ static int mkfs_parse_sources(int argc, char *argv[], int optind)
+ #endif
+ #ifdef OCIEROFS_ENABLED
+ 	case EROFS_MKFS_SOURCE_OCI:
+-		if (optind < argc) {
+-			cfg.c_src_path = strdup(argv[optind++]);
+-			if (!cfg.c_src_path)
+-				return -ENOMEM;
+-		} else {
+-			erofs_err("missing OCI source argument");
+-			return -EINVAL;
+-		}
++		cfg.c_src_path = strdup(argv[optind++]);
++		if (!cfg.c_src_path)
++			return -ENOMEM;
+ 		break;
+ #endif
+ 	default:
+@@ -1058,44 +1095,10 @@ static int mkfs_parse_sources(int argc, char *argv[], int optind)
+ 		return -EINVAL;
  	}
  
-diff --git a/fs/erofs/zdata.c b/fs/erofs/zdata.c
-index e981e371d6c2..02a5342cec9d 100644
---- a/fs/erofs/zdata.c
-+++ b/fs/erofs/zdata.c
-@@ -416,13 +416,13 @@ static int z_erofs_init_pcpu_workers(struct super_block *sb)
+-	if (source_mode == EROFS_MKFS_SOURCE_REBUILD) {
+-		char *srcpath = cfg.c_src_path;
+-		struct erofs_sb_info *src;
+-
+-		do {
+-			src = calloc(1, sizeof(struct erofs_sb_info));
+-			if (!src) {
+-				erofs_rebuild_cleanup();
+-				return -ENOMEM;
+-			}
+-
+-			err = erofs_dev_open(src, srcpath, O_RDONLY);
+-			if (err) {
+-				free(src);
+-				erofs_rebuild_cleanup();
+-				return err;
+-			}
+-
+-			/* extra device index starts from 1 */
+-			src->dev = ++rebuild_src_count;
+-			list_add(&src->list, &rebuild_src_list);
+-		} while (optind < argc && (srcpath = argv[optind++]));
+-	} else if (optind < argc) {
++	if (optind < argc) {
+ 		erofs_err("unexpected argument: %s\n", argv[optind]);
+ 		return -EINVAL;
+ 	}
+-out_datadir:
+-	if (datadir) {
+-		if (erofs_os_stat(datadir, &st))
+-			return -errno;
+-		if (!S_ISDIR(st.st_mode))
+-			return -ENOTDIR;
+-		s = erofs_os_realpath(datadir, NULL);
+-		if (!s)
+-			return -errno;
+-		free(cfg.c_src_path);
+-		cfg.c_src_path = s;
+-	}
+ 	return 0;
+ }
  
- 	err = erofs_init_percpu_workers();
- 	if (err) {
--		erofs_err(sb, "per-cpu workers: failed to allocate.");
-+		erofs_err(sb, "per-cpu workers: failed to allocate: %d", err);
- 		goto err_init_percpu_workers;
- 	}
- 
- 	err = erofs_cpu_hotplug_init();
- 	if (err < 0) {
--		erofs_err(sb, "per-cpu workers: failed CPU hotplug init.");
-+		erofs_err(sb, "per-cpu workers: failed CPU hotplug init: %d", err);
- 		goto err_cpuhp_init;
- 	}
- 	erofs_info(sb, "initialized per-cpu workers successfully.");
-@@ -1896,8 +1896,8 @@ static void z_erofs_readahead(struct readahead_control *rac)
- 	while ((folio = readahead_folio_last(rac))) {
- 		err = z_erofs_scan_folio(&f, folio, true);
- 		if (err && err != -EINTR)
--			erofs_err(realinode->i_sb, "readahead error at folio %lu @ nid %llu",
--				  folio->index, EROFS_I(realinode)->nid);
-+			erofs_err(realinode->i_sb, "readahead error at folio %lu @ nid %llu: %d",
-+				  folio->index, EROFS_I(realinode)->nid, err);
- 	}
- 	z_erofs_pcluster_readmore(&f, rac, false);
- 	z_erofs_pcluster_end(&f);
 -- 
 2.43.0
 
