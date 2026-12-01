@@ -2,64 +2,45 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F07606A31A
-	for <linux-erofs@archiver.kernel.org>; Tue,  1 Dec 2026 05:54:37 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ajdzmvnF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A1F9606A31A
+	for <linux-erofs@archiver.kernel.org>; Tue,  1 Dec 2026 13:02:09 +0000 (UTC)
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jdqph02Zkz3bn7;
-	Tue, 01 Dec 2026 16:54:36 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796104475;
-	cv=none; b=NekW5TUtThn6k0TB+oYcLx2gytjo1a5NSYWvqhUCm1NzIBlUGomd6aqCtKJgHMUu0FiYyrFkbmDRRkeioP38ZlTv44bW8DywdLJHxF3HEjpACJO7R1ARf9qmi/VHyZx07Q2b2NYJbJqhClz2T30BOvZDYErQ8CiQXXxUAbYUBmPIUd38wjbCljT4XCQF/lWTtyXZ36/7JqqfhrlwnTaOm1kymQpJUYcJa0AZLbvE4MN9RzYEeP1ndoIE6Mbw1faF1CRkS2/3030v2DQ/eTJSjy2Po+rNREWi7AuK6N3OuVbcaUswpGbRaXeGO5UC5AwItkOIepnCZuTouka6oMOn6Q==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jf1Hz12qnz3d2S;
+	Wed, 02 Dec 2026 00:02:07 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=156.147.23.51
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796130127;
+	cv=none; b=GMYqKQwTzYfkiyEMWVQfcc21flRTeSn80kLjLNe6Ddpk/7+5sTbwBbX7FodTvlAIQ4J5Bd62EHc40xhK0zizk7Nizgr+GwAyvA5AkZkjaWhGKIzKsii1V+8DSJwIuZbxa8zMmaHsG/mGbdoAjJlZA1Hmf3xUc9FtIvbVooh15Q3y3YLn7dG7gVEjzQLvXGHgAfQMHQqRnu9cw2fG38gvFtR5R387X44R71X678R8HPtOn//nIDTsrJ9KhpeqSyeqfIlSFQ6NtXAdthBOpxzHbZitLCH6frJsmwE3e/FJrmlngolw8YgeR7cni0kmIWah87M38O4Wg8K7LqbL3l0UpA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796104475; c=relaxed/relaxed;
-	bh=toLgcjiUf3GovxIhQh3bIbL3sLYs+2Ktq15lQZVKoYY=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=IHAa0mmuaWj28IahI7e6eKNuKaptbvXRswFwUszEMExmY3vOpkOz9vJllqevZyFsDO/wkObOu8AOGDiIY6BJbJW+0TocrUK2aPtAhsa4hbZh+ZEEsNDlMRIorHcZXgBkdN+lEjXXfcB+jxApErNZSqpHVV+5CtFyoUjkh7CMO11TrLS+8NeUgV0CKMdTd2heOOw5iPtDnS+0P2ez54WybeTR3UdgJBTCp5YPLXfeVJP1mPHSOYXLgpFETXprOjdU9yVrzYW5BhhtLowIdMewZwNEvj1fhhyw7RhWFTETpg5ZDSOyyQ02yxpaM8sqHJoCAiFhUgdc/4MSEAUc2fOGoA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ajdzmvnF; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
-Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ajdzmvnF;
-	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	t=1796130127; c=relaxed/relaxed;
+	bh=TujBuiMpkAEMh38D46mYByjHA8UAetqTYvzmfzwDmsc=;
+	h=From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
+	 MIME-Version; b=bvroe91Sqg29X8f3dy2RCGa30V4M1QlPpdqx0riiRTSbgh8Io57eeOMHfQ6Bz1JZNEPvFuAyBms4dT7Zqd3IAPYsU7bHwZsEHojDfxiw4pkab+3EbiUm0aleTwNs1nQl5wt/+kE4b0FPNPgHAahojRnWRguyiDywXOIjrNSRWLKqYCFz2I2ojKNJ7HN7Am2nqTA5LhmE9lIKgIFnXsf+1afdGjCCeliqy+6GDFvCcTnIEpdImPnXlBSnrx5GdYjPm7w8TwMU5zLz94yWsQhtT3UGgOIZjuco1Wz4+ve5alRenflEVc8W2scgzaIdk38989T7p4v7dzbl/ugX+M5sgA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=lge.com; spf=pass (client-ip=156.147.23.51; helo=lgeamrelo11.lge.com; envelope-from=seula2.lee@lge.com; receiver=lists.ozlabs.org) smtp.mailfrom=lge.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=lge.com
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=lge.com (client-ip=156.147.23.51; helo=lgeamrelo11.lge.com; envelope-from=seula2.lee@lge.com; receiver=lists.ozlabs.org)
+Received: from lgeamrelo11.lge.com (lgeamrelo11.lge.com [156.147.23.51])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdqpg0sHnz3bmQ
-	for <linux-erofs@lists.ozlabs.org>; Tue, 01 Dec 2026 16:54:34 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CD17144997;
-	Tue,  1 Dec 2026 05:54:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 313601F000C1;
-	Tue,  1 Dec 2026 05:54:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796104472;
-	bh=toLgcjiUf3GovxIhQh3bIbL3sLYs+2Ktq15lQZVKoYY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ajdzmvnFYiySjdBJVZ4bqar/S9DGUH1yz4LQ4Wm4F0gf8rWOA8vCutcq8G67o4ykl
-	 2WhBOphCxX3GzHSLXV0O8sH1UF5DHCUI/isqW7BVnc/BG1ZQiOzjJSEQsABorNrY91
-	 utXq3l9cCp11lAWpkle1NvPS0Mmu7NSyX4g2NEX5Lax7tvfd1wxfwu9Ec1XJTjRkw4
-	 TKTTBfLY3LGkNlsb0ZibowRhweIxWsZNqoE7K7fSN3UtNLXFxHmwNThrxnOi89+TA5
-	 IpaU8jDjTfHB9Dc7Qvt+SrNedjc+GefbU0jMOLX0xNJoIZ6YMIcduGvb8dnq1PCSKV
-	 Fde1+3ShfL3Vw==
-Date: Tue, 1 Dec 2026 06:54:25 +0100
-From: Gao Xiang <xiang@kernel.org>
-To: Zhiguo Niu <zhiguo.niu@unisoc.com>
-Cc: xiang@kernel.org, chao@kernel.org, niuzhiguo84@gmail.com,
-	ke.wang@unisoc.com, zbestahu@gmail.com, jefflexu@163.com,
-	dhavale@google.com, hongbohbli@tencent.com, guochunhai@vivo.com,
-	linux-erofs@lists.ozlabs.org
-Subject: Re: [PATCH v2] erofs: print error code in erofs_err() of
- erofs_readdir
-Message-ID: <aw5hEaO0KfWCLBc7@MacBookPro.fritz.box>
-Mail-Followup-To: Zhiguo Niu <zhiguo.niu@unisoc.com>, xiang@kernel.org,
-	chao@kernel.org, niuzhiguo84@gmail.com, ke.wang@unisoc.com,
-	zbestahu@gmail.com, jefflexu@163.com, dhavale@google.com,
-	hongbohbli@tencent.com, guochunhai@vivo.com,
-	linux-erofs@lists.ozlabs.org
-References: <20261201015307.1883761-1-zhiguo.niu@unisoc.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf1Hy04wGz3clw
+	for <linux-erofs@lists.ozlabs.org>; Wed, 02 Dec 2026 00:02:04 +1100 (AEDT)
+Received: from unknown (HELO lgeamrelo02.lge.com) (156.147.1.126)
+	by 156.147.23.51 with ESMTP; 1 Dec 2026 22:02:01 +0900
+X-Original-SENDERIP: 156.147.1.126
+X-Original-MAILFROM: seula2.lee@lge.com
+Received: from unknown (HELO aotp..) (10.157.70.65)
+	by 156.147.1.126 with ESMTP; 1 Dec 2026 22:02:01 +0900
+X-Original-SENDERIP: 10.157.70.65
+X-Original-MAILFROM: seula2.lee@lge.com
+From: Seula Lee <seula2.lee@lge.com>
+To: Gao Xiang <xiang@kernel.org>
+Cc: linux-erofs@lists.ozlabs.org,
+	Seula Lee <seula2.lee@lge.com>
+Subject: [PATCH v2] erofs-utils: lib: disallow incremental builds with existing fragments
+Date: Tue,  1 Dec 2026 22:01:59 +0900
+Message-Id: <20261201130159.1459418-1-seula2.lee@lge.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <aw3ZrbA9QUJwY2a-@XiangdeMacBook-Pro.local>
+References: <aw3ZrbA9QUJwY2a-@XiangdeMacBook-Pro.local>
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -71,36 +52,71 @@ List-Subscribe: <mailto:linux-erofs+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261201015307.1883761-1-zhiguo.niu@unisoc.com>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 09:53:07AM +0800, Zhiguo Niu wrote:
-> Under system stress tests, the following log frequently shows up:
-> erofs: (device dm-8): erofs_readdir: failed to readdir of logical
-> block 0 of nid 124
-> 
-> Without the err value, it is hard to tell whether the failure was
-> caused by an interrupted read (e.g. -EINTR) or a real I/O problem.
-> Print the error code so that we can get more clues to the problem.
-> 
-> Also fix the similar codes in other erofs_err() call sites where a
-> real error code is available but not printed:
-> - erofs_read_superblock: "cannot read erofs superblock"
-> - z_erofs_init_pcpu_workers: per-cpu workers allocation and CPU
->   hotplug init
-> - z_erofs_readahead: "readahead error at folio ... @ nid ..."
-> 
-> Signed-off-by: Zhiguo Niu <zhiguo.niu@unisoc.com>
+On incremental builds, the old packed inode is only partially loaded
+into the temporary packed file, but the new packed inode is built from
+the whole file, so existing fragments become zeroes:
 
-Reviewed-by: Gao Xiang <xiang@kernel.org>
+$ mkfs.erofs -zlz4 -Efragments img.erofs dir1
+$ mkfs.erofs -zlz4 -Efragments --incremental=data img.erofs dir2
+$ fsck.erofs --extract=out img.erofs && cmp dir1/a1 out/a1
+dir1/a1 out/a1 differ: byte 1, line 1
 
-Thanks,
-Gao Xiang
+Using `--xattr-prefix` or `--zD` without `-Efragments` also triggers
+the issue.
+
+Refuse such builds for now until the old fragment data can be reused.
+
+Fixes: f511cfbbc0da ("erofs-utils: introduce fragment cache")
+Suggested-by: Gao Xiang <xiang@kernel.org>
+Signed-off-by: Seula Lee <seula2.lee@lge.com>
+---
+Hi Xiang,
+
+Thanks for the review.  I've updated the patch to just return
+-EOPNOTSUPP for now instead of rewriting the packed inode.
+
+The check is in erofs_importer_load_tree() next to the metabox one,
+because erofs_packedfile_init() doesn't know whether it's an
+incremental build.  Let me know if you'd prefer it elsewhere.
+
+Thanks.
+
+v2:
+ - refuse such builds instead of rewriting the whole packed inode.
+
+v1: https://lore.kernel.org/r/20261130015153.1063115-1-seula2.lee@lge.com
+---
+ lib/inode.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/lib/inode.c b/lib/inode.c
+index ad6f081..a61162a 100644
+--- a/lib/inode.c
++++ b/lib/inode.c
+@@ -2365,6 +2365,12 @@ int erofs_importer_load_tree(struct erofs_importer *im, bool rebuild,
+ 		erofs_err("Metadata-compressed filesystems don't implement incremental builds for now");
+ 		return -EOPNOTSUPP;
+ 	}
++	if (__erofs_unlikely(incremental && im->sbi->packedinode &&
++			     erofs_sb_has_fragments(im->sbi) &&
++			     im->sbi->packed_nid > 0)) {
++		erofs_err("Incremental builds with an existing packed inode are not supported for now");
++		return -EOPNOTSUPP;
++	}
+ 
+ 	return erofs_mkfs_build_tree(&((struct erofs_mkfs_btctx) {
+ 		.im = im,
+
+base-commit: 7e52cbffa83fbe9eb10bbf110cb12d503a048081
+-- 
+2.53.0
+
 
