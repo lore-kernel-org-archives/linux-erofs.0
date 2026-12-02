@@ -1,172 +1,81 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43899606A31A
-	for <linux-erofs@archiver.kernel.org>; Tue,  1 Dec 2026 13:57:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B47B606A31A
+	for <linux-erofs@archiver.kernel.org>; Wed,  2 Dec 2026 02:01:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=massivetech.ru header.i=@massivetech.ru header.a=rsa-sha256 header.s=dkim header.b=omG0wX9R
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=MJa4Ehv1
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jf2X66nFwz3dJX;
-	Wed, 02 Dec 2026 00:57:42 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=89.108.82.222
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796133462;
-	cv=none; b=dse1NkQlCdZXKW/D5jeO+9XXikSh6n2ODRzKIbabwn+bdprxH/vLZc6cS8kXwhq20o9bquyw3mDIP+19md6KFqQjkDUsAwEuu2Q1ajAvPHQ0Hb+rlPxmHNpDduD1uRhmdRMNiFdSbuLzZjncQRuW7S8G/Eewi3EbdHhRcCxvnAGCG4GkgrpGZOqoqeGQ9robB1BbnRXvPICdIDz3RdlO13sbeuO6QYHgTb/hFQcCT98MTtUND31eWRYpJfIww3UgZqEUrdfvGU2yIHsa3JlSLf+GfF+PyVkonbBMkWJ25vj/NJoWTySnoqruXnStliOhp1srDBBfKSxMwKnvWwx8DQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jfLZf3SrZz3fF2;
+	Wed, 02 Dec 2026 13:00:58 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::330"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796176858;
+	cv=none; b=Xo3p07NOzZ44S0gbca5i+W9nCrU0Dc0zzFqVY1aY6hUstOzx9fPjh6gZs6cr6kY3tB1KxH0AJWTBRbnq7Ihfm9uv83nBIdPyGGbPC1qwiOK66LpWFfparHx83LghUus2CERc8Z2FxDQjQIyXehp80XSETuh/cW/6PiJcmuqRaLv6nrm2Bu5O/Yq5asJAobGA866DQPsoFBwaxHXoUDeQk9380f2FXkYm6HRpI+OvjrAqJhmctADoCrOPGZc79prD+1d0PITXOAAqHr6+hJm/h+BeXFLLAf/E0TKJQQXvyZW5cAZvbXQp9oh0YuEUOmQMT75GQ8BLUqjZzjXdDWJjOw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796133462; c=relaxed/relaxed;
-	bh=SoNyI3f9mxcwXcy3oSTdzkRs/PCtzNAZajMIx+ewRmQ=;
-	h=Message-ID:In-Reply-To:References:From:Date:Subject:To:Cc; b=Ut6mGuce90G2bxj4A4BqzDyKhXDRfhrUlIC2e9HRaFIdcb8qHqRatRtwqRdlFESdYtf3FdMtBsmHuCmNq3DH/8uDkf+CYjbi9CHAn/oP4pWK+13qxG97VQydlRq73zpHHtMFWgInOh26JxkiPGGVsFDAHkpTIdZ9ByOewpXyhgMjKHJBNNZ8B7we/pGWDvbHIPVQmaLPMgdHTbRh11Y6xtEONpMc0Oi6fkTXFt6/fifZxuep8jHV07yUUVieUycNkBzmoQBCCJs2Otv/TKvjmkPBQZSlu1A3IfyBV+CDSnVvPHIOz+qwOikX2LT3+gH9t1yumGgdqGeRaff6Hz56fA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=massivetech.ru; dkim=pass (2048-bit key; unprotected) header.d=massivetech.ru header.i=@massivetech.ru header.a=rsa-sha256 header.s=dkim header.b=omG0wX9R; dkim-atps=neutral; spf=pass (client-ip=89.108.82.222; helo=mail.shopvds.ru; envelope-from=info@massivetech.ru; receiver=lists.ozlabs.org) smtp.mailfrom=massivetech.ru
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=massivetech.ru
+	t=1796176858; c=relaxed/relaxed;
+	bh=qJ+uINFcOBkiRuqTiC/6/gYVN6k7WXb6dBpZbjgmo5o=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=FzGecxYB6Wvt+sNf7R4a6bJWna0jqQGF7yhl8AWIiSOPGTYIhYwGHigL9V2MxX4M1j9C2fogHsadTv3IYIBRJxNRPVY4yE63Ew9MKcniujb05c8g88aIOWaT3iH+y8dVxXmhESj4TgAb4h8dBeCdRFWurVAYMPSL3Vnc8fz1yOTYMR5QCH3giXlwTQ7K0TyK8RxyV1EhZFkY2wfSRt/+vng8p3ykmlM5/Tn0KXOP7NaQFHV7eOd5zLubH0PVqNm7s6NeaG6nH2RHXFqiWL/bbHL2d+LPVK4/zH08w/GUxm7ki//e7wR/PqzWKDFbFbndceb84qri42SR/dUoFkIj4A==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=chromium.org; dkim=pass (1024-bit key; unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=MJa4Ehv1; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::330; helo=mail-ot1-x330.google.com; envelope-from=uekawa@chromium.org; receiver=lists.ozlabs.org) smtp.mailfrom=chromium.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=chromium.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=massivetech.ru header.i=@massivetech.ru header.a=rsa-sha256 header.s=dkim header.b=omG0wX9R;
+	dkim=pass (1024-bit key; unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=MJa4Ehv1;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=massivetech.ru (client-ip=89.108.82.222; helo=mail.shopvds.ru; envelope-from=info@massivetech.ru; receiver=lists.ozlabs.org)
-Received: from mail.shopvds.ru (mail.shopvds.ru [89.108.82.222])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=chromium.org (client-ip=2607:f8b0:4864:20::330; helo=mail-ot1-x330.google.com; envelope-from=uekawa@chromium.org; receiver=lists.ozlabs.org)
+Received: from mail-ot1-x330.google.com (mail-ot1-x330.google.com [IPv6:2607:f8b0:4864:20::330])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jf2X60rFnz3dJD
-	for <linux-erofs@lists.ozlabs.org>; Wed, 02 Dec 2026 00:57:42 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=massivetech.ru; s=dkim; h=Cc:To:Subject:Date:From:References:In-Reply-To:
-	Message-ID:Sender:Reply-To:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
-	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=SoNyI3f9mxcwXcy3oSTdzkRs/PCtzNAZajMIx+ewRmQ=; b=omG0wX9RG/HU22+JsKLzWFtybJ
-	+FihDn/go8cOI2MmTS5eSfEBU6h/sCM4vE9PaeU3s2zi4FLL/X/vfHIx4/KSVoiFbNyZNwo0drHsC
-	E1PDi3p3a2HQ9bsS3QeESY9fFFBy6VRa8QepDRHElBiQfupaoB9LzhxLzaAye0oExnvlYy1hGYUxt
-	xIm0DolseF7rhB1sBWLqaxhIIA76i9R9fONbjToN4gjBbTPJhTsrh6wiu3GIDxlTzCN2V/1kMMMya
-	FygvfvLqDcJyiwP3atwDTNLL5FySXKnGIw+1/wPBsqvsbTuNJSOvMwh3cXVDroXyXRJqwRLFMhL0U
-	KqiO7sAg==;
-Received: from root by panel.shopvds.ru with local (Exim 4.97)
-	(envelope-from <info@massivetech.ru>)
-	id 1xYO0Q-0000000FxHk-1AH5;
-	Tue, 01 Dec 2026 16:34:50 +0300
-Message-ID: <1247f80c5e87c61d8a9ee865358106c82f63c498.1796132090.git.info@massivetech.ru>
-In-Reply-To: <cover.1796132090.git.info@massivetech.ru>
-References: <cover.1796132090.git.info@massivetech.ru>
-From: Konstantin Adzer <info@massivetech.ru>
-Date: Tue, 1 Dec 2026 16:06:09 +0300
-Subject: [PATCH 1/3] fuse: return ERR_PTR() from fuse_iget()
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-    Christian Brauner <brauner@kernel.org>
-Cc: Jonathan Corbet <corbet@lwn.net>,
-    Shuah Khan <skhan@linuxfoundation.org>,
-    Randy Dunlap <rdunlap@infradead.org>,
-    Dan Williams <djbw@kernel.org>,
-    Vishal Verma <vishal.l.verma@intel.com>,
-    Dave Jiang <dave.jiang@intel.com>,
-    Alison Schofield <alison.schofield@intel.com>,
-    Eric Van Hensbergen <ericvh@kernel.org>,
-    Latchesar Ionkov <lucho@ionkov.net>,
-    Dominique Martinet <asmadeus@codewreck.org>,
-    Christian Schoenebeck <linux_oss@crudebyte.com>,
-    David Sterba <dsterba@suse.com>,
-    David Howells <dhowells@redhat.com>,
-    Marc Dionne <marc.dionne@auristor.com>,
-    Luis de Bethencourt <luisbg@kernel.org>,
-    Salah Triki <salah.triki@gmail.com>,
-    Chris Mason <mason@kernel.org>,
-    Ilya Dryomov <idryomov@gmail.com>,
-    Alex Markuze <amarkuze@redhat.com>,
-    Xiubo Li <xiubo.li@clyso.com>,
-    Viacheslav Dubeyko <slava@dubeyko.com>,
-    Jan Harkes <jaharkes@cs.cmu.edu>,
-    coda@cs.cmu.edu,
-    Nicolas Pitre <nico@fluxnic.net>,
-    Tyler Hicks <code@tyhicks.com>,
-    Gao Xiang <xiang@kernel.org>,
-    Chao Yu <chao@kernel.org>,
-    Yue Hu <zbestahu@gmail.com>,
-    Jingbo Xu <jefflexu@163.com>,
-    Sandeep Dhavale <dhavale@google.com>,
-    Hongbo Li <hongbohbli@tencent.com>,
-    Chunhai Guo <guochunhai@vivo.com>,
-    Jan Kara <jack@suse.cz>,
-    "Theodore Ts'o" <tytso@mit.edu>,
-    Andreas Dilger <adilger.kernel@dilger.ca>,
-    Baokun Li <libaokun@linux.alibaba.com>,
-    Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-    "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-    Zhang Yi <yi.zhang@huawei.com>,
-    Jaegeuk Kim <jaegeuk@kernel.org>,
-    Miklos Szeredi <miklos@szeredi.hu>,
-    Andreas Gruenbacher <agruenba@redhat.com>,
-    John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-    Yangtao Li <frank.li@vivo.com>,
-    Richard Weinberger <richard@nod.at>,
-    Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-    Johannes Berg <johannes@sipsolutions.net>,
-    Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>,
-    David Woodhouse <dwmw2@infradead.org>,
-    Dave Kleikamp <shaggy@kernel.org>,
-    Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-    Tejun Heo <tj@kernel.org>,
-    Trond Myklebust <trondmy@kernel.org>,
-    Anna Schumaker <anna@kernel.org>,
-    Ryusuke Konishi <konishi.ryusuke@gmail.com>,
-    Namjae Jeon <linkinjeon@kernel.org>,
-    Hyunchul Lee <hyc.lee@gmail.com>,
-    Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-    Mark Fasheh <mark@fasheh.com>,
-    Joel Becker <jlbec@evilplan.org>,
-    Joseph Qi <joseph.qi@linux.alibaba.com>,
-    Heming Zhao <heming.zhao@suse.com>,
-    Mike Marshall <hubcap@omnibond.com>,
-    Martin Brandenburg <martin@omnibond.com>,
-    Amir Goldstein <amir73il@gmail.com>,
-    Anders Larsen <al@alarsen.net>,
-    Paulo Alcantara <pc@manguebit.org>,
-    Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-    Shyam Prasad N <sprasad@microsoft.com>,
-    Tom Talpey <tom@talpey.com>,
-    Bharath SM <bharathsm@microsoft.com>,
-    Phillip Lougher <phillip@squashfs.org.uk>,
-    Zhihao Cheng <chengzhihao1@huawei.com>,
-    Jori Koolstra <jkoolstra@xs4all.nl>,
-    Damien Le Moal <dlemoal@kernel.org>,
-    Naohiro Aota <naohiro.aota@wdc.com>,
-    Johannes Thumshirn <jth@kernel.org>,
-    Johannes Weiner <hannes@cmpxchg.org>,
-    "Michal Koutný" <mkoutny@suse.com>,
-    linux-doc@vger.kernel.org,
-    nvdimm@lists.linux.dev,
-    linux-cxl@vger.kernel.org,
-    v9fs@lists.linux.dev,
-    linux-fsdevel@vger.kernel.org,
-    linux-afs@lists.infradead.org,
-    linux-kernel@vger.kernel.org,
-    linux-btrfs@vger.kernel.org,
-    ceph-devel@vger.kernel.org,
-    codalist@coda.cs.cmu.edu,
-    ecryptfs@vger.kernel.org,
-    linux-erofs@lists.ozlabs.org,
-    linux-ext4@vger.kernel.org,
-    linux-f2fs-devel@lists.sourceforge.net,
-    fuse-devel@lists.linux.dev,
-    gfs2@lists.linux.dev,
-    linux-um@lists.infradead.org,
-    linux-mtd@lists.infradead.org,
-    jfs-discussion@lists.sourceforge.net,
-    driver-core@lists.linux.dev,
-    linux-nfs@vger.kernel.org,
-    linux-nilfs@vger.kernel.org,
-    ntfs@lists.linux.dev,
-    ntfs3@lists.linux.dev,
-    ocfs2-devel@lists.linux.dev,
-    devel@lists.orangefs.org,
-    linux-unionfs@vger.kernel.org,
-    linux-cifs@vger.kernel.org,
-    samba-technical@lists.samba.org,
-    cgroups@vger.kernel.org
-X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
-	aws-us-west-2-korg-listserv-alma10-1
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfLZd2TZBz3fD7
+	for <linux-erofs@lists.ozlabs.org>; Wed, 02 Dec 2026 13:00:57 +1100 (AEDT)
+Received: by mail-ot1-x330.google.com with SMTP id 46e09a7af769-8470d7d430fso6157728a34.3
+        for <linux-erofs@lists.ozlabs.org>; Tue, 01 Dec 2026 18:00:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796176855; x=1796781655; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qJ+uINFcOBkiRuqTiC/6/gYVN6k7WXb6dBpZbjgmo5o=;
+        b=MJa4Ehv1RKL18pI4YD6SNkwIYCNRC71ZQNbfIVQPiIU/Gj2jyos4raUGNkgc53LGLr
+         9gePLWdGAToDHW/7hDuIRBvQOqcwSgJXRBChIF2tYZCOI/3BflntyIbJMXVNmY017rUt
+         HV5UiFpp9TtMOK+leSSoW1wQvy2saeadi/Lvc=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796176855; x=1796781655;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qJ+uINFcOBkiRuqTiC/6/gYVN6k7WXb6dBpZbjgmo5o=;
+        b=EtRa9TIaHeOtSKFuNj3YEAITyLLcIhNRa37rqQg9eiJd4YPmO6oEqY7YxgV1/uXKOm
+         WVjgeDps4dpCCOCbhCaZ5EZJu0q23I+rXh3nMWgnjHcYPPeFhCUzLF4oWs7Do3/oaf0V
+         si1oXrYUECIAQnNaup1UDifN+s3AfiYXmAOPxgX9BwPwV9655OvejWet0mYPGZI0tfE8
+         ZqFSz+XadqRVk+q9fXb+excyVBOgfv9xk6gIeOVyxe6InOdEfyMLNMAI4AruOuYv2loT
+         1TnlM8we96xdk9IiXHDDJnt/V+bnRyjZXcZrwSuCu923J6urqpH4Ox0+WQbwOlQw37wr
+         0qkA==
+X-Gm-Message-State: APuU4Z8v3RcY0iaRb6RmaZ/410FP9refgXYRpAOxTEhHLxFvPMBkGJUp
+	eelYeeyZAiS+3+IFXVMF/Ysygg/V389fgzAEk5mxyCMYMmnKJMfIrtfWRiZHkam/bWo9N2ztnG7
+	5hFGkBw==
+X-Gm-Gg: AZFdTZdSDg1Gfoa4RIPXhiGGHseEuJnLC03zarnbpUeAGILYIWkR/KF3pKSxTIpBuyL
+	93uAHCFuSsohBaMdsF47DXgvdgditRaHxZ6YbLA81lfmt4jABpRJ4TYX/RAVXsu1YXQqwuqx393
+	I6DsPODVxk9EFJr2Iss/hktjXwHJTOvibI9JW3LrrOb7jw7g3v/ET1db+hQICEadPwoTpXmA+YD
+	YvGf/UPjvbUPE2j14vM9SzWt3L00o93UH9TJBhX937HydkCLLPwf+RdZBljsGhP5XOVOZRLC2eV
+	+7HDOtrN7vjxFj0FtwzPpf0v7sRLEedtTVyZ/S9lNMA8wnc4cWqTAwDNbIK5aW9PoKWjim/j+Pk
+	OL3ekv/PMGzcQTaiYZuuYKfYrqZKeblAdnNjbQHfIgNi81T5cwxuHEhz9vPZOD8rqGcZJNM9W6R
+	3hMAhzEpF1pAfAipqte78GPFil+l6ezAyYgLoR1jMqI3HrbXgxHBmdkVTH4ZXncx83SeaMI9JZ9
+	JA4SJs/pEFjvUZVdqEevFzfUGJ7xadDEZzuEnLJ3pRamTTFHwnmYwAWceXXVPPqKUwW/n00dJ+4
+	EtLvWFrfoAYuY8bG+vRXscxGPfSSx97OrOLcotxaNOXN6iHl+pMptPnJH6mVHlnikq5v6A==
+X-Received: by 2002:a05:6830:43aa:b0:81c:b9c6:16cc with SMTP id 46e09a7af769-86315611552mr43033116a34.6.1796176853949;
+        Tue, 01 Dec 2026 18:00:53 -0800 (PST)
+Received: from localhost (139.118.171.34.bc.googleusercontent.com. [34.171.118.139])
+        by smtp.gmail.com with UTF8SMTPSA id 46e09a7af769-863168bdc75sm30188354a34.8.2026.12.01.18.00.53
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 18:00:53 -0800 (PST)
+From: Junichi Uekawa <uekawa@chromium.org>
+To: linux-erofs@lists.ozlabs.org
+Cc: hsiangkao@linux.alibaba.com,
+	Junichi Uekawa <uekawa@chromium.org>
+Subject: [PATCH] erofs-utils: include/io.h: fix -Wsign-compare in erofs_pread()
+Date: Wed,  2 Dec 2026 11:00:53 +0900
+Message-ID: <20261202020053.1331597-1-uekawa@chromium.org>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -177,134 +86,42 @@ List-Subscribe: <mailto:linux-erofs+subscribe@lists.ozlabs.org>,
   <mailto:linux-erofs+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
+	aws-us-west-2-korg-listserv-alma10-1
 
-fuse_iget() returns NULL on any failure, and its callers turn that into
--ENOMEM. Return ERR_PTR(-ENOMEM) instead and pass the error on in the
-callers, so that fuse_iget() can forward the error of iget5_locked()
-once that returns ERR_PTR().
+In `include/erofs/io.h`, `erofs_pread()` compares `ssize_t read` against
+`size_t len` after checking `read < 0`. When C++ consumers (such as
+Android's `update_engine` and `apex-ls`) include `<erofs/io.h>` with
+`-Werror,-Wsign-compare`, compilation fails on `read != len`.
 
-No functional change.
+Cast `read` to `size_t` after the `read < 0` guard so `<erofs/io.h>`
+compiles cleanly under C++ `-Wsign-compare`.
 
-Signed-off-by: Konstantin Adzer <info@massivetech.ru>
+Fixes: 01b4e57cf8a0 ("erofs-utils: formalize erofs_pread()")
+Signed-off-by: Junichi Uekawa <uekawa@chromium.org>
 ---
- fs/fuse/dir.c     | 13 +++++++------
- fs/fuse/inode.c   | 14 +++++++++-----
- fs/fuse/readdir.c |  4 ++--
- 3 files changed, 18 insertions(+), 13 deletions(-)
+ include/erofs/io.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
-index a04d93d5fc44..e6bf99b76993 100644
---- a/fs/fuse/dir.c
-+++ b/fs/fuse/dir.c
-@@ -599,8 +599,9 @@ int fuse_lookup_name(struct super_block *sb, u64 nodeid, const struct qstr *name
- 	*inode = fuse_iget(sb, outarg->nodeid, outarg->generation,
- 			   &outarg->attr, ATTR_TIMEOUT(outarg),
- 			   attr_version, evict_ctr);
--	err = -ENOMEM;
--	if (!*inode) {
-+	if (IS_ERR(*inode)) {
-+		err = PTR_ERR(*inode);
-+		*inode = NULL;
- 		fuse_chan_queue_forget(fm->fc->chan, forget, outarg->nodeid, 1);
- 		goto out;
- 	}
-@@ -903,11 +904,11 @@ static int fuse_create_open(const struct mnt_idmap *idmap, struct inode *dir,
- 	ff->open_flags = outopenp->open_flags;
- 	inode = fuse_iget(dir->i_sb, outentry.nodeid, outentry.generation,
- 			  &outentry.attr, ATTR_TIMEOUT(&outentry), 0, 0);
--	if (!inode) {
-+	if (IS_ERR(inode)) {
- 		flags &= ~(O_CREAT | O_EXCL | O_TRUNC);
- 		fuse_sync_release(NULL, ff, flags);
- 		fuse_chan_queue_forget(fm->fc->chan, forget, outentry.nodeid, 1);
--		err = -ENOMEM;
-+		err = PTR_ERR(inode);
- 		goto out_err;
- 	}
- 	kfree(forget);
-@@ -1030,9 +1031,9 @@ static struct dentry *create_new_entry(const struct mnt_idmap *idmap, struct fus
+diff --git a/include/erofs/io.h b/include/erofs/io.h
+index 96309fd..7a4e3ce 100644
+--- a/include/erofs/io.h
++++ b/include/erofs/io.h
+@@ -99,7 +99,7 @@ static inline int erofs_pread(struct erofs_vfile *vf, void *buf,
+ 	read = erofs_io_pread(vf, buf, len, offset);
+ 	if (read < 0)
+ 		return read;
+-	return read != len ? -EIO : 0;
++	return (size_t)read != len ? -EIO : 0;
+ }
  
- 	inode = fuse_iget(dir->i_sb, outarg.nodeid, outarg.generation,
- 			  &outarg.attr, ATTR_TIMEOUT(&outarg), 0, 0);
--	if (!inode) {
-+	if (IS_ERR(inode)) {
- 		fuse_chan_queue_forget(fm->fc->chan, forget, outarg.nodeid, 1);
--		return ERR_PTR(-ENOMEM);
-+		return ERR_CAST(inode);
- 	}
- 	fuse_dentry_set_epoch(entry, epoch);
- 	kfree(forget);
-diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
-index 399e5b28c111..23a4bbf5dfa0 100644
---- a/fs/fuse/inode.c
-+++ b/fs/fuse/inode.c
-@@ -498,7 +498,7 @@ struct inode *fuse_iget(struct super_block *sb, u64 nodeid,
- 
- 		inode = new_inode(sb);
- 		if (!inode)
--			return NULL;
-+			return ERR_PTR(-ENOMEM);
- 
- 		fuse_init_inode(inode, attr, fc);
- 		fi = get_fuse_inode(inode);
-@@ -506,7 +506,7 @@ struct inode *fuse_iget(struct super_block *sb, u64 nodeid,
- 		fi->submount_lookup = fuse_alloc_submount_lookup();
- 		if (!fi->submount_lookup) {
- 			iput(inode);
--			return NULL;
-+			return ERR_PTR(-ENOMEM);
- 		}
- 		/* Sets nlookup = 1 on fi->submount_lookup->nlookup */
- 		fuse_init_submount_lookup(fi->submount_lookup, nodeid);
-@@ -517,7 +517,7 @@ struct inode *fuse_iget(struct super_block *sb, u64 nodeid,
- retry:
- 	inode = iget5_locked(sb, nodeid, fuse_inode_eq, fuse_inode_set, &nodeid);
- 	if (!inode)
--		return NULL;
-+		return ERR_PTR(-ENOMEM);
- 
- 	is_new_inode = inode_state_read_once(inode) & I_NEW;
- 	if (is_new_inode) {
-@@ -1716,8 +1716,8 @@ static int fuse_fill_super_submount(struct super_block *sb,
- 	fuse_fill_attr_from_inode(&root_attr, parent_fi);
- 	root = fuse_iget(sb, parent_fi->nodeid, 0, &root_attr, 0, 0,
- 			 fuse_get_evict_ctr(fm->fc));
--	if (!root)
--		return -ENOMEM;
-+	if (IS_ERR(root))
-+		return PTR_ERR(root);
- 	/*
- 	 * This inode is just a duplicate, so it is not looked up and
- 	 * its nlookup should not be incremented.  fuse_iget() does
-@@ -1858,6 +1858,10 @@ int fuse_fill_super_common(struct super_block *sb, struct fuse_fs_context *ctx)
- 
- 	err = -ENOMEM;
- 	root = fuse_get_root_inode(sb, ctx->rootmode);
-+	if (IS_ERR(root)) {
-+		err = PTR_ERR(root);
-+		goto err_free_vdax;
-+	}
- 	set_default_d_op(sb, &fuse_dentry_operations);
- 	root_dentry = d_make_root(root);
- 	if (!root_dentry)
-diff --git a/fs/fuse/readdir.c b/fs/fuse/readdir.c
-index c1e2a8fd834e..880b489ec42c 100644
---- a/fs/fuse/readdir.c
-+++ b/fs/fuse/readdir.c
-@@ -239,10 +239,10 @@ static int fuse_direntplus_link(struct file *file,
- 		inode = fuse_iget(dir->i_sb, o->nodeid, o->generation,
- 				  &o->attr, ATTR_TIMEOUT(o),
- 				  attr_version, evict_ctr);
--		if (!inode) {
-+		if (IS_ERR(inode)) {
- 			d_lookup_done(dentry);
- 			dput(dentry);
--			return -ENOMEM;
-+			return PTR_ERR(inode);
- 		}
- 
- 		fuse_dentry_set_epoch(dentry, epoch);
+ void erofs_io_close(struct erofs_vfile *vf);
 -- 
-2.56.1
-
+2.47.0
 
