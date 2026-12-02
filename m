@@ -1,51 +1,51 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B319606A31A
-	for <linux-erofs@archiver.kernel.org>; Wed,  2 Dec 2026 11:22:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 363DE606A31A
+	for <linux-erofs@archiver.kernel.org>; Wed,  2 Dec 2026 11:23:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1DVoLHj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUiY0BFR
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jfb2Z1f8Bz2xPb;
-	Wed, 02 Dec 2026 22:22:30 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796210550;
-	cv=none; b=hUSFZsJtXp+uF/EYFEOLhXKvkqcGuhALq1YfQn1kHEou3TCi8ZvlD/khIO5iFfUC3KCu0IGoWFASgCLd1W5Ku9JltqosmD4KSm+mzpj+l5DH2xThJ09AB42dR0fgS01VNFLqxATX0aJ7tl3W06iDP7MgoFkXuYE5KYmDr6ObaUF45WOrSvJV+X5swMSNxm2BJsmlSUOAB1J7pTsnKAcGXMeG67wjojRc+j2e1cVhWOWOOhhCf3YkUgrMsZqZnZTIgf+0B9YQVlXsYg73qSAf9bTMPVY5QZpd4bUkDgJM/jRthnNN+IT+K1kbu5WDThaimBYodxHnow9WAK5/q2uyVA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jfb386RgHz2xQK;
+	Wed, 02 Dec 2026 22:23:00 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796210580;
+	cv=none; b=fgyqDni5yOpQK+o+UygVnkju2pH+dW3fmMvLCoRzLG8u+StbrTUX+x4hruRoyf9JYhA/Hz0eyxSwsuKVBVqaWf+OiybExmbD2djrqOoWbZIrSY+7UBxDei0tP6pA7l3nmK/Dx3ZXXZEMu8/CZpnLEvw69S8m+DYatvB5hG6H1nN2XXjnrIdqyOKSPfoO6XM+YfDO74FTrjHPMwC5jOyAkiw/FRLolB6dENP7GZIonBHXABUEtrPk2oRjvbC213Txfx+R92kTy8/QeWf1E47twR5X4VN4Z81r27YimGDOtps+onBM+D4mEAXEqvFn7cak5f41JIvvn+dFEZKifTasEg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796210550; c=relaxed/relaxed;
-	bh=kD1ztD/8qJ9txHqt7JxMgBdIUaDYcYU1w6SP6x7lRS0=;
+	t=1796210580; c=relaxed/relaxed;
+	bh=63zMgd9OraqP8lzc4nZzncNo1IZkZvHZlNoxC1Wgh94=;
 	h=Message-ID:Date:MIME-Version:Cc:Subject:To:References:From:
-	 In-Reply-To:Content-Type; b=LQYdbW4HA5ABY5scWMG6pJUTo59qu15ww0NMkYfHmvVfOcjqC+fOOzB/kGEAZ0vPJAKApeWwBU0lgHA0wJPRuUBFx7W2omM1/x2vPmrihTcTuDHucpWiAQILVC7Kw0tGtSoPxB17GYgmBbiO4KbNZfWvXqCFbzA2DUnZ1Lob0rDA7DTO33Q3sOTeVsA8UXXS/dhIgwc7DJn//Tjp55ske2xGKWLCkk8b9W95qutjHGLS9S9GfTX/cKPYBiRSr3dTy76DyLx0bz30rIFFybZ/zbBSlzC57jF6Zo+qk0p6Xcq+9vj6FHy9mIwWHzQnGanxzJPx/2XczLR/DN5ovrYaiQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1DVoLHj; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=chao@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 In-Reply-To:Content-Type; b=hHgjb4VMBJk5C6qNxSdFEYjtZfGzFlw8wVqmrxSr2Xzi+g3mx/bCPT8bG4iKfGpdmPFwsMOVGXVUBu8DKCQsKZUcoU5f1km1CEbMhxaadLY+9S3XqM+1iDOsGnhQEnrdo0xkNqz7+9holmS0V6GgUfchmCtVzixf1Ix23EhEMdZUWa26I1bci8ujuZzK6sRKs0uDr34CShBzV5m2g7KDmDf3x19nf+x5mYYoNMs0vWr2QgMxJJTakGcCae+Ohp28QNn+dhAiqkXM7kCoe+3FRSPISr+c6nBRl5er/PMnG8kB2g0fhX98z5T19iUh4QxlcuEp1DI1dXRenKhaTN+rrw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUiY0BFR; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chao@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1DVoLHj;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUiY0BFR;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=chao@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=chao@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfb2Y2vyfz2xNC
-	for <linux-erofs@lists.ozlabs.org>; Wed, 02 Dec 2026 22:22:29 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfb382Zqkz2xNC
+	for <linux-erofs@lists.ozlabs.org>; Wed, 02 Dec 2026 22:23:00 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4964A4391F;
-	Wed,  2 Dec 2026 11:22:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74B761F00896;
-	Wed,  2 Dec 2026 11:22:25 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D55B143D0A;
+	Wed,  2 Dec 2026 11:22:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A2031F000C1;
+	Wed,  2 Dec 2026 11:22:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796210547;
-	bh=kD1ztD/8qJ9txHqt7JxMgBdIUaDYcYU1w6SP6x7lRS0=;
+	s=k20260515; t=1796210578;
+	bh=63zMgd9OraqP8lzc4nZzncNo1IZkZvHZlNoxC1Wgh94=;
 	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=n1DVoLHj9xPrg5QnHE9CWDI/zDSoLk5v1/9uGU23O5NOXyPT4Z3dJeNK7OV67ScpH
-	 BmB6/TuHfq8TIJVxtG1ccNQFn3Zt2olM8utLOrOOJdtVem9ajHQlk19AyVK+yPbaZ2
-	 D42Vweg+pfVT1x4ztMG8ug5U4zLqKQSTqWquUFaRprq72P2l8MfZ2mcIUmtXmHsYFh
-	 ClUj6peRHAEJu9VLYz8pCQRHRoaNM6Izx2BEXJ9apGu1sblztgmH9XREP/6Go7XRya
-	 AR/yT7RqV6gEt+PNf5GX9ydiTSHw2nE1mZ5KdsOHZc4xsZCaxkm37vum5XQWXz8nyB
-	 e9zDABAFO7zEQ==
-Message-ID: <a77932ad-eae2-4dd2-917a-36a2e1e0b555@kernel.org>
-Date: Wed, 2 Dec 2026 19:22:23 +0800
+	b=PUiY0BFRBvziXH1F62qfhUnUy60YPXEzcmRNAUSf2B1B33vmULx4u08qnK28ruJk6
+	 d+wm9YsOvATEfqbyktd8Pupi2lUxHLoBBXZQClwbIknXt0mUbU822bx0nGoXG5JgMI
+	 HYkZMjhd0X1KVBYe4DKUUAc3YS1NCLVa3qZeCFCf8NjlIpJ6w/W5exlClvomnlgb40
+	 NG/5Xa1i3a2CNwMqeg3DesRFlqjMMtx/5c72yD/08vWMnr7FqfMv0B9P2A4IRDdFKs
+	 Uazmw9F6t9oEAw24oJCgKmM+NkDTFMgoS6b52rhKvS9AVkDbGZ32yuzRq0BLYUdlmW
+	 2n+QHZICdWqrg==
+Message-ID: <1c83f2c3-5cc8-42c7-abdf-7e8b3d79ec05@kernel.org>
+Date: Wed, 2 Dec 2026 19:22:55 +0800
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -58,16 +58,16 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org, Yue Hu <zbestahu@gmail.com>, Jingbo Xu
- <jefflexu@163.com>, Sandeep Dhavale <dhavale@google.com>,
- Hongbo Li <hongbohbli@tencent.com>, Chunhai Guo <guochunhai@vivo.com>,
- linux-erofs@lists.ozlabs.org
-Subject: Re: [PATCH] erofs: use page_private() in z_erofs_is_shortlived_page()
-To: Nilay Vaish <nilayvaish@google.com>, Gao Xiang <xiang@kernel.org>
-References: <20261124033701.832938-1-nilayvaish@google.com>
+Cc: chao@kernel.org, niuzhiguo84@gmail.com, ke.wang@unisoc.com,
+ zbestahu@gmail.com, jefflexu@163.com, dhavale@google.com,
+ hongbohbli@tencent.com, guochunhai@vivo.com, linux-erofs@lists.ozlabs.org
+Subject: Re: [PATCH v2] erofs: print error code in erofs_err() of
+ erofs_readdir
+To: Zhiguo Niu <zhiguo.niu@unisoc.com>, xiang@kernel.org
+References: <20261201015307.1883761-1-zhiguo.niu@unisoc.com>
 Content-Language: en-US
 From: Chao Yu <chao@kernel.org>
-In-Reply-To: <20261124033701.832938-1-nilayvaish@google.com>
+In-Reply-To: <20261201015307.1883761-1-zhiguo.niu@unisoc.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -77,20 +77,23 @@ X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/24/26 11:37, Nilay Vaish wrote:
-> Short-lived pages are marked with set_page_private(), but
-> z_erofs_is_shortlived_page() tests the marker by reading page->private
-> directly.
+On 12/1/26 09:53, Zhiguo Niu wrote:
+> Under system stress tests, the following log frequently shows up:
+> erofs: (device dm-8): erofs_readdir: failed to readdir of logical
+> block 0 of nid 124
 > 
-> struct page is being shrunk as part of the memdesc work, and its private
-> field is one of those that will move. Direct users have to go through
-> the accessors before that can happen.
+> Without the err value, it is hard to tell whether the failure was
+> caused by an interrupted read (e.g. -EINTR) or a real I/O problem.
+> Print the error code so that we can get more clues to the problem.
 > 
-> Read the marker with page_private(), to match how it is set.
+> Also fix the similar codes in other erofs_err() call sites where a
+> real error code is available but not printed:
+> - erofs_read_superblock: "cannot read erofs superblock"
+> - z_erofs_init_pcpu_workers: per-cpu workers allocation and CPU
+>   hotplug init
+> - z_erofs_readahead: "readahead error at folio ... @ nid ..."
 > 
-> No functional change.
-> 
-> Signed-off-by: Nilay Vaish <nilayvaish@google.com>
+> Signed-off-by: Zhiguo Niu <zhiguo.niu@unisoc.com>
 Reviewed-by: Chao Yu <chao@kernel.org>
 
 Thanks,
