@@ -2,54 +2,55 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC3B260A2603
-	for <linux-erofs@archiver.kernel.org>; Wed,  2 Dec 2026 17:34:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9326960A5BD0
+	for <linux-erofs@archiver.kernel.org>; Wed,  2 Dec 2026 17:34:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=jzLcIgJC
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=suME6VCD
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jflHG6LTLz3brv;
-	Thu, 03 Dec 2026 04:34:02 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=210.118.77.12
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796232842;
-	cv=none; b=oXzztqxgfP7yKXgPizQNhXrsRoKwtzad+pHMknymcNlT06kGculJQS4CCjWWmZVVQXi9LGZGE4yNuUD8Ejeipza3/D875GYGqd3CklaQeZs6gN2EZUSD5OQmbYofhYswDC3rveKX/e0zvQkCb6K3xDh0jekIrXzQxvtR7O/q2AerRlk5vzU2+QO0KxgXs27aXlCttNJ/bKttlIjoWgvRlS0bX5ZBzu+d2UPhGYh5sgmt5c0L0D/F7/P6O+RUW3Q1bfxlPMWRHxB5AyWHQfANAC1Fa5mDL/efSvU5W0G7ZUamXljZGxIwgbeBo146m6CIa3RBiA4k/1djnp2vDps8sw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jflHK36KMz3c6S;
+	Thu, 03 Dec 2026 04:34:05 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=210.118.77.11
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796232845;
+	cv=none; b=M//jghMmrXmFTy7598N6fLs3oXvPoJ5E14OLWBCT/61DNSycKyaLPlK15gdtgi+vBWWgy3NRHBhYXPl/HyKPFM5x+fF80aK//q+kgwdZVm9hxw6BhGroimbhSYRy4K124ZGdRf3LUpeYaqjgM1KKxRhJAG/WOs45q9bE5ZkdVXUXjUrw5jOteuSu7cwhn2kS+ZMnS6h8lmsmuBl3+1Gp/+Bdv3eq6mfMgRJ15PcUc1FLTVcREzP+sNOian3dngJzZMH8V1ewQkfHcRIGkRoVMUg67Xo/Ux5rtJej/iQgjGfAO5I26mNkzS6JEbXK/z9b088ncJoH1w91BbjNlAdfjw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796232842; c=relaxed/relaxed;
-	bh=N3uT4wkHffmiom9fGO39eOFaKf1JC1H4L0GhUkzSStA=;
+	t=1796232845; c=relaxed/relaxed;
+	bh=L93WQIUcXRdzpUZsQKt5iJ12qJUNHPoezPJJVvIriLY=;
 	h=From:Date:Subject:MIME-Version:Message-Id:In-Reply-To:To:Cc:
-	 Content-Type:References; b=MtgAqywIOBKZLc7UF+mLdVsYHesAxwDy4s2WtzHPYMRw3dP9UQKivgP5aeHMcBwGZCZrQspPM0q+EInvXWC7h19vKCs1/hODzlBkzjFswuvEkOWZLnRF5lSCdeFA6UZzEeiCjwYQyJ0qqSgLUYfEWE9wn8ty5HLX8mPUOc71bPsCYkhu5quIMxqJLLRwzYAuBGbyrvMwBCmcvbKRinal4oTwfJ1DpikKXs6iMcU7rfsKl8qcrupxql5zOQDV7qYK2UNfwhSirB4o+4CFTn/yHucYlR0NE0m4qlq/GNrg18QguR+hBxBQMfo8FLTuBfOyzQDgzh7y9SgNSNF4/7/F+g==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=samsung.com; dkim=pass (1024-bit key; unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=jzLcIgJC; dkim-atps=neutral; spf=pass (client-ip=210.118.77.12; helo=mailout2.w1.samsung.com; envelope-from=m.wilczynski@samsung.com; receiver=lists.ozlabs.org) smtp.mailfrom=samsung.com
+	 Content-Type:References; b=WFWRKuosgIQSZJwCDVg5ibAXd8JqqgRqIZqCi8NlVL/6AhzkGOpwtsxdYJcBiT2IGaVAwWptxoJGI/Zvet1JEmaz7T+YndbKF7kUm1pwbW3vaKKv1Zf9PnPIsx9VSjkjODVFhsQPNADds9MeYMrbZxZHXvm5TZOJXrF3AwJcfj1CYKMvh1I+s/gSytkhZ9rie2rPbsu9BmobBl3gIxgJa5TSyEHNxUqJK3EaXs691vT3Q1HeUVSfDE4JJFtQAhuJPQ+dkPyiyGEGGCvcfvR4Dxy524+eddlMn34F/cKGN0e8EuNGKKRgO6rypG3JJKfVzfwNyg8UYVmdd3Ae467Xlg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=samsung.com; dkim=pass (1024-bit key; unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=suME6VCD; dkim-atps=neutral; spf=pass (client-ip=210.118.77.11; helo=mailout1.w1.samsung.com; envelope-from=m.wilczynski@samsung.com; receiver=lists.ozlabs.org) smtp.mailfrom=samsung.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=jzLcIgJC;
+	dkim=pass (1024-bit key; unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=suME6VCD;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=samsung.com (client-ip=210.118.77.12; helo=mailout2.w1.samsung.com; envelope-from=m.wilczynski@samsung.com; receiver=lists.ozlabs.org)
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=samsung.com (client-ip=210.118.77.11; helo=mailout1.w1.samsung.com; envelope-from=m.wilczynski@samsung.com; receiver=lists.ozlabs.org)
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jflHF6tpkz3c2R
-	for <linux-erofs@lists.ozlabs.org>; Thu, 03 Dec 2026 04:34:01 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jflHJ317Cz3c2R
+	for <linux-erofs@lists.ozlabs.org>; Thu, 03 Dec 2026 04:34:04 +1100 (AEDT)
 Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261202173351euoutp024449c7706f2b91a2da34722dacdac982~tgD5DhVQ90843908439euoutp02Y;
-	Wed,  2 Dec 2026 17:33:51 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261202173351euoutp024449c7706f2b91a2da34722dacdac982~tgD5DhVQ90843908439euoutp02Y
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261202173354euoutp017feb79012c78e2db69dd6ac84c637e23~tgD7uAfXv1896918969euoutp01n;
+	Wed,  2 Dec 2026 17:33:54 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261202173354euoutp017feb79012c78e2db69dd6ac84c637e23~tgD7uAfXv1896918969euoutp01n
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796232831;
-	bh=N3uT4wkHffmiom9fGO39eOFaKf1JC1H4L0GhUkzSStA=;
+	s=mail20170921; t=1796232834;
+	bh=L93WQIUcXRdzpUZsQKt5iJ12qJUNHPoezPJJVvIriLY=;
 	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=jzLcIgJCU9Q3tj89cwW+QcVnw8nJics+yuHgLQLN7tnLoc0Rej6Jg87/nzvB96tjH
-	 rwGv3pX5/4m+X/bXlKjzN1cflVTOi1wu033Wi6SNWri3awGZAxWJuF/6KtKIFCmddP
-	 /oU4cjC1gL2rbnPyzf+ZsS251edf0togsHXpCWmg=
+	b=suME6VCD8hZX2v6kjkSMJELfqlmWID/YfZ49XlowMxn5+i+wtaYnFdP/vY2WVFgVd
+	 KZat+P2T/X3VEphYzOW9ghtvJyp17GcivxEn7VRXZjIy32BzlM6E0JfIpb5hOC0uBH
+	 79ClFLpsAN5cfBTBP3LeJx0wl3l5KdjcsQnVYRzE=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
 	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202173350eucas1p2b748891d4947bd4c498b701c4357849b~tgD4p3GJ_2481824818eucas1p2D;
-	Wed,  2 Dec 2026 17:33:50 +0000 (GMT)
+	20261202173352eucas1p2d976742de8a458d459de6650e3771c89~tgD6oNRY62516125161eucas1p28;
+	Wed,  2 Dec 2026 17:33:52 +0000 (GMT)
 Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
 	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202173348eusmtip2c4160bcb2e07188be9e252753ba7d49b~tgD2uxjIt1047710477eusmtip2I;
-	Wed,  2 Dec 2026 17:33:48 +0000 (GMT)
+	20261202173350eusmtip2fc37dbb134c7f486afc2b5f8f92d55aa~tgD4t87UF1126211262eusmtip2M;
+	Wed,  2 Dec 2026 17:33:50 +0000 (GMT)
 From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Wed, 02 Dec 2026 18:32:47 +0100
-Subject: [PATCH v3 03/18] lib/lz4: add lz4hc_mem_compress()
+Date: Wed, 02 Dec 2026 18:32:48 +0100
+Subject: [PATCH v3 04/18] zram: lz4/lz4hc: size the streams by the library's
+ constants
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -62,7 +63,7 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-lz4-vendor-upstream-v3-3-a53bffa82fbb@samsung.com>
+Message-Id: <20261202-lz4-vendor-upstream-v3-4-a53bffa82fbb@samsung.com>
 In-Reply-To: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
 To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
 	<nathan@kernel.org>,  Nick Desaulniers <ndesaulniers@google.com>,  Bill
@@ -93,88 +94,121 @@ Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
 	linux-mm@kvack.org, linux-doc@vger.kernel.org,  Jonathan Corbet
 	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
 X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2677;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3861;
 	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=PDzWkBBf/CQntYJF/7UmGMbfELNBowzXmOENrrai9rw=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLhJU+WTPduFjthWjEf8apt79U973KsT7zbvqrORui5
-	+uXWJwR6yhlYRDjYJAVU2Q5uzHaSPIfw9Py449/wcxhZQIZwsDFKQATqdZi+GepGfkn7/jP/K9O
-	Bu7voj7OPPVZx3Z/r5JJcbBl7f72sGmMDIf/yP74l3brm4WgwNFH53491dAM1Q/Z8c9fTSCh4qB
-	xIDsA
+	bh=yB0BUmmNEPzAECDl42O003JnV1NwLpWLkl16tYfkJkE=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLhJXqbhA9EDjzyKqA0k0aCYJzXmmxtkx95D75w5mY1
+	cf/TPnO31HKwiDGwSArpshydmO0keQ/hqflxx//gpnDygQyhIGLUwAm0qXFyNBztuRrl8ZHjvSu
+	UO4IPV+7piWqmXWryxYfUro9UdpKNYHhr/C6e56VOXNf+7gpTExXVbjYfOGj4fufV6TezDm1/MV
+	XG24A
 X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
 	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261202173350eucas1p2b748891d4947bd4c498b701c4357849b
+X-CMS-MailID: 20261202173352eucas1p2d976742de8a458d459de6650e3771c89
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202173350eucas1p2b748891d4947bd4c498b701c4357849b
+X-RootMTR: 20261202173352eucas1p2d976742de8a458d459de6650e3771c89
 X-EPHeader: CA
-X-CMS-RootMailID: 20261202173350eucas1p2b748891d4947bd4c498b701c4357849b
+X-CMS-RootMailID: 20261202173352eucas1p2d976742de8a458d459de6650e3771c89
 References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
-	<CGME20261202173350eucas1p2b748891d4947bd4c498b701c4357849b@eucas1p2.samsung.com>
+	<CGME20261202173352eucas1p2d976742de8a458d459de6650e3771c89@eucas1p2.samsung.com>
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-LZ4HC states are LZ4HC_MEM_COMPRESS bytes at every level. That stops
-being true when the vendored compressor comes in later in this series:
-upstream's levels 10 and up use an optimal parser whose ~64K workspace
-follows the state, so a state for those levels is larger.
+<linux/lz4.h> gives the size of a compression stream as
+LZ4_MEM_COMPRESS and LZ4HC_MEM_COMPRESS, and lz4_create() and
+lz4hc_create() allocate by them. The dictionary streams and the per-page
+memcpy() use sizeof() instead, and BUILD_BUG_ON()s tie the two together.
 
-Add lz4hc_mem_compress(), which gives the size of a state for a
-compression level, so that zram and f2fs can size theirs by it before
-the switch. It returns LZ4HC_MEM_COMPRESS at every level for now.
+Use the constants throughout. The vendored library that replaces the
+fork later in this series declares LZ4_stream_t and LZ4_streamHC_t as
+incomplete types, as upstream does, so sizeof() stops compiling; the
+library asserts the constants against upstream's layout at build time
+instead.
+
+lz4hc allocates its streams by lz4hc_mem_compress(params->level): with
+the vendored library, levels 10 and up need a workspace after the state.
+The per-page memcpy() keeps copying LZ4HC_MEM_COMPRESS bytes, the state
+alone, since the workspace holds nothing between calls.
 
 Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 ---
- include/linux/lz4.h | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ drivers/block/zram/backend_lz4.c   |  6 ++----
+ drivers/block/zram/backend_lz4hc.c | 13 +++++++------
+ 2 files changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/include/linux/lz4.h b/include/linux/lz4.h
-index 0df69e2b1ad523c291e3a96ab5595df9239f7252..156f493c4a2ca5eb689d9beaf6d25611dd4e9c83 100644
---- a/include/linux/lz4.h
-+++ b/include/linux/lz4.h
-@@ -156,6 +156,19 @@ typedef union {
- #define LZ4_MEM_COMPRESS	LZ4_STREAMSIZE
- #define LZ4HC_MEM_COMPRESS	LZ4_STREAMHCSIZE
+diff --git a/drivers/block/zram/backend_lz4.c b/drivers/block/zram/backend_lz4.c
+index bad648c158da5011c1fb1af450139d3ed599294b..11c8a9c3b6f66c80241b1b99c5c1056bf97b8a51 100644
+--- a/drivers/block/zram/backend_lz4.c
++++ b/drivers/block/zram/backend_lz4.c
+@@ -35,7 +35,7 @@ static int lz4_setup_params(struct zcomp_params *params)
+ 	if (!params->dict || !params->dict_sz)
+ 		return 0;
  
-+/**
-+ * lz4hc_mem_compress() - size of an LZ4HC state for a compression level
-+ * @compressionLevel: the level the state is used at
-+ *
-+ * Return: the size to allocate for the @wrkmem of LZ4_compress_HC() and
-+ *	for a stream passed to LZ4_resetStreamHC() at @compressionLevel.
-+ *	It is LZ4HC_MEM_COMPRESS at every level for now.
-+ */
-+static inline size_t lz4hc_mem_compress(int compressionLevel)
-+{
-+	return LZ4HC_MEM_COMPRESS;
-+}
-+
- /*-************************************************************************
-  *	Compression Functions
-  **************************************************************************/
-@@ -314,7 +327,7 @@ int LZ4_decompress_safe_partial(const char *source, char *dest,
-  *	value between 1 and LZ4HC_MAX_CLEVEL will work.
-  *	Values >LZ4HC_MAX_CLEVEL behave the same as 16.
-  * @wrkmem: address of the working memory.
-- *	This requires 'wrkmem' of size LZ4HC_MEM_COMPRESS.
-+ *	This requires 'wrkmem' of size lz4hc_mem_compress(compressionLevel).
-  *
-  * Compress data from 'src' into 'dst', using the more powerful
-  * but slower "HC" algorithm. Compression is guaranteed to succeed if
-@@ -327,7 +340,8 @@ int LZ4_compress_HC(const char *src, char *dst, int srcSize, int dstCapacity,
+-	dict_stream = vzalloc(sizeof(*dict_stream));
++	dict_stream = vzalloc(LZ4_MEM_COMPRESS);
+ 	if (!dict_stream)
+ 		return -ENOMEM;
  
- /**
-  * LZ4_resetStreamHC() - Init an allocated 'LZ4_streamHC_t' structure
-- * @streamHCPtr: pointer to the 'LZ4_streamHC_t' structure
-+ * @streamHCPtr: pointer to the 'LZ4_streamHC_t' structure, of
-+ *	lz4hc_mem_compress(compressionLevel) bytes
-  * @compressionLevel: Recommended values are between 4 and 9, although any
-  *	value between 1 and LZ4HC_MAX_CLEVEL will work.
-  *	Values >LZ4HC_MAX_CLEVEL behave the same as 16.
+@@ -57,8 +57,6 @@ static void lz4_destroy(struct zcomp_ctx *ctx)
+ 
+ static int lz4_create(struct zcomp_params *params, struct zcomp_ctx *ctx)
+ {
+-	BUILD_BUG_ON(sizeof(LZ4_stream_t) != LZ4_MEM_COMPRESS);
+-
+ 	ctx->context = vmalloc(LZ4_MEM_COMPRESS);
+ 	if (!ctx->context)
+ 		return -ENOMEM;
+@@ -76,7 +74,7 @@ static int lz4_compress(struct zcomp_params *params, struct zcomp_ctx *ctx,
+ 					ctx->context);
+ 	} else {
+ 		/* Cstrm needs to be reset */
+-		memcpy(ctx->context, params->drv_data, sizeof(LZ4_stream_t));
++		memcpy(ctx->context, params->drv_data, LZ4_MEM_COMPRESS);
+ 		ret = LZ4_compress_fast_continue(ctx->context, req->src,
+ 						 req->dst, req->src_len,
+ 						 req->dst_len, params->level);
+diff --git a/drivers/block/zram/backend_lz4hc.c b/drivers/block/zram/backend_lz4hc.c
+index 5825c8ba78dac0faa42a8adfa5dabe6362d7240e..0d86bc4091c1fa167168d14f61fec253165d009c 100644
+--- a/drivers/block/zram/backend_lz4hc.c
++++ b/drivers/block/zram/backend_lz4hc.c
+@@ -41,7 +41,7 @@ static int lz4hc_setup_params(struct zcomp_params *params)
+ 	if (!params->dict || !params->dict_sz)
+ 		return 0;
+ 
+-	dict_stream = vzalloc(sizeof(*dict_stream));
++	dict_stream = vzalloc(lz4hc_mem_compress(params->level));
+ 	if (!dict_stream)
+ 		return -ENOMEM;
+ 
+@@ -64,9 +64,7 @@ static void lz4hc_destroy(struct zcomp_ctx *ctx)
+ 
+ static int lz4hc_create(struct zcomp_params *params, struct zcomp_ctx *ctx)
+ {
+-	BUILD_BUG_ON(sizeof(LZ4_streamHC_t) != LZ4HC_MEM_COMPRESS);
+-
+-	ctx->context = vmalloc(LZ4HC_MEM_COMPRESS);
++	ctx->context = vmalloc(lz4hc_mem_compress(params->level));
+ 	if (!ctx->context)
+ 		return -ENOMEM;
+ 	return 0;
+@@ -82,8 +80,11 @@ static int lz4hc_compress(struct zcomp_params *params, struct zcomp_ctx *ctx,
+ 				      req->dst_len, params->level,
+ 				      ctx->context);
+ 	} else {
+-		/* Cstrm needs to be reset */
+-		memcpy(ctx->context, params->drv_data, sizeof(LZ4_streamHC_t));
++		/*
++		 * Cstrm needs to be reset.  Copy the state only: a
++		 * workspace after it holds nothing between calls.
++		 */
++		memcpy(ctx->context, params->drv_data, LZ4HC_MEM_COMPRESS);
+ 		ret = LZ4_compress_HC_continue(ctx->context, req->src, req->dst,
+ 					       req->src_len, req->dst_len);
+ 	}
 
 -- 
 2.34.1
