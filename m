@@ -1,67 +1,107 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C64DE606A322
-	for <linux-erofs@archiver.kernel.org>; Wed,  2 Dec 2026 21:55:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58B91606A322
+	for <linux-erofs@archiver.kernel.org>; Thu,  3 Dec 2026 02:27:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XTeQRIHp
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=huyMO8bJ
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jfs5D73z1z3cNV;
-	Thu, 03 Dec 2026 08:55:44 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::f48"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796248544;
-	cv=none; b=kJpQIoEBgGem66iglOTUG7VFWnxHf00QDjce9X15UdRjKRU8AeRlcCVNJBbzcZIXi41nQ5TB+QYnTbN1ltWYkt3ST63dREBTXhrHnSVi7CTxpffDx5JA797YDUmV5pULgUGuRPSVLN8Q2XgsilIFbpvVDcREdMgRwpw5qNoTp1zZlNWjccPNvZm7+X5ccsMcj8Pv0qPuYlm03h1ETH9SbxH95qooGHEwz40AG6/vtEhMUlMUqLkYRZONi1SEbuUNrL74aPrSpMoVlvxVe3hOUsG8XomCqDAWkpsqaxXEFEirKdcl9qbp4/3/V+yL1PFRGifb/R0rdrYSvS6bA+FOgA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jfz6F70Dfz3cfq;
+	Thu, 03 Dec 2026 13:27:01 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::436"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796264821;
+	cv=none; b=kogECh8wOFl0RaqVZhBFRdEvd2tPxtaeila3yHOD+fkKBJR3hreOIoD9o1Dxp4Zb4/24WrkmOB4NNYRLgqkhbLG15ZOECAUuvrVx6apDLOMjjOu9RMUBBpiI5veoBL1FDw38+CXiBtUNE1HyVopx/OUKc+a3edByfecDbygf33zv6o/hgkGkEq7St1ZpPX3o2tpSY7T/bWbqk9hEWcOcmRQWtmy+KdPo75TzAupbqbkskfylcuil/Oh5TXBXlfPgmG8HyZnqUEpwZz0wbIFR/u+6S19vy6H98tzLXhpNGNmLJP9tYk6BE4PqaUtoC76ToVQAopNScoYexhrmc5P5xA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796248544; c=relaxed/relaxed;
-	bh=HO2oBYnnyu8IqKVJFEfhBU+TE+M04WC5M6+vSJv0nNM=;
-	h=Date:Mime-Version:Message-ID:Subject:From:To:Cc:Content-Type; b=fmt1E+umJpJJFwz+ut7gsoBSkuBMIF+JW2PMj4kDDIJIRaLC1lqW8yTGajqoB6QJSlIlmwmpwktaF3axox+RNmK/B7PC5KN5IUoe7ESaR1iGjBI3sizt1XoaJUD1ZFOAKqfQgNowr9iSN1nCVk1cTLs868ilgVdQnigZoKCbbnJb4UFfoPvXSpmLvSSbiCPM9jVIl8PM2VMGqUxBW8G6mfoTLhylTWww/M/SusH6xF+SajtKfnOAydw4Sbl+rvnSQ2FIWCbLwo5x19aj8fsB78AA8P0nOmQYurS/eQbyvLcEgDXsX8Eu08Tki+7OwyN3c/wI8dHdxBWA2nWC5zCa2w==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XTeQRIHp; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::f48; helo=mail-qv1-xf48.google.com; envelope-from=325mqawkkc6qveqceowlmksskpi.gsqpmryb-ivsjwpmwxw.sdpefw.svk@flex--ramyakshi.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--ramyakshi.bounces.google.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
+	t=1796264821; c=relaxed/relaxed;
+	bh=ZuWHotirrXo5v4RAc/fyfjDZBuY9GdPowdqT6Eyte44=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=oPgVjrummpxSLGloiVtdHu/tQRAAuAZO8OMWa4zHyMmSh2T+RWSoaWmrAnigGQWDtaMLp2MDy5Q0GGhhYWxN+Pz5vIZNaM7mXfh3zmNbTlJgvx/Kt2VDtOdvIMNIgc4OTt0LJ72r+KgPIrawS0BwwbuQnwTksdYTqIK1UkVmvt9BffepQHEXqJxmDDxgtNnaxrw5yoqaM3Iv9b1SDukZsQPKh1kJMnd6IwwCKcS9qg58pRtAG86a9zX39af0ipSQAj0VxdTyejWlhanjxY1mpsQEtLNT6FUWrnYZNaZwohNrHlcPdOGacNwtulN7VtA5e3jdpG61uZ4k15l5Beq2qQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=chromium.org; dkim=pass (1024-bit key; unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=huyMO8bJ; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::436; helo=mail-pf1-x436.google.com; envelope-from=senozhatsky@chromium.org; receiver=lists.ozlabs.org) smtp.mailfrom=chromium.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=chromium.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XTeQRIHp;
+	dkim=pass (1024-bit key; unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=huyMO8bJ;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--ramyakshi.bounces.google.com (client-ip=2607:f8b0:4864:20::f48; helo=mail-qv1-xf48.google.com; envelope-from=325mqawkkc6qveqceowlmksskpi.gsqpmryb-ivsjwpmwxw.sdpefw.svk@flex--ramyakshi.bounces.google.com; receiver=lists.ozlabs.org)
-Received: from mail-qv1-xf48.google.com (mail-qv1-xf48.google.com [IPv6:2607:f8b0:4864:20::f48])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=chromium.org (client-ip=2607:f8b0:4864:20::436; helo=mail-pf1-x436.google.com; envelope-from=senozhatsky@chromium.org; receiver=lists.ozlabs.org)
+Received: from mail-pf1-x436.google.com (mail-pf1-x436.google.com [IPv6:2607:f8b0:4864:20::436])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfs5C336Wz3cGK
-	for <linux-erofs@lists.ozlabs.org>; Thu, 03 Dec 2026 08:55:42 +1100 (AEDT)
-Received: by mail-qv1-xf48.google.com with SMTP id 6a1803df08f44-9213730b07eso220380046d6.1
-        for <linux-erofs@lists.ozlabs.org>; Wed, 02 Dec 2026 13:55:42 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jfz6D4rc2z3cfR
+	for <linux-erofs@lists.ozlabs.org>; Thu, 03 Dec 2026 13:26:59 +1100 (AEDT)
+Received: by mail-pf1-x436.google.com with SMTP id d2e1a72fcca58-8b32bc605d9so6645335b3a.2
+        for <linux-erofs@lists.ozlabs.org>; Wed, 02 Dec 2026 18:26:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796248540; x=1796853340; darn=lists.ozlabs.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HO2oBYnnyu8IqKVJFEfhBU+TE+M04WC5M6+vSJv0nNM=;
-        b=XTeQRIHpEMBX63u+fq4vUGvZfmCtzFFq5unLcx8jlxduXZIsmXslpMddnVpxG5JtcI
-         cN6Bl7FGFE5YJpKZPL5KWuR7DqSi7MMNacyqEmRng0CWW/rKxALeNycjWlWfgjlJ6Hmg
-         bIrbIB/YBvqsvRxU5Q+BHQYzh+XqbFT+AL33XIfIKXIWfiKPjY+jFs0K+0PSzCRgI6OH
-         8inaKWHrEKGsawgSW2LxnXVfY97TSkxdIZhZRJnTIHIbGwUYqlsLSFG5rNqy70jXchW7
-         38kUkufG7dNJCcSKMNzvBgMhAnMfNVcsE5qqa9DOG8SYw7eParjxLSuuYbGW8A4GcMwP
-         xalg==
+        d=chromium.org; s=google; t=1796264816; x=1796869616; darn=lists.ozlabs.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZuWHotirrXo5v4RAc/fyfjDZBuY9GdPowdqT6Eyte44=;
+        b=huyMO8bJCKzjGpU8NnXINLe3qH9ldZD1cjZLKajp3/u9YX7zThgW91M8ZU1gxQi2kO
+         KCt0Qiis/KIe79kaD8iZ1N511E1/vofyy9b63qpLrVGkpahPQGfn7icn0MfXQXvRvpo9
+         peV/fCb6/RSHpXi8aGv1iB2ny2Os9IkbnGdGk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796248540; x=1796853340;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
+        d=1e100.net; s=20260707; t=1796264816; x=1796869616;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HO2oBYnnyu8IqKVJFEfhBU+TE+M04WC5M6+vSJv0nNM=;
-        b=Z6a5SIT8ez84qq5dXV1a21hPBPbxroivdaZQSASvtfIeRLNv0e72MbabtUgRgLE8EG
-         lxsFgRgcL7tf/xGfYeMfhOsfWwouBF8O05Rn7kEkylONAVBcdewdcVqh/tdf73XM/O+3
-         a3LG87w/bTqVG+sHLgSepbY+G5wuatP9XIBxqvuUIV2uPuZq4ls9vT48LD+x+VrK3Cr7
-         O693LDclPoIk+R8fgPPBjKPpaD/YYYvvbJ30Xon92R3JA/5rFFCSR1Or2dO9bQyRYh8+
-         t/1v3z9d8iuwzGrfHzTwBek2iD5UPyiCBu3kMoE58s9NyW/fXS/gidBor+2JlRI27BPf
-         jUrw==
-X-Gm-Message-State: APuU4Z948mrmLS6sVmB/aIx0l7wdjZgdInU2Y+ZX2tblv9xW0HU1EH2u
-	a5JxadzabGMAX/2WANErzd0CFJEiAp37X0snZb4kMFapJceBJiThGgGHqdaTMA+Up4yB0P3XzHs
-	0mj01mXOZ01VP+rOXwQYgKDrElRfXoeqUmQGeo+kRkunXo+TBoFopd2A7MBHxSsO+H8GvliPv8w
-	tVCYRckrKmlTPA8FY+v+uQjSRdVW2xpVoQUSH9Ffx19vnyHF1L+jLiO6k6eh+1
-X-Received: from qvbcp20.prod.google.com ([2002:ad4:4af4:0:b0:920:f52c:27a3])
- (user=ramyakshi job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6214:27e3:b0:921:26fe:737a with SMTP id 6a1803df08f44-92134a8b20fmr803472816d6.35.1796248539545;
- Wed, 02 Dec 2026 13:55:39 -0800 (PST)
-Date: Wed,  2 Dec 2026 21:55:31 +0000
+        bh=ZuWHotirrXo5v4RAc/fyfjDZBuY9GdPowdqT6Eyte44=;
+        b=DVcEfsGPcbaqPPRdKvM3ccWpsS/eFuVElAAY3dnp5p0h2XPUY5xebZ7K0cM+CW42fz
+         jzlrf/edpqIpMC84aZ9RLpV8tzAImSMOoI7nq4UhNEznNF1IyN4iGhhdR+UL3Iya0GYu
+         IyjP4oEs+e6LfLkB1nrq72fj9mcSMMi2PzIUGZZF9eEs+HFNhteDXKbvGgaID26iB+YB
+         gCVUyAjWaC2KH6w8XntO+RQOLdYa+XFTNYs52TjAOpTTZjWF5V8wN+W/xAL/M2gCebl1
+         oWNp0Xk/3cRIfkVKwGM3A88uCb9Cgdl6CRY48ljNKBR7qBlnk8UNcd4FsuF/4I+NXEg+
+         3fqA==
+X-Forwarded-Encrypted: i=1; AL+hErG1vXFQSi1A52YOBSgacrH0iJJ6dzc7r6dzDGPOSrXz2myXjui4+ulSPVW1fe45tEgDQm7pPdegI59nDw==@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z/VqNdyF+Q455DAHMUapmCFPz32L2BfEFm+82NtdK7W51MR1Dqf
+	b5gxIWk/p1KZO1af6QMt7XorG3Xf5vpEQH6+ZmxdY2l3MGcwQirEcZ26pfB36/lUVQ==
+X-Gm-Gg: AZFdTZdqwlWDhoxNrxKjcvJAyj/YT8rHryHEIu+fx14QSk58/YePkIl1zbf/FwQ+QKd
+	5igVcCKV/X1/Z+VsIEk2asOlWaGXxmNReFstGcfUOrTwhL3AgzSbZVLYP87oFoFXy9geYNljnIU
+	7GTnfJcjTlnujvd/Ka6laH6JmWJzRQDIpOPP1PsvNMVg1Xk1rUHDQIB5aRY5QUHLi0lqE3jV3DD
+	jz/2g8RvHtRo4LDUr/1CGdNc3IzJGCWP3PCcddLorcHTSea9ABKlJGBRGppUi5kNGJLxKSngZye
+	UDbu+Xuicam/gptuoNjm5cPDnh4EWAhTuNhqAJeps6EQ4/6BjDNt68zJR76lroI7lDPs5KA75yb
+	mLIdE5Febb2H/o8dO4D2wVgfau3ggfirNMav+M1ne5CERH72O5DEzPXB+Tz3/NUrDAYssd1hMmR
+	MeI23r1Utnrgq8UygB8GLvnjsCqCAvSYg3jGNtZLgLRiJTpiYL1zlWQG8R4Ti8xa8T/opqcant0
+	azzhEwSuiTYFfCgQA4uz8Zv+XYI1xPHDlfbN78LBWckLvp2dylqdFws0ZD0KnZrmtZ5FmG0I9kY
+	+/SWFZxyrfp8nKFzw5twdNFmLCABCr4W7e23oOwCkDkAY5soiSzYW+jYfAygA4Y9IHHwyA==
+X-Received: by 2002:a05:6a00:1ca7:b0:880:4b56:dc28 with SMTP id d2e1a72fcca58-8c87b9cfac2mr43595284b3a.15.1796264816319;
+        Wed, 02 Dec 2026 18:26:56 -0800 (PST)
+Received: from google.com ([2a00:79e0:2031:6:e18c:e957:aa04:7114])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8cc4eb26293sm19327408b3a.16.2026.12.02.18.26.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 18:26:55 -0800 (PST)
+Date: Thu, 3 Dec 2026 11:26:46 +0900
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Michal Wilczynski <m.wilczynski@samsung.com>
+Cc: Nathan Chancellor <nathan@kernel.org>, 
+	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
+	Justin Stitt <justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>, 
+	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>, 
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
+	Minchan Kim <minchan@kernel.org>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Jens Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>, 
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, linux-alpha@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org, 
+	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, 
+	Yann Collet <yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang <xiang@kernel.org>, 
+	Chao Yu <chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Eric Biggers <ebiggers@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	David Laight <david.laight.linux@gmail.com>, Sungguk <sungguk.na@samsung.com>, 
+	Jaehoon Chung <jh80.chung@samsung.com>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	linux-erofs@lists.ozlabs.org, linux-f2fs-devel@lists.sourceforge.net, 
+	linux-crypto@vger.kernel.org, linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+	Jonathan Corbet <corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
+Subject: Re: [PATCH v3 13/18] zram: lz4hc: compress levels above 9 as level 9
+Message-ID: <axDTLreo7yRoRPrp@google.com>
+References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+ <CGME20261202173411eucas1p14d1249acc61409955248334d8cb8e96a@eucas1p1.samsung.com>
+ <20261202-lz4-vendor-upstream-v3-13-a53bffa82fbb@samsung.com>
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -72,58 +112,36 @@ List-Subscribe: <mailto:linux-erofs+subscribe@lists.ozlabs.org>,
   <mailto:linux-erofs+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202215532.380967-1-ramyakshi@google.com>
-Subject: [PATCH] erofs-utils: lib: fix misaligned word load in erofs_memcmp2()
-From: Ramyakshi Mallik <ramyakshi@google.com>
-To: linux-erofs@lists.ozlabs.org
-Cc: xiang@kernel.org, Ramyakshi Mallik <ramyakshi@google.com>
-Content-Type: text/plain; charset="UTF-8"
-X-Spam-Status: No, score=-26.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202-lz4-vendor-upstream-v3-13-a53bffa82fbb@samsung.com>
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If both buffers have the same misalignment, erofs_memcmp2() first
-compares single bytes until it reaches a word boundary.  If those bytes
-differ, it only breaks out of that loop and then goes on to read whole
-words through the still-misaligned pointers.
+On (26/12/02 18:32), Michal Wilczynski wrote:
+[..]
+> +++ b/drivers/block/zram/backend_lz4hc.c
+> @@ -36,6 +36,16 @@ static int lz4hc_setup_params(struct zcomp_params *params)
+>  		 */
+>  		pr_err("invalid compression level %d\n", params->level);
+>  		return -EINVAL;
+> +	} else if (params->level >= LZ4HC_OPT_MIN_CLEVEL) {
+> +		/*
+> +		 * These levels select LZ4's optimal parser, which on a page
+> +		 * compresses 2-5 times slower than level 9 for well under
+> +		 * 1% smaller output.  It suits data compressed once and
+> +		 * read many times, not swap.
+> +		 */
+> +		pr_info("level %d compresses as level %d\n", params->level,
+> +			LZ4HC_OPT_MIN_CLEVEL - 1);
+> +		params->level = LZ4HC_OPT_MIN_CLEVEL - 1;
+>  	}
 
-The returned length is still correct, but the misaligned load is
-undefined behavior and is reported by -fsanitize=alignment (e.g. with
-`mkfs.erofs -zdeflate,6`):
-
-  dedupe.c:33:8: runtime error: load of misaligned address
-  0x7f86a9a5a025 for type 'const uintptr_t', which requires 8 byte
-  alignment
-
-Return the matched length as soon as a mismatch is found instead.
-
-Fixes: 281c097dcfe8 ("erofs-utils: optimize dedupe matching")
-Assisted-by: Gemini:Neon
-Signed-off-by: Ramyakshi Mallik <ramyakshi@google.com>
----
- lib/dedupe.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/lib/dedupe.c b/lib/dedupe.c
-index b242f7d..073ad69 100644
---- a/lib/dedupe.c
-+++ b/lib/dedupe.c
-@@ -21,7 +21,7 @@ uintptr_t erofs_memcmp2(const u8 *s1, const u8 *s2, uintptr_t sz)
- 			((uintptr_t)s2 & (sizeof(uintptr_t) - 1))) {
- 		while ((uintptr_t)s1 & (sizeof(uintptr_t) - 1)) {
- 			if (*s1 != *s2)
--				break;
-+				return n - sz;
- 			++s1;
- 			++s2;
- 			--sz;
--- 
-2.56.1.911.g883d8bcb20-goog
-
+My preference would be to just return an error.  We should not correct
+"bad" user input.
 
