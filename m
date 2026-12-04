@@ -2,83 +2,83 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFA74606A322
-	for <linux-erofs@archiver.kernel.org>; Fri,  4 Dec 2026 08:32:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AADC606A322
+	for <linux-erofs@archiver.kernel.org>; Fri,  4 Dec 2026 08:32:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QAE8cu+u
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ELePDyeM
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgl9Z6JqMz2yhV;
-	Fri, 04 Dec 2026 19:32:34 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=209.85.221.47
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796373154;
-	cv=none; b=jhsJqjouckq0KTrFt1EQyt0zYernQptnkt8ZWngepf3tSxE+Uk2tSzkmoyyejULOzKnpJPbQAU/rPxgKALnni0PR+TLdKctYYEWAVrCJov039sb1ZQ1Hs9bDwPchRciKQqrNb2zxrdR8mPTH2v3Evvmuw7CQ+2Iyqia/v1G6cKwZ32nsRYcUaq1pGY1CpecB+kzuAFPjtn4BCpRHp7xP+EM+Cq9g28j0hrBZhcArVTtMVrOyodC8Cf6Xc8eZW+Jy1TVPqHefh8DsUnbw7cV13Hc6s/Tmw8DNWRv+JKugpm6JNc7EyvqTnzn0HXOeyke0CAwVDoO0AVlZh4UcYa/DWw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgl9b2JBWz2yS0;
+	Fri, 04 Dec 2026 19:32:35 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=209.85.218.50
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796373155;
+	cv=none; b=BudfWqLhijVe7VwqSueceYtapIYsoYtB2flZ5rPUAw+pL6YuakqvyuyibPW3BWeJ8GhANMNNRyF362r5uNWyc7BbG/+PVuoTti/44kjt2dg4Zn+q54sb6RA54iu+eVgmya8lfy1gJGYL6pyv6NUnRTfB6htyJGDu1Ov18ZLUTtz6ngaxg7Uaec1ytVEujoh/QjPHGGlFeBp9FPVxqmEsze9DxdhGCoZmem8ehh3EAZrcM9pACUFUtNDnhAauxzKD975in36vSbXz11b6wJqnjApba8wrBvqu0AqxH2EmNCCdZkdHq0GvLSeCeqWV9EtBiVcmJVkIk6WnwxLtaUtvMA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796373154; c=relaxed/relaxed;
-	bh=3gWLsuxUbzoYjOZDy1sX+asDrDVJvMsdW5tHVSOMV40=;
+	t=1796373155; c=relaxed/relaxed;
+	bh=pjGpLtiju5lRIw4S9H9ck0L6ooFya/WvnX5JofO6ut4=;
 	h=From:To:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=DfWFeD1P/zZQywHhyomqHurW0j4VrIPOl46Gaf3pP/KDiYCcsPCOkGPkhHoTEO63Je1jWBFgtZ4f/VcqaenwdlzqFjV/Vu+9Yb7JT8lVoS4wziEISyE8FShsFDDtps/dMpQwPWFmxyLNeElkf/EL7qQdiltpAB0GWRk1EdzNSftSq/LIpFY60Oe5QZMwwpC07Hd1LoACcA6EyTtKlv0WU7cUA6+jvraLbDfhdLqRIOi/hveHeIvAkeo9r54Y3QnkBqoLpHIVK5e1tXIAXQK+0pgQSrvQ3SEiIaApOrmVZPb3CdrAzmZictIUn2xWlck5cuoupVSgLZ1sX2Ei5av9+w==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QAE8cu+u; dkim-atps=neutral; spf=pass (client-ip=209.85.221.47; helo=mail-wr1-f47.google.com; envelope-from=mike.malyshev@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	 MIME-Version; b=oEKo125uCmfH4ERubewowRWp3K7r5Io9GOjPd9MshJdaw0AldHWuNFju8EuuXc66+cdRlM3TIny8hMUonxg3l+iTBDO9qgrdUc0p9rUn4eErnOy8xkyH/DLDZa/qnbzV27IBEuleOSyn3RPkK2S059hwfpbhFALcUT9capfZXAsQ5svH9izoy8Rr4VTUFSOQ26+i/Oelc1F6y1JOkIkS0hqeuiozVDPfkp8IfCs4v9NF2uquFAMpeuV/Z1UjL2g3XM56Y7Lq5Id9LvGbQOtqznZH/EW4zJ87eTNxEd1NFKFAzv9dv6VqRuOq3kT0GTo5HFbP+PkTBdSJymMpyYxPqQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ELePDyeM; dkim-atps=neutral; spf=pass (client-ip=209.85.218.50; helo=mail-ej1-f50.google.com; envelope-from=mike.malyshev@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QAE8cu+u;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ELePDyeM;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=209.85.221.47; helo=mail-wr1-f47.google.com; envelope-from=mike.malyshev@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=209.85.218.50; helo=mail-ej1-f50.google.com; envelope-from=mike.malyshev@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgl9Y1zVLz2yS0
-	for <linux-erofs@lists.ozlabs.org>; Fri, 04 Dec 2026 19:32:33 +1100 (AEDT)
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so389035f8f.0
-        for <linux-erofs@lists.ozlabs.org>; Fri, 04 Dec 2026 00:32:33 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgl9Z2vCFz2yQn
+	for <linux-erofs@lists.ozlabs.org>; Fri, 04 Dec 2026 19:32:34 +1100 (AEDT)
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c5258ab8cf2so61886966b.1
+        for <linux-erofs@lists.ozlabs.org>; Fri, 04 Dec 2026 00:32:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796373149; x=1796977949; darn=lists.ozlabs.org;
+        d=gmail.com; s=20260707; t=1796373150; x=1796977950; darn=lists.ozlabs.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=3gWLsuxUbzoYjOZDy1sX+asDrDVJvMsdW5tHVSOMV40=;
-        b=QAE8cu+uxgSEpzgelTQ+CC/BwwPZwiBniiZCtFbxUvYVqeR39nWVHfqS4GulZgENAs
-         wiQcfhD82pA1JW41Z0ygHwF2InmBMMVr6WTL3nUSf1TPTQG1kD6UUPA+QxZTYHw1qs65
-         pf7ydOwaNt8yI9gFtZBXY029lR9fFHsdjot2X5PGzz+aC9rcKtNwvWow9JBWF6541rgv
-         3ktJOvcU54y5y3AuW4vkREnGDjctqfwWn758F/ZBEZvfCbMaQIkyvbD88342E67+fgv4
-         cykslNNo6kfQwi6h3FTua/uGNVhkhcxON+9yzN1NF5umowShRBRA+M3gd6FIwdzz6T6T
-         3gHw==
+        bh=pjGpLtiju5lRIw4S9H9ck0L6ooFya/WvnX5JofO6ut4=;
+        b=ELePDyeMnNiNWlk1LqdddFtbzUbsHhtMR3m7VMWmlpw/UECe8wcrsqYX7F0mwuSHAe
+         ibsRHULHzFAX7zEjgmg6CiPaM08G5yTpcP4ER9SlGev2Y8XCRpG77PEgWTraQUj0LmDv
+         i6vmLCmXb3V8MDbta01nutwFHyWdrAmhDQzwnfWeW2NUfoCzSv8EwiRUUt9e13IkaeRz
+         sqyz+/divJMPGv69amgai6t6UJRqtz/PIviJpxcZ+Yoh1fF6vyrmdIxSo5QwEVgnvejd
+         cjKxqpViEQYWNfWLzEYxxFXJt14rnlHMgdir484O4HNts9L4mRcZMRO3BSIX7yd5nros
+         OohA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796373149; x=1796977949;
+        d=1e100.net; s=20260707; t=1796373150; x=1796977950;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=3gWLsuxUbzoYjOZDy1sX+asDrDVJvMsdW5tHVSOMV40=;
-        b=jr1IYGzSz9dZ/n3rlMb6v1EihdR3GyqxIvuw5Y7sVzVWB3CyxBUK0mnzNohY2w6qsl
-         tMO6GeNyURXNZv1JYu0flXErmRHQH4RoafEc2ToPy850cJRfcDfRvPGsvLLLmt1y46WA
-         yRlGaPa3z0jdpFUI3H0RjBllWZD1QsQY2BsFBk4bvcwYJsbWD4rFKNiZtVZDZtJ+fvSW
-         aZ/9Y+SKU3FygG+4nJe/3HT2psiSGyGc4Rw+71gQhMGBj4tq7Wb1j+fpLqrTKEG0b4lu
-         HRzs+lgxYgP4M5E6vHqOchgRSM/MYzt9q0Jd6qRapwfKEQXsjUAsClh624yk80k6mROW
-         xg9Q==
-X-Forwarded-Encrypted: i=1; AL+hErFhguiFpJwPk4ycTCyDxVArlZ5r89wgVTNFF4VC1GODFeLsJWAvE8Io7bAAJk1jH1BfQTObdAcJSB9IZw==@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z/VLQMPt83XVi7h0NqJxl5JQgpULikzr1k6tgr+0AgF3qiDK4eO
-	tVKnfqde/7m1eVN/fz3IdD8DsH2VvNm13lglP7KG7Y0X3R8cephAWc92kInOhg==
-X-Gm-Gg: AZFdTZfVe1HSI2J4irjG8rcTmZ5O+Bl+BVwzc+TMSZirR//zp4sq2LN8GU/o8Og5dB0
-	QBm9WoVU3UVe6MnqubCwiYdFjLb3c2R+2QwOUn7FxwrvvgvQXDFkeOL49NKK9rEG12SGX57D/MJ
-	7M/9vPOUGkDuut2Swy+1MN250Uxe5GZLpC9IqQGQCXrxMnjeVRq5C1RzP3OAhbuAkCLMlYTu3k/
-	qYFX5Fjlld6Yl/Pfy7m4RCkTpb2m93cXRZZOUbOhRr9jhWwe/oY47V6XeVTZlNBGmshQYvYEy38
-	v+e/XZLEfnTqIrxRLRxSPDdEhChi2QH3ONf173Zjd9xX4doBswhg3WUlSRls6ailJ7z+VqiXrOw
-	KkYDe112hAuahKlf7uubSe726C/gWE3Xc91VNYnLwISuPBW8aw4UUtLEBWBSUS8SH+Q1gsm9klK
-	jL3fCS7/C1eM5ZkWAe9XXiEWZ9xu1ScXdHOdEwofXk7jHhlzX9UJ4vJTLKwU3Ih8r57XhMDXcQJ
-	Sh2fYh2FZBxYHEOkUmJ1VjOTG3BvVtHdTVFuWCawPY0VlKlgCKLYjk8LsQMEhPMg3JBONST55A3
-	l9JMiXB2s4Fdw8Sg0Xwmtgs3CgPDLSopPne0RwPo2zRYgHFesfCVQ3wvaOwTOh6leBLViA==
-X-Received: by 2002:a05:6000:186e:b0:487:6f2:1a4c with SMTP id ffacd0b85a97d-4d1ea4b3addmr2218464f8f.25.1796373149215;
+        bh=pjGpLtiju5lRIw4S9H9ck0L6ooFya/WvnX5JofO6ut4=;
+        b=TPkZd0Go7jEdvoyUu70ZglvPzY2D9WerQwe5u1YGZf0ldz5MNlByNG4LTdhc065U3K
+         ZhToLn/dhLJQZlyGDAjn5lAqacB0B2Uh97fIa4/32uW0umonlA+/zUTLIsN2emZZHjb3
+         wL2iKOodzI2FT4/9hw2VeEEyH31UhCSp6+VDxORspyTeQp5und7qb2GDvEofoSzqsYZO
+         BS1OpHoWEjRoO1YFUjXEXl3JC9i2AYiXyPaVO5As7o+lS0DaaF9dwOt8EpmdJDlefLiq
+         qQ024fkdvd+144mR6CgnmCIjgcif4OTL9mRRdwcqsF8GJ/egjeuSL1Je/5QBndwz/9++
+         CBOA==
+X-Forwarded-Encrypted: i=1; AL+hErFmRFmD7a62eR0uNmcrsJT5PQx0GdgIEoa+UJDxX0QpXHkd5nqj01PpNXGljSdBdhN7hP4SjbQvNOVTGQ==@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z/IdLwmRa0JxHW6uYaIMUKDGTtLXzn0oXRQ56bgE6LrlEHSW7GC
+	/aIpC4GEstwRM+NfPIg80G1g6t/L2EjMbcRUYXPHAupn7Jn5Ekh96FqU
+X-Gm-Gg: AZFdTZdp78JMVDtWnpnGBuyQKq3SGcUCJCluKeT1znnzKRH3CNzMW31eqafCmHxCWni
+	Bi5Nt30HN6Tzx0gXFrEZTBvlto80gvJmf+6TkghEirLl38SdT4IfNknHxwqkxTaqq4Om9/s9xnS
+	7NK4J1LvlubVgEEQMhejXJpAHCmJAXVnjAWkUO7MtNIjnPyXRimhwgwDDicZUb6pVMe+NBaOndc
+	Cyrv7wENiLotDj5e1FF7FxeMIl7w8Hw7ZfYtADOWAiy/BO4T1uU5Eh3oY/tV/gGWzUFq2PpKaZk
+	rjoJrLFUB/5Zw/XYUyU719og4Mm0f4ZzyfL+MX7I+koqnAlFk9ZfWlxW9jSZjbhBtdfP3uZB/VU
+	4gqYGZ8MxLXzT2JJ2dMBrFzNZ8n7/jlWTiV4jCDmJ3aaENHhxUnAnT+8I1mZFg07h4Kfb5vn1Mx
+	44FGLkgGu4BxYJ2Wy68GW/U1u8AnfqEFjtIWvucwkMlmXxWffM7nRL8Q2AMxuLUWaqMZNC7QJ+5
+	ipG5jHns+XTnuheD9rJhkXrmg1YTjhOqE9P0lBmCdAhwvO/5sA7h3rPIs3Hws14YU16iKGH/THD
+	kTU5Ywe486YwS8vaytj9IVy87ugIbIUw3MbpZZJbdQIyJC+TtjKSTtRZCuQS3PRUilEI4A==
+X-Received: by 2002:a17:907:9618:b0:c46:c3ad:e1ca with SMTP id a640c23a62f3a-c52621bfbd9mr72989466b.9.1796373149912;
         Fri, 04 Dec 2026 00:32:29 -0800 (PST)
 Received: from build-server.. ([62.96.37.222])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302edc3sm3852441f8f.32.2026.12.04.00.32.28
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302edc3sm3852441f8f.32.2026.12.04.00.32.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 00:32:28 -0800 (PST)
+        Fri, 04 Dec 2026 00:32:29 -0800 (PST)
 From: Mikhail Malyshev <mike.malyshev@gmail.com>
 To: Gao Xiang <xiang@kernel.org>,
 	linux-erofs@lists.ozlabs.org
-Subject: [PATCH 12/16] erofs-utils: lib: let a compression worker without state fail its work
-Date: Fri,  4 Dec 2026 08:32:14 +0000
-Message-ID: <20261204083218.1068082-13-mike.malyshev@gmail.com>
+Subject: [PATCH 13/16] erofs-utils: lib: fail a file whose digest cannot be computed
+Date: Fri,  4 Dec 2026 08:32:15 +0000
+Message-ID: <20261204083218.1068082-14-mike.malyshev@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261204083218.1068082-1-mike.malyshev@gmail.com>
 References: <20261204083218.1068082-1-mike.malyshev@gmail.com>
@@ -102,53 +102,94 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A worker of the compression workqueue gets the state that
-z_erofs_mt_wq_tls_alloc() returns, NULL when one of its allocations
-failed, and runs with it: __z_erofs_mt_workfn() dereferences that NULL
-state on the first segment the worker is given, and so does
-z_erofs_mt_wq_tls_free() when the worker exits, even if it never got
-any work.  Either way mkfs dies with SIGSEGV instead of failing when
-memory runs out as the workers start.
+With --xattr-inode-digest, erofs_set_inode_fingerprint() and
+tarerofs_write_uncompressed_file() ignore what erofs_sha256_process()
+and erofs_sha256_done() return.  With OpenSSL either can fail (a
+context that could not be allocated, or a failed EVP call), and then
+mkfs records the digest of part of the data, or, when
+erofs_sha256_done() fails, whatever the stack held in the output
+buffer, and still exits 0 with a wrong digest in the image.
+erofs_set_inode_fingerprint() also leaks the OpenSSL context when the
+read of the data fails.
 
-Fail the works of such a worker with -ENOMEM, which the reaper of the
-file reports as its error, and return early from
-z_erofs_mt_wq_tls_free(): there is nothing to free.
+Fail the file instead, with -EIO and a message naming it, and end the
+hash on every path, which frees its OpenSSL context:
+tarerofs_write_uncompressed_file() now also ends it when a read or a
+write fails.
 
-Fixes: 830b27bc2334 ("erofs-utils: mkfs: introduce inner-file multi-threaded compression")
+Fixes: 5e7cdf7593ae ("erofs-utils: mkfs: add `--xattr-inode-digest` option")
+Fixes: 210670413056 ("erofs-utils: mkfs: tar: support set fingerprint for `--sort=none`")
 Signed-off-by: Mikhail Malyshev <mike.malyshev@gmail.com>
 ---
- lib/compress.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ lib/inode.c | 15 ++++++++++++---
+ lib/tar.c   | 17 ++++++++++++++---
+ 2 files changed, 26 insertions(+), 6 deletions(-)
 
-diff --git a/lib/compress.c b/lib/compress.c
-index 67fb4dc..76375cb 100644
---- a/lib/compress.c
-+++ b/lib/compress.c
-@@ -1645,6 +1645,9 @@ void *z_erofs_mt_wq_tls_free(struct erofs_workqueue *wq, void *priv)
- 	struct erofs_compress_wq_tls *tls = priv;
- 	int i;
+diff --git a/lib/inode.c b/lib/inode.c
+index 916ca77..ab28751 100644
+--- a/lib/inode.c
++++ b/lib/inode.c
+@@ -2092,13 +2092,22 @@ static int erofs_set_inode_fingerprint(struct erofs_inode *inode, int fd,
  
-+	/* the worker's z_erofs_mt_wq_tls_alloc() failed */
-+	if (!tls)
-+		return NULL;
- 	for (i = 0; i < EROFS_MAX_COMPR_CFGS; i++) {
- 		if (!tls->ccfg[i].enable)
- 			continue;
-@@ -1666,9 +1669,13 @@ static int __z_erofs_mt_workfn(struct erofs_compress_work *cwork, void *tlsp)
- 	struct erofs_sb_info *sbi = inode->sbi;
- 	int zsetno = container_of(cwork->zset, struct erofs_compress_cfg, zset)
- 			- sbi->zmgr->ccfg;
--	struct erofs_compress_cfg *lc = &tls->ccfg[zsetno];
-+	struct erofs_compress_cfg *lc;
- 	int ret;
+ 		ret = erofs_io_pread(&vf, buf,
+ 				     min_t(u64, remaining, sizeof(buf)), pos);
+-		if (ret <= 0)
++		if (ret <= 0) {
++			/* always end the hash: OpenSSL allocates a context */
++			erofs_sha256_done(&md, out + sizeof("sha256:") - 1);
+ 			return ret < 0 ? ret : -EIO;
+-		erofs_sha256_process(&md, buf, ret);
++		}
++		if (erofs_sha256_process(&md, buf, ret))
++			break;
+ 		remaining -= ret;
+ 		pos += ret;
+ 	}
+-	erofs_sha256_done(&md, out + sizeof("sha256:") - 1);
++	/* never record the digest of part of the data, or garbage */
++	if (erofs_sha256_done(&md, out + sizeof("sha256:") - 1) || remaining) {
++		erofs_err("failed to compute the digest of %s",
++			  inode->i_srcpath);
++		return -EIO;
++	}
+ #if defined(_WIN32) && !defined(__CYGWIN__)
+ 	ret = erofs_io_lseek(&vf, pos - inode->i_size, SEEK_SET);
+ 	if (ret < 0)
+diff --git a/lib/tar.c b/lib/tar.c
+index 9fca2e9..1199f9f 100644
+--- a/lib/tar.c
++++ b/lib/tar.c
+@@ -723,16 +723,27 @@ static int tarerofs_write_uncompressed_file(struct erofs_inode *inode,
+ 			ret = -EIO;
+ 			break;
+ 		}
+-		if (ishare_xattr_prefix_id)
+-			erofs_sha256_process(&md, buf, ret);
++		if (ishare_xattr_prefix_id &&
++		    erofs_sha256_process(&md, buf, ret)) {
++			erofs_err("failed to compute the digest of %s",
++				  inode->i_srcpath);
++			ret = -EIO;
++			break;
++		}
+ 	}
+ 	inode->idata_size = 0;
+ 	inode->datasource = EROFS_INODE_DATA_SOURCE_NONE;
++	/* always end the hash: OpenSSL allocates a context */
++	if (ishare_xattr_prefix_id &&
++	    erofs_sha256_done(&md, out + sizeof("sha256:") - 1) && ret >= 0) {
++		erofs_err("failed to compute the digest of %s",
++			  inode->i_srcpath);
++		ret = -EIO;
++	}
+ 	if (ret < 0)
+ 		return ret;
  
-+	/* the worker's z_erofs_mt_wq_tls_alloc() failed: fail its works */
-+	if (!tls)
-+		return -ENOMEM;
-+	lc = &tls->ccfg[zsetno];
- 	if (__erofs_unlikely(!lc->enable)) {
- 		unsigned int pclustersize_max =
- 			ictx->im->params->pclusterblks_max << sbi->blkszbits;
+ 	if (ishare_xattr_prefix_id) {
+-		erofs_sha256_done(&md, out + sizeof("sha256:") - 1);
+ 		memcpy(out, "sha256:", sizeof("sha256:") - 1);
+ 		ret = erofs_setxattr(inode, ishare_xattr_prefix_id, "",
+ 				     out, sizeof(out));
 -- 
 2.43.0
 
