@@ -2,83 +2,83 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADDF2606A322
-	for <linux-erofs@archiver.kernel.org>; Fri,  4 Dec 2026 08:32:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E90F5606A322
+	for <linux-erofs@archiver.kernel.org>; Fri,  4 Dec 2026 08:32:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oCAdcZeg
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pRCbrfhk
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgl9N6j47z2yR1;
-	Fri, 04 Dec 2026 19:32:24 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::435"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796373144;
-	cv=none; b=XNq9KVHxkCRJfQT+UU1MNDPP/Vzp62cfZOXphlq9b5GA+4Ut8BKWllypjZ1G8FAK24hC0L4F+oyZKTY6bpC1JgGHLtIurv743WFNL8n22U0kS7WKAOxjx5+7dG5agSPKePuRry7GjDudeeZnvFnkNQaIPSZUshz8nKcWDbryr0PiyzOktqhm/Cy2S4PWy2VkVQte6DvPB2vw0UwlFGwPhqUtG0K3L7aMT/bFpJ4D9UYoOjTMlURu3m4I9e65TkjjZ2jWMMQWmaieQBkvuXt/L6f9kxWDutBbf+QmXGWyyAMwlBPZ6efvVKWMCXYV8YWiRISvX3jELkQlVAFL+m28WA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgl9Q0PMdz2yNj;
+	Fri, 04 Dec 2026 19:32:26 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::32f"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796373146;
+	cv=none; b=Hx8l9xedUj1JRH0SAhmhwnopyWAT7HqPjgi7Oq1zSX2u1P2K4iJ4HIO847iFDTlgPog/PK6Sgxa3YMMqRWPHf+F1Vvaevs9w+poEDzj6LVOqSBGFD6gAQaU4fkVM3MGaQ24CZyNVdJZR12NAwj1J53ED2qWxU116e10PZDYlM+fAAOWBvRqy/VaulknMqdFZMvRQwHGADJh+4ulwssJ3iqECeEsZi+CQunudlc8RCWKmUzwZ+hnPIf5CWuVzIYvfhgnNznT97JwZ8Jj6JJHqvTW15ZNXfvDemXu/QyMDd8yy21xg125n6VOD791WRmMPcVthXPYTCq3EkkH1AyBkdg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796373144; c=relaxed/relaxed;
-	bh=neP6Bof8hV7g8JSTZusSyJQhxBfdPjhv0nxHrL0JA8w=;
+	t=1796373146; c=relaxed/relaxed;
+	bh=BnQYlE11sCUhlOAYJBLGgRngVvGhI5/4FpAKNEc2T78=;
 	h=From:To:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=h+hH0+HeuFiQ7ZQyOpKEKNE26yG7a2KiZzeJma0S1XODNRH2gH2BCwhIxdQhHkvkPHMs3Rx6nXF2WiyjSgWI13Sz97b4/GOzZ47xDf9pXmPsSZaJBIjavPqAJ9hsBlWPUueV6IDaP1k6i1Hjssw25PQ/Tmiigkr/3tIwHE47vD+3+aj3Jx/R11AMjVqDpaMPhBbIdUet4hfkMRnN1VYe6Kb0oZJho+ZfvGxcYSNIGuZHD9Fg/EXGX4Yk1uYgelI03w84/HaKkkkFljlgvOVEyAslKn8f7d1gi/QBan1Tdoz7G8fUg8XipqdT2Vx4+xa55q+FT03z+aXfhc4/yy/6Zg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oCAdcZeg; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::435; helo=mail-wr1-x435.google.com; envelope-from=mike.malyshev@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	 MIME-Version; b=ErdmSrQ2bzS0Fh2oD7UF3myHuqonHSISKlBF2HjVWBWye891pDe+84fv6SUIUH8v/WCXGllEfWgjavX5Ojvj84B+jPHf+ShcJ5k5EYZ0NC8ZPfyy2hEe8bxqqnPZ3MMOe5rgBgsWAfv9ZvaMBSxUrzSw7oh9/7k7Z++dFBF97azorZaG8vR4ePXo8ojRnyqXQqIdf5VsDBmjIrFdh9vyzX7u9RJp7fAG9bkB/LWDQGbLTIRCJnAd9a3sGOz12srJakcyWko6iST+1TprxU1UZXyQFqhGOjupSMUh/vqiec/mAckPWs5OO1/JnEOwa8kQGer4hrwHWi6oe2Pci8mMBw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pRCbrfhk; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::32f; helo=mail-wm1-x32f.google.com; envelope-from=mike.malyshev@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oCAdcZeg;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pRCbrfhk;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::435; helo=mail-wr1-x435.google.com; envelope-from=mike.malyshev@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-wr1-x435.google.com (mail-wr1-x435.google.com [IPv6:2a00:1450:4864:20::435])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::32f; helo=mail-wm1-x32f.google.com; envelope-from=mike.malyshev@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-wm1-x32f.google.com (mail-wm1-x32f.google.com [IPv6:2a00:1450:4864:20::32f])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgl9M694Lz2yPq
-	for <linux-erofs@lists.ozlabs.org>; Fri, 04 Dec 2026 19:32:23 +1100 (AEDT)
-Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so612932f8f.0
-        for <linux-erofs@lists.ozlabs.org>; Fri, 04 Dec 2026 00:32:23 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgl9N6KTCz2yMn
+	for <linux-erofs@lists.ozlabs.org>; Fri, 04 Dec 2026 19:32:24 +1100 (AEDT)
+Received: by mail-wm1-x32f.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so4603305e9.3
+        for <linux-erofs@lists.ozlabs.org>; Fri, 04 Dec 2026 00:32:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796373141; x=1796977941; darn=lists.ozlabs.org;
+        d=gmail.com; s=20260707; t=1796373142; x=1796977942; darn=lists.ozlabs.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=neP6Bof8hV7g8JSTZusSyJQhxBfdPjhv0nxHrL0JA8w=;
-        b=oCAdcZegJWRtJA2MLlDcfVZ9Sh7U7TUqbIiZD26lygWJSWPt30D6gt6WJ9/ZquyhN7
-         AfMw6kEpRC39QtKJt7xNhA5zBitwgNLD7ckS2ZM27sTPvvltsHTsHHPGhG+4EmUCuj6c
-         AMaagLU5YbjhCb+GnRX6V5/QUldR+S338cl5b+6LHoAEYNVG0FS6gS5qz2ZlyqGY7K9z
-         bPdDOlcECXC89gSVzfQAP7JVa1YBgfTtc7xQXXfJyX8LSBW1d36pTYmIRPHKUCdFScAn
-         5uNI07+MT7flZBkPNEB7e1/xnJ30jVKaRwJP/y3gpufAC3F92fc4T89y6NiUqWCjWhEL
-         iHqg==
+        bh=BnQYlE11sCUhlOAYJBLGgRngVvGhI5/4FpAKNEc2T78=;
+        b=pRCbrfhk+LZtq0Z8V/NlLuUxKOakflAhMVBhD6Kw7nqw7F52agO2ip/doqujF2wBB1
+         pR8HX8pZrVGsHAl0XMZjZ81VERLthTHPQuWmwmMFmY9hcmrPwmBvIvBZNqHz7iQQX1MA
+         JbTWwN3oRZ7tCiS5vV9ix2U02+5ulFFKjIZhpq5Cw2S6VRi/ifqK+sbGaq20PnzCxCSz
+         YZbUXhAapK/O5Gh0snG7QaLckO8xLIxWef/ngexLqnn94p5ACE54HiBWp6aOqMGtDpCe
+         HKXzvOwIEUkd2UEV2Yalj9s1b5L+MC2diF0gN4/0EHnQNSdPfwPi8i8w7YqVV7dosGIp
+         E5Iw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796373141; x=1796977941;
+        d=1e100.net; s=20260707; t=1796373142; x=1796977942;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=neP6Bof8hV7g8JSTZusSyJQhxBfdPjhv0nxHrL0JA8w=;
-        b=LKjH493q65KNQagne2jb8eQYi0kz6jKbszyWhKRT3tMJre2dWC+kTKTO1nqzFP7tYf
-         W7Tu3WGp8t88mIiCOtiH2bHS8PLT47VnvqmZfk2CXm5dz73F6gdICTlg6kW7xbRT+n2L
-         DFut6Yk49ZL1Jm3FnfKfLd0iXN2iGekCTK4v3e0czgstzjXifilg3QUJh4Ia9NQAkhth
-         47IBaHs6E2eiwqLVjfRyxGhEtk9xQIj6brIlhQmx8V0D9YAlrB5zND318g7X2eR3YS6E
-         5sW1XjtjNKlqIk+f7DMkzulzNtik+igJ6Db211NJialAExWFjgM21O0F7Two3uy1Na8d
-         4vfQ==
-X-Forwarded-Encrypted: i=1; AL+hErH7GwkitNWPp87BoqGEEIHzIXzVevHNCDLDnE65FKo0qM/D7aajoC7AetO20HCzFJ1B0P79MEpugu0S4w==@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z9Vh6CnfoMtn2vK7eKKd7vfxi9Ac1R4SbOp/IB6kOtumE3hU2nH
-	J21hMausRdlfCzJFm5eFLPebfaZo2c4kFFOCE/gq4Xj0UhTl9WXJoR0H49WCJQ==
-X-Gm-Gg: AZFdTZfkJlOC2ZXRWzY7mGodQMAdcQ8QIt34MwL82yiIn2JOFVvcZgwb3uMOIPLvSkb
-	mlCM2kZnk/zsJ2EpNWUGhqJOtsR2NY3aOyuT36fkYeL4Wd40nZ6KWDOQqMt/JH/EQw/QdMoevDA
-	vTWFaJ6l1zmHoXSzq9TnRrVo+s4PWhJ+rrDqqeEn856/eTGBv6x8G/iewxle2qUhHq/TrDRWVlg
-	stSR8ZhNKkt3aZVo6XbRfwvn33UAqOFQ6ZDWWOWHvbCf80FISUHxyyrgGqgKuygjHkXjJgA9iAM
-	pDimag9sFADimslEgV3u2JS0njKO9jgek0ckT/jV/jpUkuxwfXAjPf0Z1RbEA6OwWUHVjEFkrjL
-	+YSDqA/2nyLrcUe/SBWS/3x3xdUChMDjnYMKkwr4ngQvFO7QfODqQt4nzABDJembGCXBRlQ4B1R
-	lc0rNQBxfqhzfHD+N6r1e90fE77BhLqYU+1/6u0y7NrItZXkIHQnN5Ne4gB0tDHSqEAI1OQWci+
-	IgZ+xbCT1RR0UgD3gJ+oDnlTjyULPHbdKGHHrlpwgrMUPXy0a8+8cFR3i4pYI7Q6r168UnQuHVZ
-	O+gJYcGyrzWVO2Uh3hUNm2vHdKdrVaBRupLp5noYfegIjnk+eu9AupLtjs6wvn1JxTjFuA==
-X-Received: by 2002:a05:6000:29c3:b0:4b4:55f3:a7a3 with SMTP id ffacd0b85a97d-4d1ebd9649emr1634969f8f.45.1796373140684;
-        Fri, 04 Dec 2026 00:32:20 -0800 (PST)
+        bh=BnQYlE11sCUhlOAYJBLGgRngVvGhI5/4FpAKNEc2T78=;
+        b=IjY4k6kIw5UR06FEDfjLXEr2ig9rJCGycXXl0nkBMx2avN3gdlvy6GAhV/+GO3B+Vz
+         IW+S6dc3V1tTT9ApIWT0cC0K0lyVV9kK96l3uLlRkb15cNQp83dOsXgz0//TkcyV8JoI
+         Qq5j+YiIEHkY78ZDYnQUF5wbuL/zkGR1qNoVJs/2JgEXTGBnHTpZNkFFhFBXJ56iIto8
+         yFEj57vmMPpKhhl98b/bfJG6nWY0iIbdQGjsCgln09c+QiRPC5IWCyH+M40fiU+PnfSY
+         4DFNrKyEcB2YNUuHmniLPoXvAtX+FAxrD5pMjXUgiutKNtBXVahJdzHosXoP4yoVjV8m
+         MLrg==
+X-Forwarded-Encrypted: i=1; AL+hErFMjyCJ6gg1bcTi0nwujqJ0JZW6XftraQ4CtiYjW49HFK53Z4pk+PrFgwPWMMRoYMGokSQM5pC/E82LYQ==@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z/k0FrJ/JywxX/VTd/JLFKauUhI4wkSP4q8YDRPc68XS7Lx55XL
+	mQ0GmbNam+X7i1wKhlnHenZIvtjnXdirteYwlv7gkA/9wF853LBosTa4WjuDEA==
+X-Gm-Gg: AZFdTZdy0mQgHv4Y0WDKcOprkUXWCgguTbPbnb6OmDFTj1Sr45GH2kJaoH39d0l1x4W
+	/s3QRXYdYOfitntJZW+P6bFr7Z5YZXnp9Smxv2sez3NXwTVouunnkd3jrxhjlLXSwSoznt7Fou1
+	8sOOoZY1BkQ41aCQbhLs+BPDxn/WLsndhe+ttjQagP3fTPfikTv3rr7EOdKDx+3RQ6Jdw3Jn46+
+	EV6qFN/jNxU8g8tYikCEH8N/886ThxmN8k4Rad+5YaHiZPjpBctsXoz0r5dpIdkDxiuWY+NPNY5
+	ASM1S9dNcGyTS7A25nUpDDKZwAg+HzPeHst9cDky1yYzm6NpcST1ymwk7oWxuGJ3k4Xpw3+SKel
+	qW5gvudp+dl21HHAvm5KosBQ+2RiIWX/Ep0Bmhwvdd+A1mJmnAPTDY5Ii1g3wTIWpi6C4RE4Tdy
+	SpT9mwHV8vjJBIZljbrXbjv3kIoWFxkpeqg3MH7ZMA/EEf6Gj8LpsQP2mfO3UD8NC4M2meVASkp
+	UevSjnaRLLI/wrM4X3mTYUImx/NIHj+bZYrOuRR25p+6/yy0eJ6o8hRVI2xG1tX/pNsgxGZfwuS
+	arDUeOnhj5VqotN8KQWtql6pUKByyO0IGVPlbNOgcTiDd1wKmnpriZGr4WJsEx1lxZuS2Q==
+X-Received: by 2002:a05:600c:3e17:b0:4bb:6687:5394 with SMTP id 5b1f17b1804b1-4bbeb8bc0damr22718905e9.9.1796373141366;
+        Fri, 04 Dec 2026 00:32:21 -0800 (PST)
 Received: from build-server.. ([62.96.37.222])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302edc3sm3852441f8f.32.2026.12.04.00.32.19
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302edc3sm3852441f8f.32.2026.12.04.00.32.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Fri, 04 Dec 2026 00:32:20 -0800 (PST)
 From: Mikhail Malyshev <mike.malyshev@gmail.com>
 To: Gao Xiang <xiang@kernel.org>,
 	linux-erofs@lists.ozlabs.org
-Subject: [PATCH 01/16] erofs-utils: lib: set the lz4 distance only when it grows
-Date: Fri,  4 Dec 2026 08:32:03 +0000
-Message-ID: <20261204083218.1068082-2-mike.malyshev@gmail.com>
+Subject: [PATCH 02/16] erofs-utils: lib: let threads format error texts at the same time
+Date: Fri,  4 Dec 2026 08:32:04 +0000
+Message-ID: <20261204083218.1068082-3-mike.malyshev@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261204083218.1068082-1-mike.malyshev@gmail.com>
 References: <20261204083218.1068082-1-mike.malyshev@gmail.com>
@@ -102,64 +102,59 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The lz4 and lz4hc compressors store max(lz4.max_distance,
-LZ4_DISTANCE_MAX) in the superblock info when they are set up.  With
-multi-threaded compression, each worker sets up its own compressors on
-its own thread, after the main thread's compressors have stored that
-very value, so the workers race to rewrite it.  ThreadSanitizer reports
-it for any multi-threaded run that compresses with lz4 or lz4hc, such
-as "mkfs.erofs -zlz4hc foo.erofs foo/" built with -fsanitize=thread.
+erofs_strerror() formats into one static buffer, of which every
+translation unit that includes erofs/err.h has its own copy, and
+returns it.  The compression workers report their errors with it
+(__z_erofs_compress_one(), for one), so two workers failing at once,
+or a worker and the main thread, write the same buffer, and a message
+may come out with another thread's error text, or garbled.
+ThreadSanitizer reports the race when the compressions of a
+multi-threaded run fail at the same time.
 
-Store it only when it grows.  The main thread's compressors are set up
-before any work is queued, so the workers then only read the value.
+Format into a buffer of the caller's instead: erofs_strerror() becomes
+a macro that passes a C99 compound literal, which lasts until the end
+of the caller's block, so every call has its own.  The text no longer
+lasts for the rest of the run, which no caller needs: every one uses
+it within the statement that prints it.
 
 Fixes: 830b27bc2334 ("erofs-utils: mkfs: introduce inner-file multi-threaded compression")
 Signed-off-by: Mikhail Malyshev <mike.malyshev@gmail.com>
 ---
- lib/compressor_lz4.c   | 9 +++++++--
- lib/compressor_lz4hc.c | 9 +++++++--
- 2 files changed, 14 insertions(+), 4 deletions(-)
+ include/erofs/err.h | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/lib/compressor_lz4.c b/lib/compressor_lz4.c
-index 5f3530a..9fb473b 100644
---- a/lib/compressor_lz4.c
-+++ b/lib/compressor_lz4.c
-@@ -32,8 +32,13 @@ static int compressor_lz4_exit(struct erofs_compress *c)
+diff --git a/include/erofs/err.h b/include/erofs/err.h
+index 708a7b9..dfa23a8 100644
+--- a/include/erofs/err.h
++++ b/include/erofs/err.h
+@@ -21,14 +21,23 @@ extern "C"
+ #define ENODATA ENOATTR
+ #endif
  
- static int compressor_lz4_init(struct erofs_compress *c)
- {
--	c->sbi->lz4.max_distance = max_t(u16, c->sbi->lz4.max_distance,
--					 LZ4_DISTANCE_MAX);
-+	/*
-+	 * Only write it when it grows: compression workers run this too, on
-+	 * their own threads, after the main thread's compressors have set
-+	 * the value, and must only read it.
-+	 */
-+	if (c->sbi->lz4.max_distance < LZ4_DISTANCE_MAX)
-+		c->sbi->lz4.max_distance = LZ4_DISTANCE_MAX;
- 	return 0;
+-static inline const char *erofs_strerror(int err)
+-{
+-	static char msg[256];
++#define EROFS_STRERROR_BUFSZ	256
+ 
+-	sprintf(msg, "[Error %d] %s", -err, strerror(-err));
++static inline const char *__erofs_strerror(int err, char *msg, size_t size)
++{
++	snprintf(msg, size, "[Error %d] %s", -err, strerror(-err));
+ 	return msg;
  }
  
-diff --git a/lib/compressor_lz4hc.c b/lib/compressor_lz4hc.c
-index 073e330..8be7c9b 100644
---- a/lib/compressor_lz4hc.c
-+++ b/lib/compressor_lz4hc.c
-@@ -42,8 +42,13 @@ static int compressor_lz4hc_init(struct erofs_compress *c)
- 	if (!c->private_data)
- 		return -ENOMEM;
- 
--	c->sbi->lz4.max_distance = max_t(u16, c->sbi->lz4.max_distance,
--					 LZ4_DISTANCE_MAX);
-+	/*
-+	 * Only write it when it grows: compression workers run this too, on
-+	 * their own threads, after the main thread's compressors have set
-+	 * the value, and must only read it.
-+	 */
-+	if (c->sbi->lz4.max_distance < LZ4_DISTANCE_MAX)
-+		c->sbi->lz4.max_distance = LZ4_DISTANCE_MAX;
- 	return 0;
- }
- 
++/*
++ * The text of the error @err (a negative errno), formatted into a buffer of
++ * the caller's, a C99 compound literal that lasts until the end of the
++ * enclosing block, so that threads may call it at the same time.  Use it
++ * only as an argument of the call that prints it: never keep the result.
++ */
++#define erofs_strerror(err)	__erofs_strerror(err,			\
++		(char [EROFS_STRERROR_BUFSZ]){ 0 }, EROFS_STRERROR_BUFSZ)
++
+ #define MAX_ERRNO (4095)
+ #define IS_ERR_VALUE(x)                                                        \
+ 	((uintptr_t)(void *)(x) >= (uintptr_t)-MAX_ERRNO)
 -- 
 2.43.0
 
