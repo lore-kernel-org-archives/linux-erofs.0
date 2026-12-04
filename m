@@ -2,42 +2,58 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17D53606A689
-	for <linux-erofs@archiver.kernel.org>; Fri,  4 Dec 2026 03:58:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3F79606A322
+	for <linux-erofs@archiver.kernel.org>; Fri,  4 Dec 2026 06:11:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=deepseek.com header.i=@deepseek.com header.a=rsa-sha256 header.s=default header.b=MNG2Gr+p
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWXQEZD/
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgd4p5dMyz2xmV;
-	Fri, 04 Dec 2026 14:58:02 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=156.224.82.126
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796356682;
-	cv=none; b=d6PEP5Z5ImPxIAaRSuqQHfYCY9Rs6h+qP4H3BPvaUxFeJmzKlbrIIkrSjTtTBGGkm03C9+iK6oeMWi1KVFp0A+O98xjGGW9vYCXBFIBJT68R2fzSLsLZjUq3FFULap7fu9SRz7Ra6JpMf7+KBzHW6AALQ615BaoRunyQPWgDI2Y7cTuyr2bAxKKybLYCCwQymMlovbclw3IAuD91U9aijdlA7YbHZsH54jt145ZNrNOPwUc0rtgc6ftAawWEdEIIoEl7xypEVvLtfmFdaHjmT/MhueDYDrWpUyQBUK18TXL2f7e8XgwB5IW3bi06AtD6/32Xixj4kRvtrzGE5HfbQA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgh2h1jjZz2yD3;
+	Fri, 04 Dec 2026 17:11:24 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796364684;
+	cv=none; b=LMnc3iTYHXe1DalzGYwOVKYUqR+Wy8R7pgPwh68CmgHaSZvQdNQ+EmRzpsT7nKVOIe1njhfTVRlJvR7Dmk/6u6nJ27aa7LLK/NO22KlxQW8WgusnZzpDbX/Cp8LKE0RAwEciyp4eLHcTx4STT3OPTAVP3J0Hyr/ISgr3JOhesv6F4zwxf1ipLlRklCNgdfxhEj7zT0c01Rw+D+07417elQrFEsyZ5CuS0FTmv6ZJUh8KLuCc2tvfcFaKzV0fhyUxmWq3fb0nvoaIYFPaDcnEVf+Wxk0ucU70JXNKaRVSjYTUX6xQBk4KhXIf4eboJyb2SbmsgQHART8V9vEYcJbexg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796356682; c=relaxed/relaxed;
-	bh=gVelK9qicwzUT9ukq83y9zOjjsRflDmOePNPeG3bUaM=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version; b=ME168For802gqvE8gHbBRmK7IPMHn0+gMdI+GGcrbBGL/k7LrY6GaU3DZER97KRj3tf1w+8vDjRBmJoKJ2c0w7yqj59rOYxIGRMcDFIdEEswgg/p/ZwIPXsmj6mCbVIvmaJFIl9Lff2kpR+0XrWoRFyYGDS6vvORGmFF0FYY+bW5enOAaeryQpPHdCfUPLb34Lkavll9FuuahvB9MwRdPVks80fiUzDDRJ8LN/8TMbyR2SktaPNGbGiFM54bdY0EN13SoMviMAEwaaUlMNJAy+8n5csqy/UXPNKWJLS6zUWhhcw9CGhuDCD89cZPPVqJxi3+7twyXlAkZi2cKBELhQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=deepseek.com; dkim=pass (1024-bit key; unprotected) header.d=deepseek.com header.i=@deepseek.com header.a=rsa-sha256 header.s=default header.b=MNG2Gr+p; dkim-atps=neutral; spf=pass (client-ip=156.224.82.126; helo=mail-m82126.xmail.ntesmail.com; envelope-from=sereno.xu@deepseek.com; receiver=lists.ozlabs.org) smtp.mailfrom=deepseek.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=deepseek.com
+	t=1796364684; c=relaxed/relaxed;
+	bh=BLnjeL3tS2c0vm9oHw6umXgJ04qhTI0WgJGvQ+fG8M8=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=S0pcbid4VJ7dbmyDaSzta4FXoeGT4RkluOqFe5Vos41dSSBbaIg09XGtxJ9lulauAsqyjzzrl36vFaCfR7mkcSWfss1ya6yGK9600WcJevZtJxsmlbNt3EnxjvyO+HuxyWbQKb7qG//laKMYLomBZoihAR2rrkilyDNMnDUr4V63gS8nMg8KMKJ+/6hhrR99Zq0Bd1uAS6M8t+I0FDVJjL1U1jRlWzTC8HiGIkN54KDi7IbwFNf0qdl9ScreVVC7FihCohau6COPOhwegcEIW+GthuZd02P3+xRnFsiCOPn1iS9nC/ii9+xZDBXGfWeX1cmfbFVFXIBzeWriweiXmw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWXQEZD/; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=deepseek.com header.i=@deepseek.com header.a=rsa-sha256 header.s=default header.b=MNG2Gr+p;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWXQEZD/;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=deepseek.com (client-ip=156.224.82.126; helo=mail-m82126.xmail.ntesmail.com; envelope-from=sereno.xu@deepseek.com; receiver=lists.ozlabs.org)
-Received: from mail-m82126.xmail.ntesmail.com (mail-m82126.xmail.ntesmail.com [156.224.82.126])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgd4n1mNhz2xjM
-	for <linux-erofs@lists.ozlabs.org>; Fri, 04 Dec 2026 14:58:00 +1100 (AEDT)
-Received: from localhost.localdomain (unknown [124.243.154.201])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 5710f6bfe;
-	Fri, 4 Dec 2026 11:57:55 +0800 (GMT+08:00)
-From: Wenyuan Xu <sereno.xu@deepseek.com>
-To: xiang@kernel.org,
-	linux-erofs@lists.ozlabs.org
-Subject: [PATCH] erofs-utils: support flat inline layout in blob-index rebuild
-Date: Fri,  4 Dec 2026 03:57:54 +0000
-Message-ID: <20261204035754.1268528-1-sereno.xu@deepseek.com>
-X-Mailer: git-send-email 2.43.0
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgh2g45Zfz2xns
+	for <linux-erofs@lists.ozlabs.org>; Fri, 04 Dec 2026 17:11:23 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 1A04C41AEB;
+	Fri,  4 Dec 2026 06:11:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D75F51F000C2;
+	Fri,  4 Dec 2026 06:11:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796364681;
+	bh=BLnjeL3tS2c0vm9oHw6umXgJ04qhTI0WgJGvQ+fG8M8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CWXQEZD/0fVUk3nRpRhjwAPgURlvsC6/kTAjNCBOfTvooVoYufe/M33y4BmfQTnDk
+	 9pqrrQ0LL97QjWuAdUvWvMaQbbnPlsdDTtxnOmYY1J3UG1pmmaj6+AaS2DEO2L3SCn
+	 G6S/acvSlXEZOS+8TBv1etvSNwWbNeq146NuJD9s5uFg7LJw7EVq5w6v6sW876QOue
+	 V+cMgJZiHz2QzxhOZxyfGbvJrg0qZaK0EkFDYQRxpgr0g+xfxA5VJGSX76yCph91k8
+	 cTzdxJ+yxsgF+Rx+Ykrs1lEt4JtlfGBq01dvihRk/h1LNLQ+dIkbJyPPm9coa0fHAq
+	 EE1G3CdaCq0/g==
+Date: Fri, 4 Dec 2026 07:11:15 +0100
+From: Gao Xiang <xiang@kernel.org>
+To: Kel Modderman <kelvmod@gmail.com>
+Cc: linux-erofs@lists.ozlabs.org, xiang@kernel.org, chao@kernel.org
+Subject: Re: erofs: file-backed mount logs "read error -5" when the reader is
+ killed
+Message-ID: <axJZg2D-9RBXMUbY@MacBookPro.fritz.box>
+Mail-Followup-To: Kel Modderman <kelvmod@gmail.com>,
+	linux-erofs@lists.ozlabs.org, xiang@kernel.org, chao@kernel.org
+References: <CAFcu4SZs_7DMHUj1_LxBwWv57TyQo-KVa6_Hy9-1cvRW1M0JEQ@mail.gmail.com>
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -49,157 +65,61 @@ List-Subscribe: <mailto:linux-erofs+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa23f33974c03a3kunm64168244136115
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGR9KVkJPShlCGEofT0weGFYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlKSU9VSU9IVUpOT1VJS0pZV1kWGg8SFR0UWUFZT0tIVU
-	pLSU9PT0hVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=MNG2Gr+pcJSSQtuk99iSRHbOr3+5lv6Wug/T3qNHrqvWq3v+XdJ9xNt1xkYaQFk5NvTaMXy7Otgh8y4oy49BQyauss7OgbFlazxN8+NjhjieyRl//lOALODy6iObkcvwZts09+G+8VnivZPNBixjRLtrh4HK6tqzYHaG6Z54LoA=; s=default; c=relaxed/relaxed; d=deepseek.com; v=1;
-	bh=gVelK9qicwzUT9ukq83y9zOjjsRflDmOePNPeG3bUaM=;
-	h=date:mime-version:subject:message-id:from;
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CAFcu4SZs_7DMHUj1_LxBwWv57TyQo-KVa6_Hy9-1cvRW1M0JEQ@mail.gmail.com>
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A flat inline file with i_size smaller than blksize stores all its
-data in the inline tail. Keep the flat inline layout and try to pack
-that data into the rebuilt inode. If the tail does not fit, fallback
-to the flat plain layout with a local block in the target rebuilt image.
+Hi,
 
-For files with complete data blocks, reference those blocks in the
-source image and store the inline tail as a local chunk.
+On Thu, Dec 03, 2026 at 04:47:32PM -0800, Kel Modderman wrote:
+> Hi,
+> 
+> On file-backed erofs mounts I see occasional lines like
+> 
+> erofs (device 0:36): read error -5 @ 0 of nid 3909409
+> 
+> That's on the live images of a Debian derivative (aptosid) with a custom
+> kernel: 7.3.0 plus upstream stable updates, and no erofs patches of its
+> own:
+> 
+> https://www.google.com/url?q=https://github.com/fullstory/linux-aptosid/tree/master/debian/patches&source=gmail&ust=1796431652282000&sa=E
+> 
+> The root is mounted straight from the image file on an iso9660 cdrom.
+> 
+> In my nightly install tests the four I checked were all
+> /usr/bin/systemd-tty-ask-password-agent, while apt ran in the live
+> session, so it looked like a short-lived process being killed while it
+> paged in.
+> 
+> I can reproduce it with a second file-backed mount and a loop mount of
+> the same image (zstd, level 3): drop caches, start the agent with its
+> loader and libraries taken from the mount, SIGTERM it after 0 to 3.9 ms,
+> 300 times each. The file-backed mount logged 80 read errors (one of them
+> the agent at index 0), the loop mount none. fsck.erofs is clean on the
+> images.
+> 
+> >From the source, a fatal signal makes filemap_read() on the backing file
+> return a short count (or -EINTR), and erofs_fileio_ki_complete() turns
+> any short read into -EIO. z_erofs_read_folio() already skips logging
+> -EINTR, but by then it is -EIO, so it gets logged. The reader that logs
+> it is being killed anyway, but the message reads like a real I/O error.
+> The code looks the same in linux-next 20261030.
+> 
+> Is this worth quieting?
 
-Signed-off-by: Wenyuan Xu <sereno.xu@deepseek.com>
----
- lib/blobchunk.c      |  4 ++--
- lib/liberofs_chunk.h |  2 ++
- lib/rebuild.c        | 50 ++++++++++++++++++++++++++++++++------------
- 3 files changed, 41 insertions(+), 15 deletions(-)
+Maybe it's worth quieting, but on the other hand some other people
+also needs this to troubleshoot an issue (at least for bdev-backed
+mounts, I think it won't cause -EIOdue to SIGTERM.)
 
-diff --git a/lib/blobchunk.c b/lib/blobchunk.c
-index 712a38a..f17b460 100644
---- a/lib/blobchunk.c
-+++ b/lib/blobchunk.c
-@@ -81,8 +81,8 @@ static unsigned int memhash(const void *buf, size_t len)
- 	return hash;
- }
- 
--static struct erofs_chunkitem *erofs_get_chunk(struct erofs_sb_info *sbi,
--					       int device_id, u8 *buf, u64 size)
-+struct erofs_chunkitem *erofs_get_chunk(struct erofs_sb_info *sbi,
-+				       int device_id, const u8 *buf, u64 size)
- {
- 	struct erofs_bufmgr *bmgr = device_id ? sbi->devs[device_id - 1].bmgr : sbi->bmgr;
- 	struct erofs_chunkmgr *chunkmgr = sbi->chunkmgr;
-diff --git a/lib/liberofs_chunk.h b/lib/liberofs_chunk.h
-index bf73bc6..b44be7f 100644
---- a/lib/liberofs_chunk.h
-+++ b/lib/liberofs_chunk.h
-@@ -17,6 +17,8 @@ extern "C"
- struct erofs_chunkitem *erofs_get_unhashed_chunk(struct erofs_sb_info *sbi,
- 		unsigned int device_id, erofs_blk_t blkaddr,
- 		erofs_off_t sourceoffset);
-+struct erofs_chunkitem *erofs_get_chunk(struct erofs_sb_info *sbi,
-+				       int device_id, const u8 *buf, u64 size);
- struct erofs_file_delta;
- int erofs_chunk_apply_deltas(struct erofs_inode *inode,
- 			     struct erofs_file_delta *fdl);
-diff --git a/lib/rebuild.c b/lib/rebuild.c
-index 36699d5..484cfee 100644
---- a/lib/rebuild.c
-+++ b/lib/rebuild.c
-@@ -254,7 +254,6 @@ static int erofs_rebuild_load_chunk_index(struct erofs_rebuild_params *params,
- 	erofs_off_t chunksize;
- 	erofs_blk_t blkaddr;
- 
--	/* TODO: fill data map in other layouts */
- 	if (inode->datalayout == EROFS_INODE_CHUNK_BASED) {
- 		chunkbits = inode->u.chunkbits;
- 		if (chunkbits < dst_sb->blkszbits) {
-@@ -269,6 +268,14 @@ static int erofs_rebuild_load_chunk_index(struct erofs_rebuild_params *params,
- 			chunkbits = dst_sb->blkszbits;
- 		if (chunkbits - dst_sb->blkszbits > EROFS_CHUNK_FORMAT_BLKBITS_MASK)
- 			chunkbits = EROFS_CHUNK_FORMAT_BLKBITS_MASK + dst_sb->blkszbits;
-+	} else if (inode->datalayout == EROFS_INODE_FLAT_INLINE) {
-+		u64 nblocks = BLK_ROUND_UP(inode->sbi, inode->i_size) - 1;
-+
-+		/* Use the largest chunk size that starts a new chunk at the tail. */
-+		chunkbits = dst_sb->blkszbits;
-+		if (nblocks)
-+			chunkbits += min_t(unsigned int, __builtin_ctzll(nblocks),
-+					   EROFS_CHUNK_FORMAT_BLKBITS_MASK);
- 	} else {
- 		erofs_err("%s: unsupported datalayout %d ", inode->i_srcpath,
- 			  inode->datalayout);
-@@ -298,7 +305,19 @@ static int erofs_rebuild_load_chunk_index(struct erofs_rebuild_params *params,
- 		if (ret)
- 			goto err;
- 
--		if (!(map.m_flags & EROFS_MAP_MAPPED)) {
-+		if (map.m_flags & EROFS_MAP_META) {
-+			u8 tail[EROFS_MAX_BLOCK_SIZE];
-+
-+			ret = erofs_read_one_data(inode, &map, (char *)tail, 0,
-+						  map.m_plen);
-+			if (ret)
-+				goto err;
-+			/*
-+			 * Indexing the preceding full blocks with
-+			 * erofs_get_unhashed_chunk() initialized the chunk manager.
-+			 */
-+			chunk = erofs_get_chunk(dst_sb, 0, tail, map.m_plen);
-+		} else if (!(map.m_flags & EROFS_MAP_MAPPED)) {
- 			chunk = erofs_get_unhashed_chunk(dst_sb, 0, EROFS_NULL_ADDR, 0);
- 		} else {
- 			struct erofs_sb_info *src = inode->sbi;
-@@ -344,17 +363,6 @@ err:
- 	return ret;
- }
- 
--static int erofs_rebuild_write_blob_index(struct erofs_rebuild_params *params,
--					  struct erofs_inode *inode)
--{
--	int z_erofs_rebuild_load_metadata(struct erofs_rebuild_params *params,
--					  struct erofs_inode *inode);
--
--	if (is_inode_layout_compression(inode))
--		return z_erofs_rebuild_load_metadata(params, inode);
--	return erofs_rebuild_load_chunk_index(params, inode);
--}
--
- static int erofs_rebuild_write_full_data(struct erofs_inode *inode)
- {
- 	struct erofs_sb_info *src_sbi = inode->sbi;
-@@ -420,6 +428,22 @@ static int erofs_rebuild_write_full_data(struct erofs_inode *inode)
- 	return err;
- }
- 
-+static int erofs_rebuild_write_blob_index(struct erofs_rebuild_params *params,
-+					  struct erofs_inode *inode)
-+{
-+	int z_erofs_rebuild_load_metadata(struct erofs_rebuild_params *params,
-+					  struct erofs_inode *inode);
-+
-+	if (is_inode_layout_compression(inode))
-+		return z_erofs_rebuild_load_metadata(params, inode);
-+	if (inode->datalayout == EROFS_INODE_FLAT_INLINE &&
-+	    inode->i_size < erofs_blksiz(inode->sbi)) {
-+		inode->u.i_blkaddr = EROFS_NULL_ADDR;
-+		return erofs_rebuild_write_full_data(inode);
-+	}
-+	return erofs_rebuild_load_chunk_index(params, inode);
-+}
-+
- static int erofs_rebuild_update_inode(struct erofs_rebuild_params *params,
- 				      struct erofs_inode *inode)
- {
--- 
-2.43.0
+I think it's worth to differentiate EINTR from EIO for file-back
+mounts, but I need to find other time to work on this later.
 
+Thanks,
+Gao Xiang
 
