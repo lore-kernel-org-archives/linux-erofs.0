@@ -1,54 +1,93 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FAC3606A334
-	for <linux-erofs@archiver.kernel.org>; Thu,  3 Dec 2026 14:26:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A2D6606A322
+	for <linux-erofs@archiver.kernel.org>; Fri,  4 Dec 2026 00:47:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=o66O9JSs
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=McKyzSEI
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgH435c8rz2xLF;
-	Fri, 04 Dec 2026 01:26:11 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=210.118.77.11
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796307971;
-	cv=none; b=m3rc1wkYAX4VUWwqDM5Bxd788LyRA3iIVloGUaZ/cmP7g1FGbjNmuO8VJzrg4vl+UcZmgxmS0GYmYDYas9g2FPm0NEL61rMJQUodaSuqXy9CSMLncpmWDt00L65s70VRtmWL0XJiSgxhchbWPm2nPW4PcVUMrizXjIDbO7NuKopsxxzmJssXlHBReXDGF0LUXAsQaHZnm2wrQlOJvhx1ohf1Np2dFnXRotuBd2r9aWC4rOSBrNwKMn4JkhNIznglZkYtE7UrAyv+v6XdKxGBAi/qrT4hJB5TOKp42VTM7KnUDErBCuS0Avow+BNG+mqlDlFr6AXBhDI2Bv4OTpBDDA==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796307971; c=relaxed/relaxed;
-	bh=xpVZ11790A2UXPMOGjW0YfSLVhZmx51Em8TR4XMl9dc=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:From:In-Reply-To:
-	 Content-Type:References; b=oW0pciYCIstCjvQqcCDIrWzcZ+59QJCI09HOtY7r5bsnLA23Mze3D/hTSU9yU9e8d61EimJSbbAeSPW71sU8SY6QlbirR1y076GxzF6wLArUveH+8TJqbOPm0d7HOyUHbFx89H8MnCuoFxXgxvhaUJEA3wArEVBsAb5co02mx5XRxOvxqi97KRBsrZeI9PHAJfgImca/dEIOokKPsRL5ThhVRlqicNAoX8yXetJl9FgUyweIjqQQBSaxHWvJpSlshw7OQ+2p/zI9ZnyzjScAQTwHB6RtOaS/2jQ46ptiFtM7+QJncg5Idj0mZPTNfPH0QTKA1TkdwgSyRmweD7mmTw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=samsung.com; dkim=pass (1024-bit key; unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=o66O9JSs; dkim-atps=neutral; spf=pass (client-ip=210.118.77.11; helo=mailout1.w1.samsung.com; envelope-from=m.wilczynski@samsung.com; receiver=lists.ozlabs.org) smtp.mailfrom=samsung.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgXs5531sz2xlw;
+	Fri, 04 Dec 2026 11:47:37 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2607:f8b0:4864:20::72c" arc.chain=google.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796345257;
+	cv=pass; b=czUkf4ldR+jNTEcef4YjOVKRvtlusK3vhwPHb30CFjwUdKMM/uirJJ5JNBUAy86s4+4teEMivNmsp3bt9ndRDDo/9aucNMVo2fdTCk9lSK1K6OOPKG7ko44d7EkdKM8RDQlI3bmjhKP/P3HBWBed40lUKXnmhWABky2zV9RQiD0B/G3PP4jSdZyPubdfwibsAw7TzdFSEpwYxxpWKZUwo+ghjAIyi+h8UyylAp2/d8UOG+nzYzUut06/28Rvqy3/5dk1wLLae6/8qM/g3fo5MSQ17NqupGocImrkoVGyvbqY482dz4MK4eH//uJt9WekRK3xDGj+iMQ1O4W6Un1n1Q==
+ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1796345257; c=relaxed/relaxed;
+	bh=G4SqOw28W2I3mbxzPu1TAPyrlLcv8P3FdDjzD4SQu9A=;
+	h=MIME-Version:From:Date:Message-ID:Subject:To:Cc:Content-Type; b=mMqIXIBfSntr+odlmZ5OfjNsXSv0KS5GLDJuXkYpoD8y9FGB3OuRUsAH5UkFEJlBHeHTrZiQe2lzA0YLkd27TwTKL/82uCTExjxjRclLOjuPVhLhIy+c30BS4/uUGDVpMk3EwEl31D9lgO9z+imwaXN5sAf1wy6SK+m0QO1pHVVL3oHTA1opYmA9aWdemEYpD9zccNQSuBZ4RSxJF8YM/AZ1zPNAE0KUrRiiEwXGlVDUGLHwYhRTdlRT4EMEHEwkcp+xkzJgPhlMUudSQCt4A/vvjtOmMjhcLTw3F1kpbJypO+QS5lRy3RC0CqWNHaPOuYJ35vT/VjHLEXkO7/ISAQ==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=McKyzSEI; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::72c; helo=mail-qk1-x72c.google.com; envelope-from=kelvmod@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=o66O9JSs;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=McKyzSEI;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=samsung.com (client-ip=210.118.77.11; helo=mailout1.w1.samsung.com; envelope-from=m.wilczynski@samsung.com; receiver=lists.ozlabs.org)
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::72c; helo=mail-qk1-x72c.google.com; envelope-from=kelvmod@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-qk1-x72c.google.com (mail-qk1-x72c.google.com [IPv6:2607:f8b0:4864:20::72c])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgH410CJZz2xL4
-	for <linux-erofs@lists.ozlabs.org>; Fri, 04 Dec 2026 01:26:07 +1100 (AEDT)
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261203142556euoutp01841db8d75f2f93d7ec0b5b9cdfdc12e6~txJGZGlUk1212212122euoutp01j;
-	Thu,  3 Dec 2026 14:25:56 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261203142556euoutp01841db8d75f2f93d7ec0b5b9cdfdc12e6~txJGZGlUk1212212122euoutp01j
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796307956;
-	bh=xpVZ11790A2UXPMOGjW0YfSLVhZmx51Em8TR4XMl9dc=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=o66O9JSs8/pvGChhQclnOqP/j0tEZenzrvb0iKRMFHX2yIcRBJFCERXR1cJjt98jd
-	 pw1pNeTgP97e2DuEMULr/WvDlmHHoqkNCKINwQBhAzwBPmGtcyu4PQYrKG9pByeI0/
-	 uF1y8XxRq2wgzNvABvHlX6YwO7dKkGrv7Nd13mog=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261203142555eucas1p29fc674201e7bcd1f0d7f3b81e61637aa~txJGD4BY12761327613eucas1p2E;
-	Thu,  3 Dec 2026 14:25:55 +0000 (GMT)
-Received: from [192.168.1.44] (unknown [106.210.136.40]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261203142553eusmtip29d5c347e7eb1409f08b4c9cce401b1f5~txJEIx-Wb3180631806eusmtip2h;
-	Thu,  3 Dec 2026 14:25:53 +0000 (GMT)
-Message-ID: <2660216a-044f-4f9d-8b63-f8643ae3c25a@samsung.com>
-Date: Thu, 3 Dec 2026 15:25:53 +0100
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgXs40mpbz2xjM
+	for <linux-erofs@lists.ozlabs.org>; Fri, 04 Dec 2026 11:47:35 +1100 (AEDT)
+Received: by mail-qk1-x72c.google.com with SMTP id af79cd13be357-94a08e4f95eso26905385a.1
+        for <linux-erofs@lists.ozlabs.org>; Thu, 03 Dec 2026 16:47:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796345253; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LPkos2da+Ew+EjGHxh/AXbA6pB1QGMm6RGKbPNr9lUXo9PEKI9juwbDK/uXWCkrZ0W
+         fv/WhmLsghNOkUF+HN6T4bjZAbOSCvEiFych53AR025Tz10fgUxi3CX8QhgpK6bj2nV5
+         xUe5EuuOg2oqh2D7USckqyhBi+M2cOLJZ7pmXY6jv+p8ll/bIb86jzH2EoRM7m04TTjB
+         m5YvS9BjvFUAaw3ys52fYoxl8BcuC7OeFlMLFjHTadpYeR/E/3OZ+vunxrcS0CgGwkFD
+         nvbFWgwO4aGh7YukyG/mZPqFGAcdZYUEfWeoZtaqE65RW7ULW/JvoHJ6tlAgCHDs7y80
+         2lig==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=G4SqOw28W2I3mbxzPu1TAPyrlLcv8P3FdDjzD4SQu9A=;
+        fh=+D5kQTfvDalgMl+hO8FocDX7uRzPWkwpfJnGMoNpQmU=;
+        b=IHlH/73ObNKUuulz8iVThY7uyrU36WWFGRZf1xHBOhc/7aU7R3ko/4k/SSijuD5Gqi
+         y/HkkrRMdTyQDDeB/Pd4IQsuJ3ZBqpsdK/1PlQ0harLsqm65cPG2E0pI1nhE4yEyGuyN
+         JGSE+D2sqYMKvlQufR5cXF06T+Ze5byxtQRQI7bDySI/24hRLPtdg4W8AjE5DoqYmeea
+         ClsCBEgO4l+gSdp5kW0pwQiX/DDpAxrIcQRyaaA5ETZC0MyCa8nOx9byIPp0q8MLEdiC
+         8pdnwEotfIFXQVXvnMPsVh2ZXkYFPyEMs3bmAJH/U+TWHrz1DwKQySWExlr2eVmU+IMr
+         qrHA==;
+        darn=lists.ozlabs.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796345253; x=1796950053; darn=lists.ozlabs.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=G4SqOw28W2I3mbxzPu1TAPyrlLcv8P3FdDjzD4SQu9A=;
+        b=McKyzSEIuU3QynQ7jvo6njo/dHspFl4B4HdjKrGbN24s6HLmjTaN2EVLOT1Yh5eJW7
+         rASmd9HSv3DgoZO0rzEyPAuyg9TWInzV56fOrBhAaxXPKXaInJxiJSsW/ecwwnr1Mw+o
+         UACQvLKrDl2+hX26PKjYvEnl3g1iWFBjmlY0kDostTOe3QTj57GtaauDpEbtP5JuI1tN
+         sBjF1z1LiBz9bcyFKBF7EdxNaKrnF7BiNxPgAS3p2CgkzAz1c2ahWUuqVcocbxMgj2Hk
+         6Pvs4BGisxEVWdKfZUjHdDaCDHol4vgR0zfFdIRpF6TwsxR4FvJjP/3AMnxUkhjt3mp6
+         WW3w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796345253; x=1796950053;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=G4SqOw28W2I3mbxzPu1TAPyrlLcv8P3FdDjzD4SQu9A=;
+        b=sd9qLqQ2DQ06O9K4kwFzxzAoCXeQFm5pWXmEMpArcK6eYYkwHgI5rPu/XxGr4+phSY
+         S9gkqYOCMbcDRnWA/4jcvwHdLU0hi0RWmABK1CYrYsu+8zya5ZoaGGHXxHA0VaGvdCHq
+         PtkOoIpNqJQePOYRNT+24N9d1VDn+jNivdsiCZZofIcW5IqproUKQ6ELfytkaXbRjEcz
+         OaRmFFXJld0sEyqUkecLAiPsyMXrydZWi50gjsEIQ3uy8dx1fo2Zkh7T2jOBtBBbjX9v
+         PCUdEnILMGHsNyAtvpDUgvNMeh1fsGwOJFPx3JZe0qFxxRf5n6YZe9VV2i2YhyeGCNCt
+         QKXg==
+X-Gm-Message-State: APuU4Z+fi+jRdif1DxA1WpbqyH+DUxLzpd4F5BVQPX0csphzUFPx5Yhs
+	fcTWfYN7tcSZiYjsSv/aCSerXaBo0rCGEhwQba2PpSR6AlI91DJZCx9rrJRQJMRYguDCMk/BrCr
+	ITeVFxEloG55hw7kVNSdbgCqGDgIG31cIKg==
+X-Gm-Gg: AZFdTZfPbpdS1ExnzpJY5ciE1rbZ486GHhFBmvE9Z/H7DPIxhm92pl6a1oRg3MCkVez
+	NEI21Y0/dMvuM1WRirBgA9svjPrcywJlZJVL+DgVduaB1dF6lfOYkplo+xeqDO6nKsFQlRg/7CN
+	tT5bNiJ5SF4KKdAZB4r/m4Dua9TS3fAujK2t7UoKcD95Sxr1yWarOsbZM7HZ9RHSHbSsI9KZn66
+	tO3rTVgG0mOiP3Q4pS/bDRtKRd7ajGXsF95jWFmL3JWw2YNgSGBRXFUJI6E4drAnIvp5+6M2U0g
+	2h7VtJQBCiR+r/Z4oZtPRlVM7xAscXu8qpi/PAhfVjqNdoNb9SbyQqxiMJIgy+6c85V129Fir+O
+	PBS9PaTua4VE9NqJkmOED64uUbtiN1GUpxP5w0oMpQkZc0Nplx00R2PZvRW1QQjp+PQtYgKXnTI
+	MHwhAHVPhp4YCmu+SR1MjkS7PY0rnOy/CCcBT53cAC3A==
+X-Received: by 2002:a05:620a:4628:b0:94a:7ada:a2f5 with SMTP id
+ af79cd13be357-94a82f2fea8mr68744985a.62.1796345252793; Thu, 03 Dec 2026
+ 16:47:32 -0800 (PST)
+Received: from 101988054943 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 3 Dec 2026 16:47:32 -0800
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -60,97 +99,134 @@ List-Subscribe: <mailto:linux-erofs+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 13/18] zram: lz4hc: compress levels above 9 as level
- 9
-To: Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers
-	<ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt
-	<justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>,
-	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
-	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer
-	<tsbogend@alpha.franken.de>, "James E.J. Bottomley"
-	<James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko
-	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
-	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
-	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
-	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
-	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Jens
-	Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
-	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, Yann Collet
-	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang
-	<xiang@kernel.org>, Chao Yu <chao@kernel.org>, Jaegeuk Kim
-	<jaegeuk@kernel.org>, Eric Biggers <ebiggers@kernel.org>, Herbert Xu
-	<herbert@gondor.apana.org.au>, David Laight <david.laight.linux@gmail.com>,
-	Sungguk <sungguk.na@samsung.com>, Jaehoon Chung <jh80.chung@samsung.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org,
-	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
-	linux-mm@kvack.org, linux-doc@vger.kernel.org, Jonathan Corbet
-	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
-Content-Language: en-US
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-In-Reply-To: <axDTLreo7yRoRPrp@google.com>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261203142555eucas1p29fc674201e7bcd1f0d7f3b81e61637aa
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202173411eucas1p14d1249acc61409955248334d8cb8e96a
-X-EPHeader: CA
-X-CMS-RootMailID: 20261202173411eucas1p14d1249acc61409955248334d8cb8e96a
-References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
-	<CGME20261202173411eucas1p14d1249acc61409955248334d8cb8e96a@eucas1p1.samsung.com>
-	<20261202-lz4-vendor-upstream-v3-13-a53bffa82fbb@samsung.com>
-	<axDTLreo7yRoRPrp@google.com>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+From: Kel Modderman <kelvmod@gmail.com>
+Date: Thu, 3 Dec 2026 16:47:32 -0800
+X-Gm-Features: Aa3M54rEOwLlNjsZ1A4ywCZgL5zjgZF_I20NXdjsU1asOZfjE0BOcMojAYnvWoc
+Message-ID: <CAFcu4SZs_7DMHUj1_LxBwWv57TyQo-KVa6_Hy9-1cvRW1M0JEQ@mail.gmail.com>
+Subject: erofs: file-backed mount logs "read error -5" when the reader is killed
+To: linux-erofs@lists.ozlabs.org
+Cc: xiang@kernel.org, chao@kernel.org
+Content-Type: multipart/alternative; boundary="000000000000afd2b30661c4385f"
+X-Spam-Status: No, score=-4.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+--000000000000afd2b30661c4385f
+Content-Type: text/plain; charset="UTF-8"
 
+Hi,
 
-On 12/3/26 03:26, Sergey Senozhatsky wrote:
-> On (26/12/02 18:32), Michal Wilczynski wrote:
-> [..]
->> +++ b/drivers/block/zram/backend_lz4hc.c
->> @@ -36,6 +36,16 @@ static int lz4hc_setup_params(struct zcomp_params *params)
->>  		 */
->>  		pr_err("invalid compression level %d\n", params->level);
->>  		return -EINVAL;
->> +	} else if (params->level >= LZ4HC_OPT_MIN_CLEVEL) {
->> +		/*
->> +		 * These levels select LZ4's optimal parser, which on a page
->> +		 * compresses 2-5 times slower than level 9 for well under
->> +		 * 1% smaller output.  It suits data compressed once and
->> +		 * read many times, not swap.
->> +		 */
->> +		pr_info("level %d compresses as level %d\n", params->level,
->> +			LZ4HC_OPT_MIN_CLEVEL - 1);
->> +		params->level = LZ4HC_OPT_MIN_CLEVEL - 1;
->>  	}
-> 
-> My preference would be to just return an error.  We should not correct
-> "bad" user input.
-> 
+On file-backed erofs mounts I see occasional lines like
 
-Levels 10 - 12 aren't bad input today. Zram accepts them and they compress
-within 0.05% of level 9. With the vendored lz4 they select the optimal
-parser, which on 4K pages makes the output at most ~0.25% smaller
-while compressing 2-4x slower.
+erofs (device 0:36): read error -5 @ 0 of nid 3909409
 
-The clamp is there to keep existing settings as fast as they are now.
--EINVAL would instead break them on a kernel update.
+That's on the live images of a Debian derivative (aptosid) with a custom
+kernel: 7.3.0 plus upstream stable updates, and no erofs patches of its
+own:
 
-If you're fine with that, I'll return -EINVAL in v4.  Or I can drop the
-patch and pass the levels through unchanged.
+https://www.google.com/url?q=https://github.com/fullstory/linux-aptosid/tree/master/debian/patches&source=gmail&ust=1796431652282000&sa=E
 
-Best regards,
--- 
-Michal Wilczynski <m.wilczynski@samsung.com>
+The root is mounted straight from the image file on an iso9660 cdrom.
+
+In my nightly install tests the four I checked were all
+/usr/bin/systemd-tty-ask-password-agent, while apt ran in the live
+session, so it looked like a short-lived process being killed while it
+paged in.
+
+I can reproduce it with a second file-backed mount and a loop mount of
+the same image (zstd, level 3): drop caches, start the agent with its
+loader and libraries taken from the mount, SIGTERM it after 0 to 3.9 ms,
+300 times each. The file-backed mount logged 80 read errors (one of them
+the agent at index 0), the loop mount none. fsck.erofs is clean on the
+images.
+
+From the source, a fatal signal makes filemap_read() on the backing file
+return a short count (or -EINTR), and erofs_fileio_ki_complete() turns
+any short read into -EIO. z_erofs_read_folio() already skips logging
+-EINTR, but by then it is -EIO, so it gets logged. The reader that logs
+it is being killed anyway, but the message reads like a real I/O error.
+The code looks the same in linux-next 20261030.
+
+Is this worth quieting?
+
+Reproducer (run as a user with sudo, IMG is the erofs image file):
+
+#!/bin/bash
+IMG=$1
+sudo mkdir -p /mnt/fb /mnt/lp
+sudo mount -t erofs -o ro "$IMG" /mnt/fb
+sudo mount -t erofs -o ro,loop "$IMG" /mnt/lp
+fb=$(mountpoint -d /mnt/fb)
+lp=$(basename "$(findmnt -no SOURCE /mnt/lp)")
+echo "file-backed: $fb, loop: $lp"
+sudo dmesg -C
+for i in $(seq 1 300); do
+for m in fb lp; do
+sync
+echo 3 | sudo tee /proc/sys/vm/drop_caches >/dev/null
+L=/mnt/$m/usr/lib/x86_64-linux-gnu
+$L/ld-linux-x86-64.so.2 --library-path $L:$L/systemd \
+/mnt/$m/usr/bin/systemd-tty-ask-password-agent \
+--watch >/dev/null 2>&1 &
+p=$!
+sleep 0.00$((RANDOM % 4))$((RANDOM % 10))
+kill -TERM $p; wait $p
+done
+done
+echo "file-backed: $(sudo dmesg | grep -c "device $fb): read error")"
+echo "loop: $(sudo dmesg | grep -c "device $lp): read error")"
+
+Cheers,
+Kel
+
+--000000000000afd2b30661c4385f
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><body><div dir=3D"auto">Hi,<br><br>On file-backed erofs mounts I see =
+occasional lines like<br><br>  erofs (device 0:36): read error -5 @ 0 of ni=
+d 3909409<br><br>That&#39;s on the live images of a Debian derivative (apto=
+sid) with a custom<br>kernel: 7.3.0 plus upstream stable updates, and no er=
+ofs patches of its<br>own:<br><br>  <a href=3D"https://www.google.com/url?q=
+=3Dhttps://github.com/fullstory/linux-aptosid/tree/master/debian/patches&am=
+p;source=3Dgmail&amp;ust=3D1796431652282000&amp;sa=3DE">https://www.google.=
+com/url?q=3Dhttps://github.com/fullstory/linux-aptosid/tree/master/debian/p=
+atches&amp;source=3Dgmail&amp;ust=3D1796431652282000&amp;sa=3DE</a><br><br>=
+The root is mounted straight from the image file on an iso9660 cdrom.<br><b=
+r>In my nightly install tests the four I checked were all<br>/usr/bin/syste=
+md-tty-ask-password-agent, while apt ran in the live<br>session, so it look=
+ed like a short-lived process being killed while it<br>paged in.<br><br>I c=
+an reproduce it with a second file-backed mount and a loop mount of<br>the =
+same image (zstd, level 3): drop caches, start the agent with its<br>loader=
+ and libraries taken from the mount, SIGTERM it after 0 to 3.9 ms,<br>300 t=
+imes each. The file-backed mount logged 80 read errors (one of them<br>the =
+agent at index 0), the loop mount none. fsck.erofs is clean on the<br>image=
+s.<br><br>From the source, a fatal signal makes filemap_read() on the backi=
+ng file<br>return a short count (or -EINTR), and erofs_fileio_ki_complete()=
+ turns<br>any short read into -EIO. z_erofs_read_folio() already skips logg=
+ing<br>-EINTR, but by then it is -EIO, so it gets logged. The reader that l=
+ogs<br>it is being killed anyway, but the message reads like a real I/O err=
+or.<br>The code looks the same in linux-next 20261030.<br><br>Is this worth=
+ quieting?<br><br>Reproducer (run as a user with sudo, IMG is the erofs ima=
+ge file):<br><br>  #!/bin/bash<br>  IMG=3D$1<br>  sudo mkdir -p /mnt/fb /mn=
+t/lp<br>  sudo mount -t erofs -o ro &quot;$IMG&quot; /mnt/fb<br>  sudo moun=
+t -t erofs -o ro,loop &quot;$IMG&quot; /mnt/lp<br>  fb=3D$(mountpoint -d /m=
+nt/fb)<br>  lp=3D$(basename &quot;$(findmnt -no SOURCE /mnt/lp)&quot;)<br> =
+ echo &quot;file-backed: $fb, loop: $lp&quot;<br>  sudo dmesg -C<br>  for i=
+ in $(seq 1 300); do<br>      for m in fb lp; do<br>          sync<br>     =
+     echo 3 | sudo tee /proc/sys/vm/drop_caches &gt;/dev/null<br>          =
+L=3D/mnt/$m/usr/lib/x86_64-linux-gnu<br>          $L/ld-linux-x86-64.so.2 -=
+-library-path $L:$L/systemd \<br>              /mnt/$m/usr/bin/systemd-tty-=
+ask-password-agent \<br>              --watch &gt;/dev/null 2&gt;&amp;1 &am=
+p;<br>          p=3D$!<br>          sleep 0.00$((RANDOM % 4))$((RANDOM % 10=
+))<br>          kill -TERM $p; wait $p<br>      done<br>  done<br>  echo &q=
+uot;file-backed: $(sudo dmesg | grep -c &quot;device $fb): read error&quot;=
+)&quot;<br>  echo &quot;loop: $(sudo dmesg | grep -c &quot;device $lp): rea=
+d error&quot;)&quot;<br><br>Cheers,<br>Kel<br></div></body></html>
+
+--000000000000afd2b30661c4385f--
 
