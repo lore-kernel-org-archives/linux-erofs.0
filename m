@@ -2,87 +2,42 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15BA5606A322
-	for <linux-erofs@archiver.kernel.org>; Fri,  4 Dec 2026 08:33:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86599606A681
+	for <linux-erofs@archiver.kernel.org>; Fri,  4 Dec 2026 08:50:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lAq1MipG
+	dkim=pass (1024-bit key, unprotected) header.d=deepseek.com header.i=@deepseek.com header.a=rsa-sha256 header.s=default header.b=OpoYKffX
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgl9d6Fp4z2yMk;
-	Fri, 04 Dec 2026 19:32:37 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=209.85.221.49
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796373157;
-	cv=none; b=huD17IuRPOy57hb/0fFJMvyw0PaF6juxNZxOaR+kdg/xdtbSnxzez9R2Uuzun6PW3FFBnD42EO9aF+MwyMcl0vmynpQfXjXHonGHGy0ayx53UIjmVAmM3XRMuLf4MoiwH8RgsqgpC8GMVhr1Bwgb9WetS9AASpfR06m8H1590jYqURSm08ZEPMSWMqAuu76/z0JXI1FrAFiCrEcbdOgdr4Rye+RsSp+5aWts/7Hq49HLVQR6Tf23ODfmCRgvUsinean4uc7/+pRCBWoTUWZn7HXpr73y5PL/mmkd9cGaqAOujvRMyFEp2TqKWk5xk0TGMYKZ8gZlnKF2z38XgkCOkg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jglZK5wvyz2y2J;
+	Fri, 04 Dec 2026 19:50:33 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=160.236.52.141
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796374233;
+	cv=none; b=GeEt+cinZfkGwMy8rx2OFu793t+naIRpH+p6n1qu801mXYueMeA1kQBBmCGAhSIOPFRoR8qGYK3ujpIONEOXbfZZctsT6pmwfgIAC8GsCbZN5enT16z2HuBadS3pBjO2F1AQvq+VzlzflVse0L2IgZ9kEI43B2PWZk7YdWdlIzjKkjjntKQXfdXMM5JxjeobGaDRXLI143TPSX/be27w5WaBrMV6YIcAeL+VCZPuaq5tS4dI6NxFyQgwISBxw8QKENcLC6TSfG3B1hOChKrjMs5tgAmkuBUg0K1h0vYojy4+/3Xr4k+YQhQeZ5FI3e29aVvcdNxr22YsQpxGWvW3Ng==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796373157; c=relaxed/relaxed;
-	bh=1P3vyS0ra3+RE4N/ZqRYD8rM1/O0VnGIuqjudbwVw1I=;
-	h=From:To:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=C9I7ztq7x50hPjlmzSVtlQJgq8vwk0pE1wuZdtYAufcT2DQdW5Mr1OSPAc1MlZg2nd9X7JV49XfMZ/A7/bx8RoISWRe0fK1N9HTEEKVtqBhhyOd5t3b97X7dteCPYZ7k8kHt4PEcEb896QbKzCVVKhDCXHNr+VYquvxdJiSdxb8Pg5+bpvtlOLmzbgxEY+L6qXGuoWv8KO040N5Ms+dMBBCS5Uxg/MmY9I+pU+ITQZWTyPQAiYMHN5a7kFmyUl+hxituforqIPCvA/UxRQAgANBBG7AU0MIUgsNyy0H3edlzeCcmHiZUUgEkE4u08WF1k+lXbbZ0nN+YtQY29VSpxA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lAq1MipG; dkim-atps=neutral; spf=pass (client-ip=209.85.221.49; helo=mail-wr1-f49.google.com; envelope-from=mike.malyshev@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1796374233; c=relaxed/relaxed;
+	bh=RxONBKXdNlpp4EpIrCSL7YjuDumRAts3fufrOJVu7dU=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version; b=SAgq3QaX+cEIKT/iXD7Nn1pbxTX27oGb5WD4NessjIv+YyQrIegsD0QMJXJVVb/eDUIgtu9NKniII9uYMJbShq8hrqUqLJBO3d3RCqVJ2gZhxXlNoCSt5+k+fQiktv0o20PynE/8+WuM0En5veA7p9/eZtsrymvKqlUw52EzrCFKUHygQKEAdjXJeV9XqVkXenx1ZBWvqBHL43GMtGO7/uHn6717bu9zrm9OTglL8wwJEWqXexrsKpJP8VnLzQ9CmeMrB9aaFgCyShxu42SXT6LXUjjzxJ30cOcqmJGHYQfF8/tIyB4RxnkwrIXGCxVrePFeZk4zdBLfuO7FtlPslg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=deepseek.com; dkim=pass (1024-bit key; unprotected) header.d=deepseek.com header.i=@deepseek.com header.a=rsa-sha256 header.s=default header.b=OpoYKffX; dkim-atps=neutral; spf=pass (client-ip=160.236.52.141; helo=mail-m16023652141.xmail.ntesmail.com; envelope-from=sereno.xu@deepseek.com; receiver=lists.ozlabs.org) smtp.mailfrom=deepseek.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=deepseek.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lAq1MipG;
+	dkim=pass (1024-bit key; unprotected) header.d=deepseek.com header.i=@deepseek.com header.a=rsa-sha256 header.s=default header.b=OpoYKffX;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=209.85.221.49; helo=mail-wr1-f49.google.com; envelope-from=mike.malyshev@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=deepseek.com (client-ip=160.236.52.141; helo=mail-m16023652141.xmail.ntesmail.com; envelope-from=sereno.xu@deepseek.com; receiver=lists.ozlabs.org)
+Received: from mail-m16023652141.xmail.ntesmail.com (mail-m16023652141.xmail.ntesmail.com [160.236.52.141])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgl9c6Spsz2yRM
-	for <linux-erofs@lists.ozlabs.org>; Fri, 04 Dec 2026 19:32:36 +1100 (AEDT)
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a9be758734so559992f8f.1
-        for <linux-erofs@lists.ozlabs.org>; Fri, 04 Dec 2026 00:32:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796373153; x=1796977953; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=1P3vyS0ra3+RE4N/ZqRYD8rM1/O0VnGIuqjudbwVw1I=;
-        b=lAq1MipGVaEO3PqJnfiHk0TOvAC7pS5NxLXwjd4mLC4t5jFQmtTPI9qkwiZ7q9q+2D
-         +9zRphVJoP3ML70WouByllkT1l/NmC+huC81UXgxVxN+++iNMv8cpEfWv9gTb3D+phZ3
-         asoMO7OGAITBQ4t0j91c2ZqzZ/OQ5BrkeHbL7kOyYtHYqgmWH4t0JxyAgzq24jFEbZns
-         YILNCuoVxT2Y6sJridjhUHtZGPZf1K5a9Pa94F9qp+Nlss4JLyHe5n2nA5kVxUNfjrOY
-         85xEBQA7zavCyOr5EU2QM8xtSYpivzuVZovnduaX2I3QJ8/yrb4RfAHZb0EKP95MUq31
-         zo+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796373153; x=1796977953;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=1P3vyS0ra3+RE4N/ZqRYD8rM1/O0VnGIuqjudbwVw1I=;
-        b=S70mlNANqLC3nhZ7glhzJI8WqTCkBQini+ohlXdcLwS17VNmpA22VY5v/dKqgo4lpM
-         r7Ca6QkgQz4A2t5CZWIKC6k/zrsG6IdhuUuJjFgK3P2VI1IhQkPEtmYiyfRhliKSvY3l
-         COCf5sGI64zzVQ20yjmwJzp+oqZcDP6z51qdYBxdxB+uYkfqyjjsIVEfRGc0qolkpwZP
-         kkpfo85L6ci2sMEt/2pvbycAQh/a6oLVOPEa9Nuh0O44/gsu5bjsYectOxZA8C2dSpSI
-         Ae7dRViReTD+kxd2l0XFbah9pzVSE4NLmHxZKnvtaGwcqFadUSpe1TtsPkq6c2y/9hUI
-         cKCA==
-X-Forwarded-Encrypted: i=1; AL+hErFkdbR4G1CKRiBtk20YhuM29g+Q8tk6Yp3hi50NlK/Xqe+XTbawVpEMk8xPlqaulWbnIzZ7SPM7DJ6vpw==@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z+JrlFsquw/fL1JDfHUaBKNFilpqKPkmZiOdK27Ax2+BMqeNQM7
-	T4wohZbXr7S40/pdcig9P/XSE0p/FjuCY51qGtrKQDR1R/xCH4lO8uhbb1sAGQ==
-X-Gm-Gg: AZFdTZf2HTgKzwomfIfUtC2Cn1FWnBpFeupCTSGypNSCti6bAfHzQRuS7l8lLvLTBQ1
-	NJv2v/zoGo5A3dvoVHUeDREFUEJXuN9F6fYVy0fLZElsUm5673j+jyMGJxqGrDTweCGN3VYV0gz
-	3aZstacVYGvzYOZVifRXf8C7ermIi6At8zJWY+uyjIqG5c+7iGrMTw1Z8/bjvauxxYqInULEnvN
-	OgjL5Gt4Md05qKjVzZy4KiaY2o25OmaFWCuxGLOZQBftl/l5L9fHaPx6ZRj94J64cQU6pseLvsr
-	mJ3RZRpPcBCxhUqMJt4g/l9y+4hfrHnlpqTkANvir6JO/bdGOscgk0+17/ljJqwknzoOG7YN7Fs
-	MFTl8grcvFe/LWDBu4RKPwM93m28nWhv2n45dny0eWNqDMCAoAGLXf2PbrGqiW6664PbwokAmHB
-	PDzX571KZKSWExrOmfjkSNbfTr7hg15yJaSxvJHdIoTaZZjwJZa4MCEOx/Cr+UwAbyptjDibJIy
-	/Ue9nyBRpZFRbR8Ycvkgf0lJqNvkx86jyHgOOfHz9us+a9NsLzljIQHTuCnvhhHeVaG5KUXWU6q
-	5+HbIawuwIqCBizSMFwzRMiFj2drFHaQUwKX3PRQz4O1IapC5j6QpmF/RJ3NTa5313IcCuBBGTE
-	ndZ4UdP+qW+4XhIY=
-X-Received: by 2002:a5d:64c5:0:b0:4d0:ceb6:cbc1 with SMTP id ffacd0b85a97d-4d1e8dbce3amr2736981f8f.14.1796373152634;
-        Fri, 04 Dec 2026 00:32:32 -0800 (PST)
-Received: from build-server.. ([62.96.37.222])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302edc3sm3852441f8f.32.2026.12.04.00.32.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 00:32:31 -0800 (PST)
-From: Mikhail Malyshev <mike.malyshev@gmail.com>
-To: Gao Xiang <xiang@kernel.org>,
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jglZH18Hbz2xLF
+	for <linux-erofs@lists.ozlabs.org>; Fri, 04 Dec 2026 19:50:27 +1100 (AEDT)
+Received: from localhost.localdomain (unknown [124.243.154.148])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 571bce461;
+	Fri, 4 Dec 2026 16:50:22 +0800 (GMT+08:00)
+From: Wenyuan Xu <sereno.xu@deepseek.com>
+To: xiang@kernel.org,
 	linux-erofs@lists.ozlabs.org
-Subject: [PATCH 16/16] erofs-utils: lib: do not free the shared compression context
-Date: Fri,  4 Dec 2026 08:32:18 +0000
-Message-ID: <20261204083218.1068082-17-mike.malyshev@gmail.com>
+Subject: [PATCH] erofs-utils: strip overlay impure xattrs with --ovlfs-strip
+Date: Fri,  4 Dec 2026 08:50:16 +0000
+Message-ID: <20261204085016.1323477-1-sereno.xu@deepseek.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261204083218.1068082-1-mike.malyshev@gmail.com>
-References: <20261204083218.1068082-1-mike.malyshev@gmail.com>
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -95,52 +50,110 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HM-Tid: 0aa2403f547d03a3kunm029dfb4b166283
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTh1MVkIZHx8fSE8dT01MGlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlKSU9VSU9IVUpOT1VKT0NZV1kWGg8SFR0UWUFZT0tIVU
+	pLSU9PT0hVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=OpoYKffXHDkWr6UnF0gbvKlEtQsDXC4fyUffGtun/MYRD+7GvCicDyEKf0PXtq1a6qBIbcKILCuFeF/w1+VadIE/BE9LiWVAOQtEHQvZMhq/YEps+2FlPZzafx9+8sSr+xM8U8SzxnZSMq/pccKf9QD0aWV0EsFMANv1LdwYfeI=; s=default; c=relaxed/relaxed; d=deepseek.com; v=1;
+	bh=RxONBKXdNlpp4EpIrCSL7YjuDumRAts3fufrOJVu7dU=;
+	h=date:mime-version:subject:message-id:from;
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-erofs_prepare_compressed_file() checks the maximum compressed extent
-size only after it has picked the file's compression context, and
-frees that context when the size is invalid: when it is below the block
-size, or negative (unaligned extents) without the 48-bit layout.
-Without compression workers (--workers=0, or a build without
-multi-threading) or with -Eall-fragments, that context is the static
-g_ictx, and mkfs aborts in free() ("free(): invalid pointer") instead
-of reporting the error:
+When mkfs.erofs builds an image from a source directory containing
+entries with trusted.overlay.impure, such as an OverlayFS upperdir,
+the xattr survives even with --ovlfs-strip=1. The stripping path
+clears the opaque and origin xattrs, leaving impure attached.
 
-  mkfs.erofs --workers=0 -zlz4hc --max-extent-bytes=1024 \
-        --tar=f foo.erofs foo.tar
-  mkfs.erofs --workers=0 -zlz4hc --max-extent-bytes=-4096 \
-        --tar=f foo.erofs foo.tar
+Simply remove impure extended attribute with --ovlfs-strip.
 
-Drop the context with erofs_abort_compressed_file(), which frees a
-context of its own and releases the shared one, marked as failed, as
-erofs_begin_compressed_file() does on its errors.
-
-Fixes: 45509948d26f ("erofs-utils: lib: migrate `c_max_decompressed_extent_bytes`")
-Fixes: 25eb24dac1b2 ("erofs-utils: lib: fix `ictx` leak in the failure path")
-Signed-off-by: Mikhail Malyshev <mike.malyshev@gmail.com>
+Signed-off-by: Wenyuan Xu <sereno.xu@deepseek.com>
 ---
- lib/compress.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ include/erofs/xattr.h |  1 +
+ lib/inode.c           |  1 +
+ lib/xattr.c           | 16 ++++++++++++----
+ 3 files changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/lib/compress.c b/lib/compress.c
-index 76375cb..701911f 100644
---- a/lib/compress.c
-+++ b/lib/compress.c
-@@ -2132,7 +2132,7 @@ void *erofs_prepare_compressed_file(struct erofs_importer *im,
- 	ictx->dedupe = false;
- 	return ictx;
- err_out:
--	free(ictx);
-+	erofs_abort_compressed_file(ictx);
- 	return ERR_PTR(-EINVAL);
+diff --git a/include/erofs/xattr.h b/include/erofs/xattr.h
+index d46d9cc..802dfe5 100644
+--- a/include/erofs/xattr.h
++++ b/include/erofs/xattr.h
+@@ -26,6 +26,7 @@ struct erofs_importer;
+ enum erofs_ovl_xattr {
+ 	EROFS_OVL_XATTR_OPAQUE,
+ 	EROFS_OVL_XATTR_ORIGIN,
++	EROFS_OVL_XATTR_IMPURE,
+ };
+ 
+ ssize_t erofs_sys_lsetxattr(const char *path, const char *name,
+diff --git a/lib/inode.c b/lib/inode.c
+index b69eb87..5abfcaa 100644
+--- a/lib/inode.c
++++ b/lib/inode.c
+@@ -2156,6 +2156,7 @@ static int erofs_mkfs_handle_inode(const struct erofs_mkfs_btctx *ctx,
+ 	if (params->ovlfs_strip) {
+ 		erofs_clear_ovl_xattr(inode, EROFS_OVL_XATTR_OPAQUE);
+ 		erofs_clear_ovl_xattr(inode, EROFS_OVL_XATTR_ORIGIN);
++		erofs_clear_ovl_xattr(inode, EROFS_OVL_XATTR_IMPURE);
+ 	} else if (inode->whiteouts) {
+ 		ret = erofs_set_ovl_xattr(inode, EROFS_OVL_XATTR_ORIGIN, NULL, 0);
+ 		if (ret)
+diff --git a/lib/xattr.c b/lib/xattr.c
+index 95158e5..749f7f4 100644
+--- a/lib/xattr.c
++++ b/lib/xattr.c
+@@ -69,6 +69,9 @@
+ #ifndef OVL_XATTR_ORIGIN_POSTFIX
+ #define OVL_XATTR_ORIGIN_POSTFIX "origin"
+ #endif
++#ifndef OVL_XATTR_IMPURE_POSTFIX
++#define OVL_XATTR_IMPURE_POSTFIX "impure"
++#endif
+ #ifndef OVL_XATTR_TRUSTED_PREFIX
+ #define OVL_XATTR_TRUSTED_PREFIX XATTR_TRUSTED_PREFIX OVL_XATTR_NAMESPACE
+ #endif
+@@ -78,6 +81,9 @@
+ #ifndef OVL_XATTR_ORIGIN
+ #define OVL_XATTR_ORIGIN OVL_XATTR_TRUSTED_PREFIX OVL_XATTR_ORIGIN_POSTFIX
+ #endif
++#ifndef OVL_XATTR_IMPURE
++#define OVL_XATTR_IMPURE OVL_XATTR_TRUSTED_PREFIX OVL_XATTR_IMPURE_POSTFIX
++#endif
+ 
+ static ssize_t erofs_sys_llistxattr(const char *path, char *list, size_t size)
+ {
+@@ -617,6 +623,7 @@ void erofs_inode_clear_digest(struct erofs_inode *inode)
+ static const char * const erofs_ovl_xattr_names[] = {
+ 	[EROFS_OVL_XATTR_OPAQUE] = OVL_XATTR_OPAQUE,
+ 	[EROFS_OVL_XATTR_ORIGIN] = OVL_XATTR_ORIGIN,
++	[EROFS_OVL_XATTR_IMPURE] = OVL_XATTR_IMPURE,
+ };
+ 
+ bool erofs_is_ovl_xattr(const char *name, enum erofs_ovl_xattr type)
+@@ -638,11 +645,12 @@ int erofs_set_ovl_xattr(struct erofs_inode *inode, enum erofs_ovl_xattr type,
+ 
+ void erofs_clear_ovl_xattr(struct erofs_inode *inode, enum erofs_ovl_xattr type)
+ {
+-	bool *flag = type == EROFS_OVL_XATTR_OPAQUE ?
+-			&inode->opaque : &inode->origin;
+-
+ 	erofs_removexattr(inode, erofs_ovl_xattr_names[type]);
+-	*flag = false;
++
++	if (type == EROFS_OVL_XATTR_OPAQUE)
++		inode->opaque = false;
++	else if (type == EROFS_OVL_XATTR_ORIGIN)
++		inode->origin = false;
  }
  
+ bool erofs_has_ovl_xattr(struct erofs_inode *inode, enum erofs_ovl_xattr type)
 -- 
 2.43.0
 
