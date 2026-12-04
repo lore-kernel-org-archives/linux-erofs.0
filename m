@@ -1,83 +1,87 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADFD9606A322
-	for <linux-erofs@archiver.kernel.org>; Fri,  4 Dec 2026 08:32:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FBD6606A32C
+	for <linux-erofs@archiver.kernel.org>; Fri,  4 Dec 2026 08:32:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vKNyBZ+6
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t9YV0Bk1
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgl9C49pRz2yLY;
-	Fri, 04 Dec 2026 19:32:15 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::435"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796373135;
-	cv=none; b=kJ4wWUp/rNMXMGo7psrrKFCHhfCg2L0Umzii67Nuxx4PGOb2mk+o9sTKV+uteuADbBmXA2QSj+kdB9gYIC/adZO0et9oeWhkBjyj0RWCv6HuXtzeUYUCc1IZAaAILzwT1WW5A4BHq2A+ZzcA/I7CXsQEmTQ/S3zxRLVwTVbX5dXeaVOj4uELx2aI3X3O6SgY9hVh7smkUoRnV6Gz/N/LI/P4GVOlFHW6ewt2hvAsUIXPcrXF3e93CidDyNOoodc9TZwa9vtrG5eGdabQAMR04Dgg/kmPiz4y2uWayHGwHp9CIFMEQ4dJI/8y7i6fCEnTeuH0/LWIZmIsph26GHPVOQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgl9D5sxrz2yMk;
+	Fri, 04 Dec 2026 19:32:16 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::32a"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796373136;
+	cv=none; b=JrVCiFGiF27eFQsPPOoISGNp4b3+lbsa0KuuRDSNjRO4ZihtgFEPuaa233EwI6ukUBExWiNS6KfeOQT+VOcbLZOLtCs1lqw3mRAOePDuTi9YQn6/1r6zNcZbgPl9wZ33hs00cN57BdY20MFjtLhPw9iZXNSxMIQwnQOsY5OpO8gxIUuMgliR8kztO9h05D3NQ2V/4ALyOlq18TEzhifcOczIqZf72eTLaqU5LAJNkS48RkfI8lSa93ptEHX6qJQcLzw/f2crchQEB/k6rg2H3qmwj3MJDdLoWxlFhUi9ZWJem8oik9gyLYvcJ0v6qk58DxQtbn83rXTsAeRcxW4xXg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796373135; c=relaxed/relaxed;
-	bh=rph+3gsWEVMjJjYD3uhFq/WNPiQW/Yz35j3zd9HwLiU=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version; b=kNMUIAAeu7f4Ezh5V4FI9mC/uF2CWrKOeRS1RcL1TB4CVubHx2GNT5FONqq2UL1UuLQWA2nf6xQMlk1K69AXjxbjLQSWM46GEFoThdgJ9GGMClF2PNpPKvz4VMMaTGyCyBZbZ+TP56YGNFyTl+w7x4ivopksfUDivAGXJWhVtuA2Bze/EISEl6s3WTpw0zUX511cMXskIpCFHIlJbGQBrep49fSydg0IBEAbRw56Ci/bcMhHqI+NhQPQMQNfqVjARAl7+TylKY5vDrED0yGhwCRaZJQ03MtMTQxqVSODCEOkPsmTWBaSqGrsYEGwU9Tkdv/42AyItsu0rXpNbrst9w==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vKNyBZ+6; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::435; helo=mail-wr1-x435.google.com; envelope-from=mike.malyshev@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	t=1796373136; c=relaxed/relaxed;
+	bh=xX57Avv+0jT9n+fZ7cThZLU2Uw6K9JPhuE1B3NlEOEc=;
+	h=From:To:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version; b=YMWaN3fCeCQcmSXcWYnaHB7ZLeRL+QHc/LxXnCrLyr9HgKiRRpJqEOaqgLOiuKbGyBcSkbOuhq9ROr20Zapz7O6pzZ+283d+ORaCLB1vMUF4RukWRiV1gKUAUp09X4ARcDSirlLf0k/eRzwbtqYlzELZk1rbSKzn4RCgn6e0WBesZ3gN6vt6OWm1Fkd6P5pCPw6G8pMbvMXJ1djCkzTzF8TpsRExCtHf+bhc9aSa8bo6/V/QGFdjm4MJgYPSh74jXUVEjdl93GHSeFuW5QmUnOkA7yjCwV1fOWGzrNQUt17zsl7orBIh2xb5TrhJqG8FIG65Ct0agaEsDkf51Z4sUg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t9YV0Bk1; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::32a; helo=mail-wm1-x32a.google.com; envelope-from=mike.malyshev@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vKNyBZ+6;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t9YV0Bk1;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::435; helo=mail-wr1-x435.google.com; envelope-from=mike.malyshev@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-wr1-x435.google.com (mail-wr1-x435.google.com [IPv6:2a00:1450:4864:20::435])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::32a; helo=mail-wm1-x32a.google.com; envelope-from=mike.malyshev@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-wm1-x32a.google.com (mail-wm1-x32a.google.com [IPv6:2a00:1450:4864:20::32a])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgl9B00hjz2xLF
-	for <linux-erofs@lists.ozlabs.org>; Fri, 04 Dec 2026 19:32:12 +1100 (AEDT)
-Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-4a358881793so251579f8f.0
-        for <linux-erofs@lists.ozlabs.org>; Fri, 04 Dec 2026 00:32:12 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgl9B54sMz2yLH
+	for <linux-erofs@lists.ozlabs.org>; Fri, 04 Dec 2026 19:32:14 +1100 (AEDT)
+Received: by mail-wm1-x32a.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso5954815e9.0
+        for <linux-erofs@lists.ozlabs.org>; Fri, 04 Dec 2026 00:32:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796373130; x=1796977930; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rph+3gsWEVMjJjYD3uhFq/WNPiQW/Yz35j3zd9HwLiU=;
-        b=vKNyBZ+61UKKDd39T2KH8WDRxn6qCHePvCN+Wm4Bx8KRX1Qb309YtdypPZ1S4WUhe1
-         3Gw5I1EbYo7FOa1adtAKRbwwBuxoD3Z0cVd9keriB8Y0JjThUpaWn6Fp3ZU4pNVc9ubr
-         aQvMVcv4wzTsH4mQm7HVPueXILBEIatkUvj+Zfsz5tzmfaj2vr4Mfg+k5U+8UVNv/s/E
-         YqJmluBya5HVr+z4WoCwdTQLq7p/Z3RjcmS7mxhPfWerEfi88HtX02b2jKFbluqmzbBn
-         mLO4M/X0ZZRBC0+RmPzb/bPDnGLV8QOWxGlVPNTm/s5xHtl78pc3ZEq1ky7hiusF68u5
-         6/RQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796373130; x=1796977930;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=gmail.com; s=20260707; t=1796373131; x=1796977931; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=rph+3gsWEVMjJjYD3uhFq/WNPiQW/Yz35j3zd9HwLiU=;
-        b=sSO0G18CzWGFVhG7Ne7/60YyHMCchFwQxqt60/JNEcN5scSFy6Ng6dJQ3+PBYuUEbu
-         vR6Qnf1FNk+PDogk6AteiZREdnYGIOzweb/LrFfWEBv+uptSa9xTBuFBOA4dJMxHNg9K
-         aeN1OQm6fvND9hS+ALQxYDL4KxV9VXqMv9cGt2fBc8SIttuAUPXVk3X+N/SAF6aqqyf3
-         yEXyq8UaAH4JFeo6On+8CJU9Hq+eXp6HSc2YcZusHFtH+o6Jw9rq5mlbxikhhrvC32th
-         tLTZyQ77CFAa0uNX8GqJetjzYR+LhWa+QMlVihnw417Lng5ZUCUErOArtxOE4QZJbsx1
-         cWjA==
-X-Forwarded-Encrypted: i=1; AL+hErEK8l1FjVQoz1vPcmBE8+7J8n9J1/Xq/zpaPaptYCX9wX3V8hrZyDN4LdyJy/MA0cppE9PWmdPJwf/QkA==@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z/0AeeVoidBRSiGZVfqoc0MFwUZaiHDzpebn8I72k+N6y2GO4as
-	9cUDR7z5tQgZ4fMI3ZlIgkrWatG9OEea2ZHGbHmhiGoDOaqtPDY/5h4ZLaBbXA==
-X-Gm-Gg: AZFdTZeuBOa+o7/rf19oLkZ7cgjQXMIRacjwUn4s5ucvbcbWHXYm9PBDhHXAdXl7O/w
-	7beFcttyNvSHOJq5Sq+0d2NpXQHuKjPQ0p9sIzX5UgnGvBB/T8A24qILOxboZsXb+KvDIw1hxQA
-	h4CWPfM5DvKEIDSp8OCP0oq+4loPcR9xiKrIS7bthfNieJTjt8YbdN4CI/oBdb91F7HZvgHBk4l
-	qHa6Igg9JliY1xt+47S03QsjFLfX1PBnj1nn0Tmtfb0CHzs76TUUofL2Uua9q2wJWr/QCB6U6dv
-	GyB+QXqBFwS0KEuKAEhmMgQiJHJAVHgNwyo8MhcDj8G53YsSDo05lMEYRewE7bxnt/hw4wKiNpL
-	sglAZPOf5k8bhaiSr99mIGzC/nmTK2lrmGVeRm3xnVgMspK9O1vpUexqLrC6inaOfYu1P3NnUFC
-	mHBkT5y/SL8X2oKL+lZKBVhlYisgNOp6UicKKfAkSUsRyliKPP6s9dwBZ3gzV9DMP2NqGZsTCG+
-	I+WjgwzKLoCFiG7K6IzQq/dQR+tTWg/VIMhgvplCk6tC6yYW0khn/GfRikXxfy4wGsgFI2Or+kO
-	KSqt69qhoPV27PKQBtsqm7zc3gjsePad/na1McSSWWOO82SwQ2f6ewlOHYstQ21Vy5nNZw==
-X-Received: by 2002:a05:6000:2990:20b0:4a5:2e5b:51c2 with SMTP id ffacd0b85a97d-4d1ea3be91dmr1648758f8f.29.1796373129359;
-        Fri, 04 Dec 2026 00:32:09 -0800 (PST)
+        bh=xX57Avv+0jT9n+fZ7cThZLU2Uw6K9JPhuE1B3NlEOEc=;
+        b=t9YV0Bk1Yad3LdQKQoPLHhFCJpBewNzkzmXH99dJgClA6clqHig8ToDCkBENyz3oGj
+         Ld9TYz2yen2B0cpzkzLdvtnrKcBL1wd6vezh9BCH6UDlGfv05nLSoaefoFg5EezscHpL
+         7Y0bDqrnXPRafk+KxlmMYSPsD8gmppBdJZOZZnZCY/Mbfg1P0BNX8U9t52LguR8evwJ9
+         LTXvtiCyRJGFv8m6v48RN36JKmv7f/+jQStQGlKBSo1LP1J4HFlSEqh9MyPmIbpCPfw2
+         YkGMyLpPEt9m1wpetUwTYT3P9B3mJlZ7irxZMctfTSvlrUusNUNTLKZV/F6Mz22eJ/gm
+         80xA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796373131; x=1796977931;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=xX57Avv+0jT9n+fZ7cThZLU2Uw6K9JPhuE1B3NlEOEc=;
+        b=b797UBGuMPMhD1jC2rZ8BPQdkp1wINmGWRFNdKXBstdYCqHRnVQeqJNcvfgQ/e2iVi
+         oxyTrRueqBL1GfUyYIP/XZJR3b9CGXXlEconJebFaR3Y9BKUEUX3A/HSMgk2GM895QQf
+         8eGqlGyHB18YXYPggMno1ILULEySnBDe0X1iidQo4nz7BLjSioJcgbm/x7BjNGfqICKc
+         vEvn1J+eo/xXkISf+mbgJeUj+iv1ERzDnnzQ7vy9fImUChx8gdba6JlLXR90gvKRWovw
+         +W878uLYmGao21yy6reggOvDoIhUmWlzKF4ZzbuFETTw+UpWQTdU+OEC9U4whY9Lh9/k
+         MU1g==
+X-Forwarded-Encrypted: i=1; AL+hErGOgsWCfLfz7czuZuZh1PTIt29LLoSuUNYHnHcUUGmcUczOUkfJkQ8HLeNJAZ4JtC7Qxi5b4wPVutyDOw==@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z9HAIbsE0fxdf78XxJszCLC7hVSscM/UEKyGN5tky67i4T4s1O2
+	N1mUd70E8Tzi4oyILEAS6Mni2P++hWL12t4ZG1wxDJ8uNJTDaqhYWoqhXNQcaA==
+X-Gm-Gg: AZFdTZeEZVZkcNRybr2yXoHXntm+18/l88spm888Sx1qSNAUBvDUNrkQNLeOeeqMVuo
+	/ZPUVulMEUyKuI6uKnyXkA+sbvxqjib8mIyd8BZjbmKRop6OxS4jBP45YZAiBJMIcIFzeVlcpaZ
+	No9qRf1K/NTgzy0MCxclZoTuAsGMBwI9cnE17nw49Cjd7XDQ+A/XKjNcUQCpuMzFkz+1/R2W0eQ
+	5fEAOQbqYXvl5Wmur5m4pKyFVARMO8a7L6vdfIl2cH1or8hu0R/qSdkYoIBWfL1nHJIqsh9knhy
+	DQ4q5rEJbsqHB1mHFlfaRESi6zdCeic3/jL7UgiMtd9qI64BvM+Zm8oZJDpU+4qhFagaem8Rwkm
+	q0EZSCPOSeB7vjKdcQVj7k5tpEEU1Z65sMD79AnAeiNNYdebKHUscIvmvywfGM4Ic6tYJKxfvUC
+	dVoKdSDsUmIZ+cnDSlh745BVgJ2k5W8heJm6WqERLjalKbLGztTHG1bp7t4sFjJTrYQ/Lqe3167
+	BE0d47DUlXxPWSwdBqJZpqsADVGLbSfJyBe0yfSt2A/X0elYogZqbD//4/y7xJdSYI64E+Qb1j6
+	wu5gveRIoQk8zFu2pthp6hD1TegWm9nmM7LtbM1A6naqfZvZLoUXRrx+ENGDabN4RD13sQ==
+X-Received: by 2002:a05:600c:34d2:b0:4bb:8701:bb14 with SMTP id 5b1f17b1804b1-4bbeb879de4mr22104455e9.5.1796373130844;
+        Fri, 04 Dec 2026 00:32:10 -0800 (PST)
 Received: from build-server.. ([62.96.37.222])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173e9514csm3815195f8f.43.2026.12.04.00.32.08
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173e9514csm3815195f8f.43.2026.12.04.00.32.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 00:32:08 -0800 (PST)
+        Fri, 04 Dec 2026 00:32:10 -0800 (PST)
 From: Mikhail Malyshev <mike.malyshev@gmail.com>
 To: Gao Xiang <xiang@kernel.org>,
 	linux-erofs@lists.ozlabs.org
-Subject: [PATCH 0/5] erofs-utils: lib: tar: skip, xz, gzip, whiteout fixes
-Date: Fri,  4 Dec 2026 08:32:02 +0000
-Message-ID: <20261204083207.1068016-1-mike.malyshev@gmail.com>
+Subject: [PATCH 2/5] erofs-utils: lib: tar: treat typeflags 1-6 as header-only
+Date: Fri,  4 Dec 2026 08:32:04 +0000
+Message-ID: <20261204083207.1068016-3-mike.malyshev@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261204083207.1068016-1-mike.malyshev@gmail.com>
+References: <20261204083207.1068016-1-mike.malyshev@gmail.com>
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -90,108 +94,139 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+POSIX stores no data blocks for hard links, symlinks, character and
+block devices, directories and FIFOs (typeflags '1' to '6'), whatever
+their size field says: "No data logical records are stored for types
+1, 2, or 5", and for 3, 4 and 6 none "shall be stored on the medium".
+Older writers put 4096 in directory sizes, and some put a symlink's
+target length or a hard link target's size there.  GNU tar, busybox,
+Python's tarfile and Go's archive/tar (isHeaderOnlyType) read no data
+for these entries; libarchive reads none either, except for a hard
+link (see below).
 
-These fix how mkfs.erofs reads some valid tars: entries whose size
-field POSIX says to ignore, xz streams that arrive in short reads, gzip
-streams of tars without end-of-archive blocks, and aufs whiteouts that
-carry data.  All five bugs are on dev (5f61b0f); the patches apply to it
-in order and only touch lib/tar.c; each builds in order, 5 uses the
-helper that 2 adds, and 2 relies on 1's return convention.
+tarerofs_parse_tar() added the size of every entry to tar->offset,
+and then:
 
- 1. lib: tar: return 0 or -errno from erofs_iostream_lskip()
-    A skip that ran past the end of the input could pass for success,
-    and an unrecognized entry cut in its data was imported with only the
-    warning that a tar without end-of-archive blocks gets.
- 2. lib: tar: treat typeflags 1-6 as header-only
-    A symlink, hard link or directory with a non-zero size field
-    misaligned the parser (exit 0 without the rest of the tar, or wrong
-    data in --tar=i); a device or FIFO swallowed the next header.
- 3. lib: tar: fix xz decoding of short reads
-    --unxz failed with "Input/output error" on almost any .tar.xz.
- 4. lib: tar: accept the end of a gzip stream
-    --ungzip failed on a tar without end-of-archive blocks.
- 5. lib: tar: skip the data of aufs whiteouts
-    A whiteout with data was stored as a character device with data.
+ - for hard links, symlinks and directories it read nothing, so the
+   stream stayed at the next header while tar->offset ran ahead.  A
+   size that is not a multiple of 512, such as a symlink's target
+   length, made the block alignment skip into the next header: mkfs
+   failed with "invalid chksum", or, when the misaligned blocks began
+   with zeros, took them for the end of the archive and exited 0
+   without the remaining entries.  In index mode (--tar=i), each
+   file's data offset comes from tar->offset, so after a directory of
+   size 4096 every later file pointed 4096 bytes past its data: the
+   image passed fsck.erofs and read the wrong bytes;
+ - for character and block devices and FIFOs it read the size as file
+   data, taking that many bytes of the next header.
 
-Reproducers
------------
+For example, a symlink whose size field holds its target's length:
 
-Patches 2 to 5 have a reproducer in their messages, shell commands and,
-where GNU tar cannot write the entry, a few lines of Python's tarfile.
-Patch 1 needs a tar cut in the data of an entry of an unrecognized
-typeflag (with a size that is a multiple of 512), or, in index mode, a
-file whose size field claims exactly 4 GiB more than the tar holds.
-None of them needs fault injection or a sanitizer.
+  python3 -c 'if 1:
+      import io, tarfile
+      t = tarfile.open("sl.tar", "w", format=tarfile.USTAR_FORMAT)
+      s = tarfile.TarInfo("sl"); s.type = tarfile.SYMTYPE
+      s.linkname = "target"; s.size = len(s.linkname); t.addfile(s)
+      f = tarfile.TarInfo("f"); f.size = 6
+      t.addfile(f, io.BytesIO(b"hello\n")); t.close()'
+  mkfs.erofs --tar=f sl.erofs sl.tar
 
-Testing
--------
+exits 0 with an image that has no "f" ("Filesystem total inodes: 2").
 
-On x86-64 with gcc 13, against dev (5f61b0f):
+Zero the size of these entries, so that nothing reads or counts it.
 
- - Every patch builds with and without multi-threading, with no
-   warning.
- - 31 of 38 inputs (synthetic tars of edge cases, a 2 GiB stream,
-   directories, rebuilds, every layer of four small container images)
-   give byte-identical images to dev's with -zlz4hc, and so do all of a
-   matrix of 38 sources and options (tar, --tar=i, directory;
-   fragments, dedupe, --workers=0, chunks, -Eall-fragments, 48bit,
-   --sort=none, ...).  The five inputs that differ are patch 2's tars
-   with header-only entries: dev rejects three and misreads two, and
-   their images now agree with GNU tar's reading of them, and in
-   --tar=i with its extraction.  Two fail on dev and with the series
-   alike: a directory entry that carries data blocks, and a truncated
-   tar.
- - --ungzip and --unxz, from a file, from a pipe, and from a pipe that
-   delivers a few bytes at a time: 42 inputs; the 13 that fail on dev
-   now give the image of the uncompressed tar, and damaged streams
-   still fail.
- - Prefixes of the tars of patches 1 and 2, cut at each 512-byte
-   boundary and 100 bytes past it, from a file and from a pipe (660
-   runs under AddressSanitizer and UBSan): each run fails cleanly or
-   builds an image that fsck.erofs accepts.
- - The check of each patch fails on the tree before it and passes from
-   it on.
+The pax format allows data blocks for hard links ("pax -o linkdata").
+As GNU tar does, take a pax size record on a hard link as the size of
+that data, and skip it: the link shares its target's content.  Never
+trust the ustar size field of a hard link, which old writers set to
+the target's size; a pax archive without extended headers cannot be
+told apart from ustar.  (libarchive obeys the ustar size of a hard
+link once it has seen a pax header; Go, Python and busybox never read
+hard link data.)
 
-None of these runs had leak detection on.  The scripts, the synthetic
-tars and the sanitizer builds are in a test kit outside this series;
-I can post it, or turn the reproducers into tests for
-experimental-tests, if that helps.
+A regular file named .wh..wh..opq may carry data as well, which
+nothing reads (with --aufs it only marks its directory opaque), and
+which was not read either: skip it.
 
-How this was made
------------------
+Fixes: 95d315fd7958 ("erofs-utils: introduce tarerofs")
+Signed-off-by: Mikhail Malyshev <mike.malyshev@gmail.com>
+---
+ lib/tar.c | 33 +++++++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
 
-This series was developed with Claude Code (Anthropic, Claude Opus
-5.5).  The bugs came up while I worked with it on mkfs.erofs's tar
-import: it found them with synthetic tars, checked what GNU tar,
-libarchive, busybox, Python's tarfile and Go's archive/tar do with the
-same entries, and wrote the patches, their messages and the test
-scripts, and ran the tests above.  I have reviewed the patches and the
-test results.
-
-Thanks,
-Mikhail
-
-Mikhail Malyshev (5):
-  erofs-utils: lib: tar: return 0 or -errno from erofs_iostream_lskip()
-  erofs-utils: lib: tar: treat typeflags 1-6 as header-only
-  erofs-utils: lib: tar: fix xz decoding of short reads
-  erofs-utils: lib: tar: accept the end of a gzip stream
-  erofs-utils: lib: tar: skip the data of aufs whiteouts
-
- lib/tar.c | 137 ++++++++++++++++++++++++++++++++++++++++--------------
- 1 file changed, 103 insertions(+), 34 deletions(-)
-
-
-base-commit: 5f61b0fd301c7e7cf7db11b9ddf800a4b1810565
+diff --git a/lib/tar.c b/lib/tar.c
+index dd59646..cabdf01 100644
+--- a/lib/tar.c
++++ b/lib/tar.c
+@@ -784,6 +784,22 @@ static int tarerofs_write_file_data(struct erofs_inode *inode,
+ 	return nread < 0 ? nread : 0;
+ }
+ 
++/* skip the data of an entry that nothing reads */
++static int tarerofs_skip_data(struct erofs_tarfile *tar, u64 size,
++			      const char *path)
++{
++	int ret;
++
++	/* header-only and ddtaridx streams contain no data blocks to skip */
++	if (!size || tar->headeronly_mode || tar->ddtaridx_mode)
++		return 0;
++	ret = erofs_iostream_lskip(&tar->ios, size);
++	if (ret)
++		erofs_err("failed to skip %llu bytes of data of %s: %s",
++			  (unsigned long long)size, path, erofs_strerror(ret));
++	return ret;
++}
++
+ int tarerofs_parse_tar(struct erofs_importer *im, struct erofs_tarfile *tar)
+ {
+ 	struct erofs_pax_header eh = tar->global;
+@@ -905,6 +921,15 @@ out_eot:
+ 		goto out;
+ 	}
+ 
++	/*
++	 * POSIX stores no data blocks for typeflags '1'-'6', whatever the
++	 * size field says.  Only pax lets a hard link carry data: trust a pax
++	 * size record there (as GNU tar does), never the ustar size field.
++	 */
++	if (th->typeflag >= '1' && th->typeflag <= '6' &&
++	    (th->typeflag != '1' || !eh.use_size))
++		st.st_size = 0;
++
+ 	if (th->typeflag <= '7' && !eh.path) {
+ 		eh.path = path;
+ 		j = 0;
+@@ -1092,6 +1117,10 @@ out_eot:
+ 	} else if (opq) {
+ 		DBG_BUGON(d->type == EROFS_FT_UNKNOWN);
+ 		DBG_BUGON(!d->inode);
++		/* an opaque marker only sets an xattr: skip any data it has */
++		ret = tarerofs_skip_data(tar, st.st_size, eh.path);
++		if (ret)
++			goto out;
+ 		/*
+ 		 * needed if the tar tree is used soon, thus we have no chance
+ 		 * to generate it from xattrs.  No impact to mergefs.
+@@ -1102,6 +1131,10 @@ out_eot:
+ 		struct erofs_dentry *d2;
+ 		bool dumb;
+ 
++		/* the link shares its target's data: skip any data it has */
++		ret = tarerofs_skip_data(tar, st.st_size, eh.path);
++		if (ret)
++			goto out;
+ 		if (S_ISDIR(st.st_mode)) {
+ 			ret = -EISDIR;
+ 			goto out;
 -- 
 2.43.0
 
