@@ -2,52 +2,52 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2E20606A321
-	for <linux-erofs@archiver.kernel.org>; Sun,  6 Dec 2026 18:55:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72736606A31F
+	for <linux-erofs@archiver.kernel.org>; Sun,  6 Dec 2026 18:55:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOKaFUzP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KexU8sVy
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjDvl6NL8z2xKQ;
-	Mon, 07 Dec 2026 05:55:47 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjDvm1Bcbz2xGF;
+	Mon, 07 Dec 2026 05:55:48 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
 ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796583347;
-	cv=none; b=MHL47qKjfMdjPesHZiLxz87b1x45KvquqceM9mQKX78d8z7b3P6L/FPgZko6WXwuxafJUu4ZtzmRkLU7/YheeAuqcQolbdy6QD20BICWyhvNCmBpMiIyirTZrAxtK90ENoicthdrZofe+98JT29bCYiHEOZcuAPZ/+SYEOYpnPZEVzrjpvqQfQ+1ha/3hCbYxpVp0vZxGKPLZ8U6dNJiVGyuR7HYbr1nfZ7Tlv2/4vdy0R95egRzGADtB/mouxP2qRcKuyEagBwWUMFFfKuE32EVs8yYjAynjHUCBAAOiYHuZpHzRXSzjrqpOfvcKQUSU/uD38e0rYDV92Rq40N9Lg==
+	cv=none; b=eQilHMIXu0m+rvKoipMdcayNxPmX0Sx6JlfulavYn4il1Ua112bWVGoxRLv1PQrfWqP6Cr8ciHdR7Nu0zKod+RnA7woAYU44bDaahkrOuEqWoc1KydHmTajA8NiuH6G6yLeKvhDsl0QHS//B23atMUGAWOdfkHmzeRO+jiZOBE65GVlksKp5oLmb/7pWXtK3tu2cZcRfzN6JSm2ED3LSbycJdog9AxYujtDLIgHgcCRxp8ih7ROTnPWDD4o6+g1Ip3lk8mj4k1ovgJQzO60dbz6G92xmGPhxTKplU2alZiaNH5pmVQw+9L1KdSMLj2CoMgFRoG7tB8nNIyKKLp8WmQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
 	t=1796583347; c=relaxed/relaxed;
-	bh=x0yn6cL5W8l0GBbZs0uAvxuTKJCVcIuc9vSFL13Nrmg=;
-	h=From:Subject:Date:Message-Id:MIME-Version:Content-Type:To:Cc; b=UrBCMNL+eqMVvHg9o9lYCmlsHhkeWHaDQbWlL0nvFPD3qqtlpNiDIwNc2LbDM3fYPIEVOkfKs8gOWtLDW2th8Km3He22Ml1hJQ7pOIMGMz8uWTfRCRbJ34uQxQeVP6UhgUIh9wPgDcKGw8K0XxzF06h9KG4rqBTSZDkVFWS0ybM3fbc72tzIvke9TI1HJBdOUMm6VbMsosBX3t0puxIAvqxWdUjWx3a9aU/17iY0ZT+Ppw2F8JZMVzOvv3vloxgPmGHoSqgTPtvn34MzmyHVZdIMWVR6BFz4epIq7SpAqTBZtq3Y5q3dsTPS9UY6LwHgDsHaA6QtGzgKtMI5D28yTQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOKaFUzP; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=brauner@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	bh=fSe8R/+rgEKaYXY3NwtOtg7avO4XgHq3Ib2Tp4BdWrQ=;
+	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
+	 In-Reply-To:To:Cc; b=YNvLaWJSFlzcOAKNUxM9aCjALAjsqIYqyu9H9fcQuRxEp47eRInMsaRMEaGXjKyz3ZZ2TFUjqFEIkA9Ot5GY17PYq0Fm0xwfUKSmn2Z6qBueKitHf2A0t7QioZpG6qP1on5YvwyvqbpnBfSmKDN7/jabKWFNE4+IyK55z9NXaNtP+dDgYnYHQ23hAgMTBCt1ZhBi4Ug3vuJIFMncSXL9kDIHMxPWtJcEyAEcH6j/l+0BLPSoBRA4NOUK+cmMbLEEcpIjjwm4WXthmLJWzR/bJV9KLAqFz8ptNwxWzKp6OBY7e47HASJTRZ3k9mFDgsh8w2gWuYAM9aqQtCekiTd3dw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KexU8sVy; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=brauner@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOKaFUzP;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KexU8sVy;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=brauner@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=brauner@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjDvk56Hwz2xGF
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjDvl0K12z2xGr
 	for <linux-erofs@lists.ozlabs.org>; Mon, 07 Dec 2026 05:55:46 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 975E2422AA
-	for <linux-erofs@lists.ozlabs.org>; Sun,  6 Dec 2026 18:55:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FD241F00A11;
-	Sun,  6 Dec 2026 18:55:42 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 08CAC44215
+	for <linux-erofs@lists.ozlabs.org>; Sun,  6 Dec 2026 18:55:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00C151F00A11;
+	Sun,  6 Dec 2026 18:55:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796583343;
-	bh=x0yn6cL5W8l0GBbZs0uAvxuTKJCVcIuc9vSFL13Nrmg=;
-	h=From:Subject:Date:To:Cc;
-	b=HOKaFUzPtDup8E78KkHtzadZ+mvSZIhiX8un4NsNXtw+qJqE7A6Lqs+rGKiDtHpFv
-	 kXCp36Em5GTx6OeY9nelMgEL8IkQXx+quRoRSATtqMJLozFKSmioehemYebVOPHbxp
-	 G9k60w8CsRja38f+23jzEjK9OCwPJSlUiv7/6p5OEBghUbJuvASNJ0EiBcYwYYGVvK
-	 Zh3Tngp718E/rcxYcoDz23nptNolahTdtyz+tEffKg6zSxm7dhLA7BcPKNuEnVLuMt
-	 yNwKHCSaXDfLjwtl6ooPPL+tkq/hhhS0UoTCy0Rh339gez5dwviD0ALlizXtdOJJOB
-	 DCt5pAK0Pl2JA==
+	s=k20260515; t=1796583344;
+	bh=fSe8R/+rgEKaYXY3NwtOtg7avO4XgHq3Ib2Tp4BdWrQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=KexU8sVy4/gJ6Mji/TtqsBGVYB1KEkfDhnJuf2hyu9YxmdCvd4y/ToeBweGSO6u8d
+	 COdVJH4rEH7pQSb/b+gZ5QKCmIUYKIWh2O3ShTm22i9FUv6dgW5BCGQoI6fuYAW0Rh
+	 RXUHhCBHQxz815OlHjfkyeu31Zs9XNPh2MQh7QP2rpolf1szI6mVY0VbI1hkIYTLNL
+	 wXLdtyn0BHVxkgjZRP/W5Q1FeMkogMFsyWV1YYPxHAPDcREJBojv4AUR3bgOy7hkCH
+	 k510kpCf2XUwhNJ2ANqJOkw78CD6n94Ymxvcx0j9QB61XMBqtYA1IB9BnE8j/I+jem
+	 aPwPOcnP7618A==
 From: Christian Brauner <brauner@kernel.org>
-Subject: [PATCH 0/2] erofs-utils: lib: fix uncompressed tails of interlaced
- inodes
-Date: Sun, 06 Dec 2026 19:55:31 +0100
-Message-Id: <20261206-fix-interlaced-ztailpacking-v1-0-a65ca90699f3@kernel.org>
+Date: Sun, 06 Dec 2026 19:55:32 +0100
+Subject: [PATCH 1/2] erofs-utils: lib: fix interlaced ztailpacking
+ pclusters
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -61,28 +61,27 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ6CMBAAv0L2bGPpAYJfMR627VJWSSHbQoyEv
- 9vqcSaTOSCRMCW4NQcI7Zx4iQXaSwNuwhhIsS8MRpuuNbpTI78Vx0wyoyOvPhl5XtG9OAbVkx1
- Q9+PgjYFyWIVK/rvfH39Om32Sy3VZC4uJlBWMbqpqEQ4cr552OM8vphn4s5wAAAA=
-X-Change-ID: 20261206-fix-interlaced-ztailpacking-7eb9a07f9d22
+Message-Id: <20261206-fix-interlaced-ztailpacking-v1-1-a65ca90699f3@kernel.org>
+References: <20261206-fix-interlaced-ztailpacking-v1-0-a65ca90699f3@kernel.org>
+In-Reply-To: <20261206-fix-interlaced-ztailpacking-v1-0-a65ca90699f3@kernel.org>
 To: linux-erofs@lists.ozlabs.org
 Cc: Gao Xiang <xiang@kernel.org>, Chao Yu <chao@kernel.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3148; i=brauner@kernel.org;
- h=from:subject:message-id; bh=QkkZnUorXgJCZwSfNMGZmPvO95cLYgbisTM7qnR9b7I=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFa+ncNoEALI/5Gz+Od6T44b3dVIKMLGiXb2In
- NKKzvgRTGqJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxWvpwAKCRCOsFbVPuyx
- LaLmD/0Ynzv1zWwrxxnhravgbZ2aZSPbaAo2cZWjnbMDjf0tUgcorBjUO9qRTFCTIqwqI3iML6O
- wIhK807LaxBm3KOGLlOqL3a4t/wHdI8c3UEI/A5uk5EiWj0IyCcxGXpfXyLjQ9plmiB4978hBdd
- Z1+sKuLIAEYR0R6m0U4rdw/5rXbZ+JKkO/7AKjUnJhl8buHyBFpyg4mUB0AOdfb3CKS+ameRbtL
- zIhwf7DX5vLvDAVE3RRe4wtGuOqlSQzjlzpt4ZQndgF8WXSxFZQklchFFva6R8VnvIhM+uhdsnA
- oV3WYzgz5PBm9uNrxPlSi1XzQgPRKZ9nYLj6mX/tV+f0edii6BMb1vIIsrLw/UG9n/p+PkTVFZZ
- Azo0x227lNct/rU9xK0D5xQHMreXIy8UwLzxUAJWP5cNaTTlVnKOwpSmLYAsdrf0LHoTrQSqGLa
- +0a/vNi+PeGKR33aaNySY90Fw0xup4ubT06WYkWqjc/hFh8Vd7ieOf48mUHB3hhmnj4a7/g2gmH
- T0isrSUlXEc8lX4wv+2hQbw6nj7K98Pab1ko2XZCPRp217kkQ+i7fD8YwhO0m352u5uPK3OcU3N
- JaOuff4iSeY8pMF5T1wqthdGj58+wR6/q1LJORMIdvjHIy1KOftoEhk15RV/8fpZlQmJ1C31AKs
- 50Xstp/2HnTgaQQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3156; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=hBzdn/A1DjWPzy1hu9OCRtVFVVodbvz+f7JQM0WL2L8=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFa+pkkw4tqb/z62T2WHRk0IwLfieflFAxJvbO
+ Drr4zsEB3iJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxWvqQAKCRCOsFbVPuyx
+ LccaEACeWF7pLZvmYubv8WDxldN+KK/9+Ylm44ccGf3j9otlO53tAsbsOrzZ1NkLIc60JoNUX0L
+ Fc9fg+6OXuP60hh8ey790rjh3Q0n3ezLe1INuwd14nbZgEuldXegoxgsv4zPlPuJiFZdPEWpEaX
+ Yy3bVocYPQOeW18oJd8utGNjbQDsxMzSxFNhP0mZNuC2cH6VhSFhr5RSrGymztK+qYWExCuNU1F
+ AsLCxQ3wsq5aZGmKlmAk6lbhiAB9G/AZsirddsA92dS2iP8IGuSjAOv32uCjsB3fAU7KdgN+r2o
+ RX4jJvp5TQr4AauhzmCTlcAx3RyJSlL/5AYnZ+X8w9IccCVJH7xNPtogKO/awUS9qcJ14Zg6/6Q
+ 3fvBz24o6s0zQxW8ps9EvpbpmJUF7w9tMVxGBjDNVGYwpB4IqL58KOsakB8fvTu7IJQbicS8k51
+ RzKmNO50fYxukoqtCTu13etfIflCn6pHq3X7dAVdcvDoyIDs+6AJKdYNzZGkFrrE2rMHviQvC8i
+ kVvNx27tdESHNSAEAXCfPl6vFzvajysXH5RqY/zBQ0hprxmlKUk7ehY8Lw0S5wYhAelKHL/0AD5
+ t1js+1vTjL23LqQu01bTS4rCzw+SdWLfVMeslfMjMdLKs/9orLHH/D7tPXs7vPztMdsOLIQOJw2
+ /8DP7RAXFysUHvA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -92,66 +91,82 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With -Efragments, and without -Ededupe, compressed inodes get
-Z_EROFS_ADVISE_INTERLACED_PCLUSTER, the packed inode included. The
-packed inode can't put its own tail into a fragment though. So with
--Eztailpacking a tail of less than a block that doesn't compress is
-inlined as is. That's a plain pcluster and it isn't interlaced. It's
-been like that since fragments were added in v1.6.
+Source kernel commit: 862427ebb81d1f6abbf74d799790e1694b37b187
 
-Kernel commit 862427ebb81d ("erofs: fix interlaced ztailpacking
-pclusters") says that mkfs.erofs never generates such pclusters. It
-does, and there are two bugs around them:
+The kernel commit says that mkfs.erofs never generates interlaced
+ztailpacking pclusters but it does. With -Efragments every compressed
+inode gets Z_EROFS_ADVISE_INTERLACED_PCLUSTER, the packed inode
+included. The packed inode can't put its own tail into a fragment, so
+with -Eztailpacking a tail of less than a block that doesn't compress
+is inlined as is. That's a plain pcluster and it isn't interlaced.
 
-(1) Our reader treats the inline tail as interlaced and rotates it. The
-    files whose fragments sit in the tail come back wrong and we can
-    read past the end of the input buffer. That hits fsck.erofs
-    --extract, dump.erofs --cat and erofsfuse. Kernels without
-    862427ebb81d misread such images the same way. The first patch
-    ports the kernel fix and refuses interlaced input that isn't
-    exactly one block.
+Currently, we treat it as interlaced anyway. So z_erofs_decompress()
+rotates the tail by the block offset where it starts. That gives back
+garbage for the files whose fragments sit in the tail, and it can read
+past the end of the input buffer which is only z_idata_size bytes. This
+hits everything that reads file data through liberofs, so fsck.erofs
+--extract, dump.erofs --cat and erofsfuse. fsck.erofs itself passes
+because it has nothing to compare the data against. Kernels without the
+commit above misread such images the same way.
 
-(2) If the tail doesn't fit into the rest of the block where the
-    inode's metadata ends, mkfs.erofs drops the inline pcluster and
-    writes the tail as is into a block of its own. That's no longer
-    inline, so every reader, the fixed ones included, treats it as
-    interlaced and rotates it. The second patch stops inlining
-    uncompressed tails of inodes with interlaced pclusters.
+For example:
 
-I could've kept inlining the tail where it fits, since 862427ebb81d
-reads it correctly and it went to stable down to 6.1, which is where
-interlaced pclusters came in. But a kernel that hasn't been updated
-still misreads it. So I'd rather spend a block on the packed inode and
-build images that read back correctly everywhere. Images only change
-with -Efragments,ztailpacking, and only where a tail doesn't compress.
+    mkdir -p src/holes src/p
+    head -c 1048576 /dev/zero > src/holes/inner
+    head -c 10000 /dev/urandom > src/p/first
+    head -c 7000 /dev/urandom > src/p/middle
+    mkfs.erofs -zlz4hc -Efragments,ztailpacking img src
+    fsck.erofs --extract=x img
+    cmp src/p/middle x/p/middle
 
-Images that already have the second layout can't be fixed on the read
-side. Nothing tells such a tail apart from a properly interlaced
-pcluster, so they have to be rebuilt.
+fsck.erofs succeeds but the end of p/middle comes back wrong.
 
-The reproducers are in the commit messages. I also built images of a
-few trees with mkfs.erofs before the series, after the first patch and
-after the second, and extracted every image with each of the three
-fsck.erofs builds: lz4hc, zstd, lzma, -C65536, dedupe, 48bit, -b1024
-and --workers=1. Every image the new mkfs.erofs builds reads back
-correctly with all three. Of 24 images with a big packed inode, the old
-reader gets 20 of the old mkfs.erofs's images wrong. With the first
-patch it's 11, and those are the second layout. valgrind shows
-invalid reads in z_erofs_decompress() with the old reader and none with
-the new one.
+Follow the kernel and only treat plain pclusters as interlaced if they
+aren't inline. While at it, refuse interlaced input that isn't exactly
+one block. Interlaced data wraps around within a whole block so anything
+shorter is corrupted and we'd read past the end of the input buffer.
 
+Fixes: 608058d8fc54 ("erofs-utils: fuse: support interlaced uncompressed pcluster")
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
-Christian Brauner (2):
-      erofs-utils: lib: fix interlaced ztailpacking pclusters
-      erofs-utils: lib: don't inline uncompressed tails of interlaced inodes
-
- lib/compress.c   | 7 ++++++-
  lib/decompress.c | 7 +++++--
  lib/zmap.c       | 3 ++-
- 3 files changed, 13 insertions(+), 4 deletions(-)
----
-base-commit: 5f61b0fd301c7e7cf7db11b9ddf800a4b1810565
-change-id: 20261206-fix-interlaced-ztailpacking-7eb9a07f9d22
+ 2 files changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/lib/decompress.c b/lib/decompress.c
+index de5ec97..feb8f9c 100644
+--- a/lib/decompress.c
++++ b/lib/decompress.c
+@@ -541,8 +541,11 @@ int z_erofs_decompress(struct z_erofs_decompress_req *rq)
+ 		if (rq->decodedlength < rq->decodedskip)
+ 			return -EFSCORRUPTED;
+ 
+-		/* XXX: should support inputsize >= erofs_blksiz(sbi) later */
+-		if (rq->inputsize > erofs_blksiz(sbi))
++		/*
++		 * XXX: should support inputsize >= erofs_blksiz(sbi) later.
++		 * Interlaced data wraps around within a whole block.
++		 */
++		if (rq->inputsize != erofs_blksiz(sbi))
+ 			return -EFSCORRUPTED;
+ 
+ 		count = rq->decodedlength - rq->decodedskip;
+diff --git a/lib/zmap.c b/lib/zmap.c
+index 40a376b..45155e2 100644
+--- a/lib/zmap.c
++++ b/lib/zmap.c
+@@ -519,7 +519,8 @@ static int z_erofs_map_blocks_fo(struct erofs_inode *vi,
+ 			err = -EFSCORRUPTED;
+ 			goto out;
+ 		}
+-		if (vi->z_advise & Z_EROFS_ADVISE_INTERLACED_PCLUSTER)
++		if ((vi->z_advise & Z_EROFS_ADVISE_INTERLACED_PCLUSTER) &&
++		    !(map->m_flags & EROFS_MAP_META))
+ 			map->m_algorithmformat = Z_EROFS_COMPRESSION_INTERLACED;
+ 		else
+ 			map->m_algorithmformat = Z_EROFS_COMPRESSION_SHIFTED;
+
+-- 
+2.53.0
 
 
