@@ -2,67 +2,83 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAF57606A31F
-	for <linux-erofs@archiver.kernel.org>; Sat,  5 Dec 2026 22:57:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D68F606A31F
+	for <linux-erofs@archiver.kernel.org>; Sun,  6 Dec 2026 08:26:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iCwlg+pi
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jT4VDBBD
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jhkJx6gCkz2y8p;
-	Sun, 06 Dec 2026 09:57:21 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796511441;
-	cv=none; b=hi7uz1KFN2YQxcZpflA7//CK8rLITt5irH58gY1Bt57SzPNnx1/lOj0njNucUoLro8mXu1uX0fxVGeEiCH613u3dGDFjNST1RCpseDJkTySVIfPQji0vNsb6Fyawp5Que5JwTc9cxbnMoOQJGgFUw0zDsiG1xdw+7peFk0aEh/y8l3S2LcbUEecRhViWFD/ry2grTK0uDmIEuQO+Hg7zAy40KSXw8aRxHHScabEze/yEXCfLdBhdbH+jctpZrSKGA0u9Bggu3nIxlxupK52bm+xXsF2syAa7aS1tdp8SN20K71xGT5e1ZmC1D7PO9xzKgReK7Rf/FyK5dkB+W8kd7Q==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jhyxn4WWrz2yDm;
+	Sun, 06 Dec 2026 19:26:37 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1336"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796545597;
+	cv=none; b=LYeLp6CZbCHdnHDNL7Epo4Np02CQNTktxHQo0zUeV23sTs4PAgsqJzT/94SOqaRAuUFJnqiIlbjoOPwyZuqs3cRcYkvwjNc+qg1SiB/4N04VYUR/MmLhl5PZ9sWR1N18mdWFTLWfo7ubcJ5/5kDBZBa6gqdOJAvXx+BWzXD1fCHKI/hjUwF/fxLwlSci+tXf852/uzD64d4qGT20UvmpD8dnw6RXuelnqmu8TgZqwU+ZE+sxbM1z/ECFOzLfX1zi61iU8E3dbFdgmFF+IRCdaLxj7VIoBUScL2bIlHpM3H7CFmSalXBtVJkDH+XtUEPd35exQUOrWnklRhjEDLFtCA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796511441; c=relaxed/relaxed;
-	bh=qv33qNy7jKKH/DmPTnJCz2PWUWK4eBfASLr68IJTlIo=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=HMHVk6i2ovaxDH84qr4Gg1LpCFQaW6nKSBcIpBQjOoGiA8zEiDMudAfhebSUPnHPMC3YuN4bBhBgcsOScaMrf/7j9JWkNPtQwvO+BLEe3L5ysFb9yV0bDE0Q8F0FzjqL2gwXGtgIHuNYeXJKjDJzi5A++diNBeh+EOzid4kdJp+zxURujiM2upd3Bw4HxINQYInsxFa4J0PUgOUqkkLHuqTgYu2FIIwRt9Yy1YFC1SUvUafJfuCaWvF4TLVrkrP5wHwbwhmtQF0hfFB9lQS0OfKp2MLMT5kS7q9I64WKaikogRqidlv8KcZQNV765xMYy7vCQIIRfx5eI9jS0Yy0PA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iCwlg+pi; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1796545597; c=relaxed/relaxed;
+	bh=BeYKuGBq29OkCh2rL4bPiBWT25ypZbNxew92ZwQ5XFA=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=PJv/IK39tdxu1Ff/MlEWIt1ctUX4puNg+iNoh22+hB+/qIzsR7B+6D3C9i8dEU6baJDIqy4/g6nvfo/ekPp91ViTfW1nzBMhoph7q1/wUROfsXH7AVs6OO5y9BQBvKaojT/ye5tUBa+GxaR0OaU0njKbKIQVFQkUleo8pFyyQuk3NDLA1o6Zq7tHzD1rWoRSYRl+GB+ZAnoLqfKNlRIYR1f8+CUPkSnDBYrY9WAJGmVq96J1FYkgqfMEZTILYf6rXHHqnEjmiRpIykrOuC1rlcdXmYL8FC42m0busi+SJ/VJQwvjgrSkTeIvbfdMtRk1MNUx3rbiEFtFhlsMtRzZDA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jT4VDBBD; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1336; helo=mail-dy1-x1336.google.com; envelope-from=kelvmod@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iCwlg+pi;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jT4VDBBD;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::1336; helo=mail-dy1-x1336.google.com; envelope-from=kelvmod@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-dy1-x1336.google.com (mail-dy1-x1336.google.com [IPv6:2607:f8b0:4864:20::1336])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jhkJw4J5jz2y8m
-	for <linux-erofs@lists.ozlabs.org>; Sun, 06 Dec 2026 09:57:20 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 40F0B4044B;
-	Sat,  5 Dec 2026 22:57:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA5081F00A07;
-	Sat,  5 Dec 2026 22:57:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796511433;
-	bh=qv33qNy7jKKH/DmPTnJCz2PWUWK4eBfASLr68IJTlIo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iCwlg+pijuiin4gEq32qA4hOI/GbkFPeHZ1Y5QB3G5QUVTkNVYbekWygpvVnF38ej
-	 7sny+uQORgfBQyEd16vdmBnoHBJMerwTajDGce4ENWjGJaR8LMOrJNGemgj/iLcmXK
-	 SKXwiiTi9KQk2vWSrRl7BQZZUFN6fAXfl5GntSHJJzmT/09IyaxgHXC3hb0Kn4tFlI
-	 +G20/TxLJPPzNZ0HMcsJT4i3X5z1bfyMoSbU3Y4/fajg/EFoNswaudI4qKNLtvULPQ
-	 Wv7x8LY5pVqQkc8iaU3HC4TZuh2TgCQWJCyXX7WKHhrmYZT4rGokJ/4bPiepVg8JUO
-	 P69hkrUhAEjrw==
-Date: Sat, 5 Dec 2026 23:57:06 +0100
-From: Gao Xiang <xiang@kernel.org>
-To: Yifan Feng <evanfengff@gmail.com>
-Cc: Gao Xiang <xiang@kernel.org>, Chao Yu <chao@kernel.org>,
-	Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>,
-	Sandeep Dhavale <dhavale@google.com>,
-	Hongbo Li <hongbohbli@tencent.com>,
-	Chunhai Guo <guochunhai@vivo.com>, linux-erofs@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>
-Subject: Re: [PATCH] erofs: keep the current mount options on remount
-Message-ID: <axSWwg7k4zRkRgTT@MacBookPro.fritz.box>
-Mail-Followup-To: Yifan Feng <evanfengff@gmail.com>,
-	Gao Xiang <xiang@kernel.org>, Chao Yu <chao@kernel.org>,
-	Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>,
-	Sandeep Dhavale <dhavale@google.com>,
-	Hongbo Li <hongbohbli@tencent.com>,
-	Chunhai Guo <guochunhai@vivo.com>, linux-erofs@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>
-References: <20261205023557.74104-1-evanfengff@gmail.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jhyxm0zQlz2y2B
+	for <linux-erofs@lists.ozlabs.org>; Sun, 06 Dec 2026 19:26:35 +1100 (AEDT)
+Received: by mail-dy1-x1336.google.com with SMTP id 5a478bee46e88-386ab9ab619so3802661eec.1
+        for <linux-erofs@lists.ozlabs.org>; Sun, 06 Dec 2026 00:26:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796545592; x=1797150392; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BeYKuGBq29OkCh2rL4bPiBWT25ypZbNxew92ZwQ5XFA=;
+        b=jT4VDBBDPibhUXgyAKGouTHYuhwh4Jx4PB1/JRVaBE72RaMLT0pDGXVYLfLr8H+T87
+         0ur0/X093tGpTY8nBuYknvbrLjFcEGYJarIJgycSr0DbFlvFRJrEus6TxRZNpP1ZztFz
+         XGaJ0g/+fQxbXldoxPWGFcTh3TcyppIxKqYvZzSFRVvtSqhUmDGXPuTV92RhDAI2cwa2
+         lXmbSnh3WhbddSJ1KIDtJIKEgf46MKSDpOuZSj7bcOOk+8rPoB8dvnsJaIVi1FU2A7U8
+         PsyjmvXpz7CIhDNAgPQCz6nFSydS4qIC6ZVchAOKNKbHNzrtPATBzaZpeFG/uZP+oueh
+         izqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796545592; x=1797150392;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BeYKuGBq29OkCh2rL4bPiBWT25ypZbNxew92ZwQ5XFA=;
+        b=rQoEaseeg0hscln0i5K1uyPqaCJWukg4Kx+AX2njrIdJ/KUcA9wbxhUOGH2qcoV5qI
+         gV1TcRN9QdnTCfOC0KE98K4ohOnZPjSJ6Bk0on4ZQZfOIPjAagA2vBweSY8zkeIAxX9s
+         pCZsWt7/cDIF0S+91a+mt3alenik+fr8lUR3ak+EWMEJbaIO40+yS/wNLKHurwCwE5fa
+         ohSic+dCdAO5GQYBCF8W1JyXmZklqIn4V+rnBsR+klVKUM/27Zmqy1CG4OenVhpBaAxI
+         z717gC4B29m3IpUOOrKSEF1mrj50h7eYRncg7zTn8am573JQBGlWO5g2fUz7+8ti0cDB
+         +A6g==
+X-Gm-Message-State: AB4q+uFTVecG/3PaT+nuZl9gfHuWKXLZ/8Tq//SlvEsiF74BMRgvaNAq
+	XrSXS8dDUl3455m56j2WSTwSMqA0NRt2wAYCrJoUU8dLIpeGOzbz3O5uiFugqVfp
+X-Gm-Gg: AZFdTZdhJeE5qwkqConSCd7Hfw2T9bmkLYk7Fo78nD+OIsJvIyfpKKffHwYyPdU2U8I
+	9u5b/KHcRsaten1llWeh3/TiuwLal5CrRbMd9nJ9QdZh5fsA7UO1yvXLXYl7lTs7WV2gkM3sX4T
+	Az5IU03iYokDG1Qpi4oqHGk2pWTvBAQWH8X4kUF4a/cwdyBXNSzwaFM8pGDJA9D+sHp/9vRA4tt
+	xURpDfEiNdqiqxrEmLwOOAf137nP+SfMKnL4KMkFwHqXRAWo8RCoB5ANA2ErTB+dTZ7osKPgGzD
+	W8kziD64nePC71anORIjtlcbRBQuYfqns0v2NWY/0dctH7j4C6RYDERpIeuzQIgSr2OOUERLPez
+	9I7Xtj7sIgx1t1dLnyNUC5z3+aWaEocfOnIcshLwRzIhHp/r0wI0z7RJE7+jiBN1nfBi81sBwNB
+	fQiP/SnXvKJ4mH0lgZjmG8PcfJ1lRZdmqOoDe1fB4Y/jqw+ugkMy06SiE0rMQKLpGT7yGcoD2Nr
+	lNNjdJaT52KMxQV73VKBrKcfkY3wxjq3I9UAa7uLMATXN4ywcOq3GbH/4vuMaqGHAJDYK0O1Igq
+	aDQp6ATZbCJ8EL9HtkgSUnbOJDWSJBUQ3Ay0WBJSBcx93hyMD7RsKCOQm3wLeSso6YdCuZoXspu
+	b5hnO
+X-Received: by 2002:a05:7300:4f24:b0:386:240c:19dd with SMTP id 5a478bee46e88-387520b0356mr7353101eec.9.1796545591762;
+        Sun, 06 Dec 2026 00:26:31 -0800 (PST)
+Received: from flipper.lan (2403-580b-35b2-8--9d8.ip6.aussiebb.net. [2403:580b:35b2:8::9d8])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm32644225eec.21.2026.12.06.00.26.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 00:26:31 -0800 (PST)
+From: Kel Modderman <kelvmod@gmail.com>
+To: linux-erofs@lists.ozlabs.org
+Cc: xiang@kernel.org,
+	Kel Modderman <kelvmod@gmail.com>
+Subject: [PATCH 1/2] erofs-utils: lib: fix 32-bit overflow in zstd destsize estimate
+Date: Sun,  6 Dec 2026 18:26:21 +1000
+Message-ID: <20261206082622.2823236-1-kelvmod@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -74,52 +90,52 @@ List-Subscribe: <mailto:linux-erofs+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261205023557.74104-1-evanfengff@gmail.com>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 06:35:57PM -0800, Yifan Feng wrote:
-> erofs_init_fs_context() fills every new context with the default
-> options, and erofs_fc_reconfigure() installs them as they are.  So a
-> remount that does not repeat nouser_xattr, noacl, cache_strategy= and
-> the other options kept in struct erofs_mount_opts resets them, and the
-> user xattrs that nouser_xattr hid can be read again:
-> 
->   # mount -t erofs -o nouser_xattr,cache_strategy=disabled /dev/vda /mnt
->   # findmnt -no OPTIONS /mnt
->   ro,relatime,nouser_xattr,acl,cache_strategy=disabled
->   # mount -o remount,noatime /dev/vda /mnt
->   # findmnt -no OPTIONS /mnt
->   ro,noatime,user_xattr,acl,cache_strategy=readaround
-> 
-> mount(8) hides this when it is given the mount point only, because it
-> then passes the current options again.  Before the conversion to the
-> mount API a remount changed only the options that it named.
-> 
-> For a remount, start from the options in use.
-> 
-> Fixes: f57a3fe44995 ("erofs: convert to use the new mount fs_context api")
-> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+libzstd_compress_destsize() estimates the next input size as
+dstsize * m / csize.  size_t is 32 bits on 32-bit hosts, so the
+product wraps once m reaches 4 GiB / dstsize, i.e. 1 MiB for 4 KiB
+pclusters, which happens whenever input compresses better than 256:1.
+The estimate then usually falls back to l + 1 and the search advances
+one byte per ZSTD_compress2() call:
 
-Reviewed-by: Gao Xiang <xiang@kernel.org>
+  $ mkdir dir; yes abcdefgh | head -c 3000000 > dir/f
+  $ mkfs.erofs -zzstd,3 dir.erofs dir
 
-There was a similar patch but I think your patch is better:
-https://lore.kernel.org/r/20261118112523.3824782-1-leeonion.muyu@gmail.com
+takes 0.02s on x86_64 but makes no progress in 60s on i386.  In
+linux-firmware, mediatek/mt7981_wo.bin (2.4 MB) takes 243s.
 
-I will add a Reported-by credit like:
-Reported-by: Ping Li <leeonion.muyu@gmail.com>
+Do the multiplication in 64 bits, and clamp it to r - 1 since the
+quotient may not fit in 32 bits either.
 
-Btw, although it's not perfect as Sashiko's pointed out (racy remount,
-but I don't think anyone really cares), a follow-up patch maybe just
-introduce a new opt_mask field so that it can mask off unchanged bits
-in .reconfigure() when updating.
+Fixes: ed2f7cf8b748 ("erofs-utils: add preliminary zstd support [x]")
+Assisted-by: Claude Code:claude-opus-5-5
+Signed-off-by: Kel Modderman <kelvmod@gmail.com>
+---
+ lib/compressor_libzstd.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Thanks,
-Gao Xiang
+diff --git a/lib/compressor_libzstd.c b/lib/compressor_libzstd.c
+index 06f16c2..55903e9 100644
+--- a/lib/compressor_libzstd.c
++++ b/lib/compressor_libzstd.c
+@@ -76,7 +76,7 @@ static int libzstd_compress_destsize(const struct erofs_compress *c,
+ 			 * Estimate needed input prefix size based on current
+ 			 * compression ratio.
+ 			 */
+-			m = (dstsize * m) / csize;
++			m = min_t(u64, (u64)dstsize * m / csize, r - 1);
+ 		} else {
+ doesnt_fit:
+ 			/* Doesn't fit */
+-- 
+2.55.0
+
 
