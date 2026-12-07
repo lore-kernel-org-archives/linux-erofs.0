@@ -2,51 +2,52 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10CE9606A31D
-	for <linux-erofs@archiver.kernel.org>; Mon,  7 Dec 2026 17:21:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7857606A31D
+	for <linux-erofs@archiver.kernel.org>; Mon,  7 Dec 2026 17:21:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VFbZ458O
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APISehg0
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjpmp0nN8z2yQn;
-	Tue, 08 Dec 2026 04:21:46 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796664106;
-	cv=none; b=Mofc7phJgupF/kBiGa6VkCiGRGGe/e3kK9LM+GsJ5zycN/DJC6AnCs2F2gPPIScd1w0sbt2pZcGX9gkH7koUuafILnKNxlilP1bfK3+7fcwwZcWNK3ml3CcAh0tdIEKMOBIIUVEiGYQka6hniYl/FKPiuo+t9ZAh6gIDF4HbJkGLm+5/JpzDWBWWOOo+eK2xwFeU22ymodd0jSklsffL2wf7ZiMVptxNwHd0L+gzORvTJ8piTaVEm3y3UyUuJDqMSWHaetoFPug1JvId2m//T410aqR5QXzqKL0UzEsS3Y823fI+DxyGVUDdVsamir20UDkhKDvyloNDPcEAlhY15w==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjpmr2xVNz2yQJ;
+	Tue, 08 Dec 2026 04:21:48 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796664108;
+	cv=none; b=hqZEs4DCOXWAvF401UPDsKK1ju9/QNTkNvaDvrbc9Jq/d77/uoWgY8Y+brM2mxopJ9z/N0psLhd3DLp7dBBed9uRmYC3UyqkrXmyKrM8+ycXefyl4QmlFKpmNA69dPpJxLYm3794nK8AbXiBZHyldqVAeLiym6CSKOwhyZJENICCCQVSDWmrbJgwV7U6JmXJL3uwIyynH1b6fGfAcwjJpalmrpRiqHR57/Qf6MiTezPViZbAyNr4Ygouo0JcXaaEKImjUgnOPRITcElsEavqz82tarYWFUJJ1VL+LJm0rV+ER4GMRtT8mRaA6MniHT16EX9iqjd6VJa3gBVi8UnwrA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796664106; c=relaxed/relaxed;
-	bh=bsPWp4cNvE+zjUQATnmHxP58Pbd7bOgl2inj8bhwQ28=;
+	t=1796664108; c=relaxed/relaxed;
+	bh=t2aetAC5Rjh4laNZ8elYkINyyN5OezHHNrhpZ6FyTGY=;
 	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=U8H6MICbqWMMmXdsUEzTWWTw6+VQYDv4qf8NEi/7AdjJEbHb9bfkloS/yWn7aqMc1YYrQh3qSosHdxDQzkmKBzT14Wu/NQacZDizll9tbLPafDI9lXo+p5UqsUO4sSlWDe4a2EqJqFtYwdY4a+QLH88ZSZjQw2Jc3WHwBKKbLxaQw5836h/L5eWH6kBu6IG3fTY0nX605xJFCkNOXO7uyyDXK07Rk6ZG9jDLYfBcuLFLbjkKJCQVuOGrIem88gFYmYc+fQZCgZ16wg8uF9B1zVnwwJC7q0Fm20BCxK2aX1YjdiHMF0mhgdbc314cT2s1he06idLIr5f1FWylOU/cKA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VFbZ458O; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=brauner@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 In-Reply-To:To:Cc; b=JjfMAuVMJRzZIxPTP28rAHLCfHkOASWdE5lA972VeSec8rwCkVnd5Ma04FvToFvyK4Vr34BG9V1FMQwBpvDuomNlUnsmMarLFen+VhWKkatxGt92K+OW2d4Mq9HQOHyM9o5n9O5ZakFusTqGvq/reRW4tKyp491p3LymejbeRtlnpMecrA9hbggQBvtaFJP7if2OB+PeFtQjrfmccH7rX1rQMXcWdhOm0bO91pO/UiafQZJiHbPAWz0Mk+gcH65q3siXJPLCkC+gQMIr6v7stCxeflPi75GFl6Jdpv0S13jLuRLNuE6hzrKRrGrQFdCGmmxzjLlk2/PIXgZN3NTCUg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APISehg0; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=brauner@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VFbZ458O;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APISehg0;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=brauner@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=brauner@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjpmn2TpXz2yQl
-	for <linux-erofs@lists.ozlabs.org>; Tue, 08 Dec 2026 04:21:45 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjpmq4fxcz2yQl
+	for <linux-erofs@lists.ozlabs.org>; Tue, 08 Dec 2026 04:21:47 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7A2CA60615;
+	by sea.source.kernel.org (Postfix) with ESMTP id 29E71408CF;
+	Mon,  7 Dec 2026 17:21:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB1051F00936;
 	Mon,  7 Dec 2026 17:21:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEAF41F00936;
-	Mon,  7 Dec 2026 17:21:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796664103;
-	bh=bsPWp4cNvE+zjUQATnmHxP58Pbd7bOgl2inj8bhwQ28=;
+	s=k20260515; t=1796664106;
+	bh=t2aetAC5Rjh4laNZ8elYkINyyN5OezHHNrhpZ6FyTGY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=VFbZ458OSwn6dP8T6Erq3RrkmY6K2FATv4q+jengr0lywdemX9BeG039XKMdQySeK
-	 X3Ubqrk2VB0CQCOyudXr9mkiwhMcbm37cIBgX7HZw5imrpw9zTqyBMtQDbv1XDISne
-	 GM0346al5Cc7lvBm6luleC9INe7wumiJjR4PRiZlKqyvlUsxUhgxdmG9Kv84jOay1T
-	 I9GNVq9NrFsP4kfbhu3grhZ0g64AX+Oes15kGQemCFFqHeaXRuwS1UNenNm9o4XTMW
-	 YOJG6ECzqJWLhAegQDYGnXOu7oVndKpXweLaLwbdyF9hkxYYKD/fPIr6Wk9b7NTf7F
-	 k76jmzlV2ICpg==
+	b=APISehg0Ai48+SIXQn0vId6qOxtQE3Wj/HNa5cBMxPfG1lubRBj1S4dmw3TmNFgBC
+	 t7kPHHF+mpRb1yfTzLIVhgnPKQKkBYVDs22SQ5loz2YuMoCHv/Rmb8Bro3iR76Qpns
+	 /yolmsXuPoNiTHjxjxGiGw01SYdFYXuYh8oiB0rS8Z+c/GvY3+WnCo9iZ0FoT6lD5S
+	 YG3rImJY3/7noUvZCN8blTO6hCV3kM/9IQbwufpDOny2eSaMqH2eGiKyHfWYxwaHZB
+	 o+fL3mgERkVqkwzLuvc+nF31kq/dMYuqIIcHrR1hKsFYxL75FzYKNiuPU6HXxoFtZ/
+	 zMNEARKUIIDBg==
 From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 07 Dec 2026 18:20:47 +0100
-Subject: [PATCH 09/10] erofs-utils: mkfs: add --uapi16-verify
+Date: Mon, 07 Dec 2026 18:20:48 +0100
+Subject: [PATCH 10/10] erofs-utils: manpage: document --uapi16-manifest and
+ --uapi16-verify
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -60,7 +61,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-uapi16-manifest-v1-9-736f6e802064@kernel.org>
+Message-Id: <20261207-uapi16-manifest-v1-10-736f6e802064@kernel.org>
 References: <20261207-uapi16-manifest-v1-0-736f6e802064@kernel.org>
 In-Reply-To: <20261207-uapi16-manifest-v1-0-736f6e802064@kernel.org>
 To: linux-erofs@lists.ozlabs.org, Gao Xiang <xiang@kernel.org>
@@ -71,20 +72,20 @@ Cc: Li Guifu <bluce.lee@aliyun.com>, Huang Jianan <jnhuang95@gmail.com>,
  "Christian Brauner (Amutable)" <brauner@kernel.org>, 
  Chengyu Zhu <hudson@cyzhu.com>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3467; i=brauner@kernel.org;
- h=from:subject:message-id; bh=/zGDtPmER2ttADvsJOjHh2QWbbJe9lEHFq5Y21YHXl8=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFusDmid++aoGCTlGNsmSJXmjP78uZ7+i/DUWi
- Ajll9Ssy/SJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxbrAwAKCRCOsFbVPuyx
- LWuqD/9eJXYWxIWsrJZ5rX5J11t3XNC1k3FwBgw/kfvI5KlWmb2Ky4O4Z0JkYzrF+4x5otDUyPg
- xG2nC+cLFTxSiLSsxWnM7rFCPUVHunjNXnW1S53574B5rWmWzm8cqnbnxzY27m1wU195xqnjHH4
- jBLk/RdWtV3uLqpcpMgFH+WlniUjSYHF6Zf5xyjKAxlPDIhexpOx1V7YCN18FHRjptMBvao31pj
- QnHefeOfPnTpRJPHqpdaCEcpRrBg6nL6jIg4XG0dhR+e/FewaCBBqrD8EFYeNs1XVWCH1bGbuv9
- EiBoWn3ox1vN/9J/g4A39dVbFnY5w1CV8QmqR2MGmrw/9oNVGolp/B3kg5D2AKHW/wkPfjWz4t2
- dAW45iGuiVw+a93ZGqQc+QyqszgfpbDBte9LYujbeRk8jXKq9DVHeM+fIRU1rUkoCgHw4f/i8y8
- 8NA2bVPp67P03oMQzPWcrQNxm0F7p+7R0v3Bs+c32QJqMHxOxMNGdSS/gHB/wgy6oBZzi45OK7Q
- 6zyfxkEVn3fUN60uKHjFVrXUUuVjG9NkNB6LSgOYzDR1Fbu9pfarSEj+kcv9VjUm2uuXseKkGrX
- tpLPz9Y2Hdk24bXpTp9XSsHFjFZUDP7skEAoErE5YPgL9qa33GJfnN9v1hfU7zoOA6SJrfWcmf3
- ZVnRfsh+54XOoig==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5898; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=HE23z9798XIHCQD9aBwlQC6nAtcUqDSDRuQSDFIAh1A=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFusFVsiC+/To+BP1DI5UfGcMQiiO/dKxod7js
+ aqQj28EUcWJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxbrBQAKCRCOsFbVPuyx
+ LaRgD/9lgM50cVQpdPS3vFu2wzOrw79QMzYrIwUDaYWQloNnKW3ExpjRHLsOVnwPS8HDNj+BKEc
+ dy6z18Q0cIDlnALQSTOQs3naW3eSXXnDJb8ejf3a7ikUYHX2AdVU1XPuAM7yW46+g58cgGM+Yc/
+ xHsrMidOfBrjbluW0CVClE7phz75BZ7z9r9HydW2YaSTT1SBAQCyFzMxu73fYZobczxbRJhXdJr
+ dkhv/KOzAHa3FChmwfR7gYCvgZWlglxNJOcy7bMosfIeSWacNBMig29K9lXhROZthlmIVF3dPMH
+ UUeryF4yx7ZD3iSiHaFUT+41dXnL49szrwR1TERgZzHsosQhOn0pqR2NWkipG9evjDiz5YQRpUe
+ I+w9olASugoW5KvSeicVQEz7ecufGl8//+J1XZIbLatKG2E48LzvBg6hzRRXnnpbxDqDRcLj2dD
+ JU6A04WOLKKrvN6VhWIg8zy5o0zOObegA6HOrCv0XzEwTXWA5aj+MPoRiQIdC1M0iZ4kZSDelFV
+ cn99QLKSRFHUZ8j6gQImijUyLYXphy+bXqtlfhJMEHRyHJY4n0XI168qizmYQxvpvKOplDZcESv
+ 6kWKlek+FixyZQmPDY7eYTlcY7XaYp+U4tx0tICf249htz1cUooLYNq00taq2hl7ZKJFZgcwQjG
+ +s5Gue7yWYHiAsQ==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -94,98 +95,134 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add an option with which mkfs.erofs only takes a UAPI.16 file manifest
-when a pkcs7 signature of it was made with the key of one of the
-certificates in a file:
-
-    mkfs.erofs --uapi16-manifest=tree.Uapi16Manifest \
-               --uapi16-verify=certs.pem tree.erofs DATADIR
-
-The option takes the certificates, so there's no asking for verification
-without saying what to trust. It only goes with --uapi16-manifest.
-
-The manifest is verified before the image is opened. So a manifest that
-doesn't verify leaves no image behind, and an image that already is at
-that path isn't touched either.
-
-Without the option nothing changes. Like --uapi16-manifest the option
-only exists when mkfs.erofs is built with what it needs, here libuapi16
-and OpenSSL.
+Document --uapi16-manifest and --uapi16-verify for mkfs.erofs, and list
+UAPI.16 file manifests among the sources it builds images from.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- mkfs/main.c | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+ man/mkfs.erofs.1 | 102 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 102 insertions(+)
 
-diff --git a/mkfs/main.c b/mkfs/main.c
-index d52ebf4..b217f52 100644
---- a/mkfs/main.c
-+++ b/mkfs/main.c
-@@ -112,6 +112,9 @@ static struct option long_options[] = {
- 	{"omit-fsmeta", no_argument, NULL, 541},
- #ifdef HAVE_LIBUAPI16
- 	{"uapi16-manifest", required_argument, NULL, 542},
-+#endif
-+#ifdef HAVE_UAPI16_VERIFY
-+	{"uapi16-verify", required_argument, NULL, 543},
- #endif
- 	{0, 0, 0, 0},
- };
-@@ -249,6 +252,10 @@ static void usage(int argc, char **argv)
- 		"                                             headerball=file data is omitted in the source stream)\n"
- #ifdef HAVE_LIBUAPI16
- 		" --uapi16-manifest=X    build from UAPI.16 file manifest X and DATADIR\n"
-+#endif
-+#ifdef HAVE_UAPI16_VERIFY
-+		" --uapi16-verify=X      build only from a UAPI.16 manifest signed with the key\n"
-+		"                        of a certificate in X\n"
- #endif
- 		" --ovlfs-strip=<0,1>    strip overlayfs metadata in the target image (e.g. whiteouts)\n"
- 		" --quiet                quiet execution (do not write anything to standard output.)\n"
-@@ -1557,6 +1564,13 @@ static int mkfs_parse_options_cfg(struct erofs_importer_params *params,
- 			}
- 			uapi16cfg.manifest = optarg;
- 			break;
-+		case 543:
-+			if (uapi16cfg.certs) {
-+				erofs_err("duplicated certificates %s", optarg);
-+				return -EINVAL;
-+			}
-+			uapi16cfg.certs = optarg;
-+			break;
- 		case 'V':
- 			version();
- 			exit(0);
-@@ -1572,6 +1586,10 @@ static int mkfs_parse_options_cfg(struct erofs_importer_params *params,
- 	if (manifest_file && source_mode != EROFS_MKFS_SOURCE_LOCALDIR)
- 		return -EINVAL;
- 
-+	if (uapi16cfg.certs && !uapi16cfg.manifest) {
-+		erofs_err("--uapi16-verify only works with --uapi16-manifest");
-+		return -EINVAL;
-+	}
- 	if (uapi16cfg.manifest) {
- 		if (manifest_file || source_mode != EROFS_MKFS_SOURCE_LOCALDIR) {
- 			erofs_err("--uapi16-manifest cannot be used with another source");
-@@ -1914,6 +1932,18 @@ int main(int argc, char **argv)
- 	else
- 		importer_params.build_time = 0;
- 
-+	/*
-+	 * A manifest that has to be signed is verified before the image is
-+	 * opened, so when it doesn't verify no image is left behind.
-+	 */
-+	if (uapi16cfg.certs) {
-+		/* the names of a hard link are judged as the build takes them */
-+		uapi16cfg.hard_dereference = importer_params.hard_dereference;
-+		err = erofs_uapi16_verify(&uapi16cfg);
-+		if (err)
-+			goto exit;
-+	}
+diff --git a/man/mkfs.erofs.1 b/man/mkfs.erofs.1
+index a66025c..a2fa907 100644
+--- a/man/mkfs.erofs.1
++++ b/man/mkfs.erofs.1
+@@ -28,6 +28,9 @@ an S3 bucket or a prefix within it
+ .IP \(bu 2
+ an OCI image reference
+ .IP \(bu 2
++the directory of the files that a UAPI.16 file manifest references, see
++\fB\-\-uapi16-manifest\fR below
++.IP \(bu 2
+ other EROFS image(s), see \fIREBUILD MODE\fR below
+ .RE
+ .SH OPTIONS
+@@ -441,6 +444,105 @@ filesystem with other data-only layers.
+ \fBheaderball\fR: Generate a meta-only EROFS image from a stream identical
+ to a tarball except that file data is not present after each file header.
+ .TP
++.BI "\-\-uapi16-manifest=" FILE
++Generate the image from the UAPI.16 file manifest \fIFILE\fR, see
++https://uapi-group.org/specifications/specs/file_manifest/.
++\fISOURCE\fR is the directory that the files the manifest references are
++in.
++\fIFILE\fR is read once from its start, so it can be a pipe.
 +
- 	err = erofs_dev_open(&g_sbi, cfg.c_img_path, O_RDWR |
- 				(incremental_mode ? 0 : O_TRUNC));
- 	if (err) {
++The data of a regular file is taken from a literal in the manifest first,
++and otherwise from the files below \fISOURCE\fR in the order the manifest
++lists them.
++A file that is missing, can't be read or is too short falls back to the
++next one.
++Such a file is opened without following symbolic links.
++URLs, encoded sources and sub-manifests are not supported.
++The data is checked against the hashes in the manifest before it is
++written, and the build fails if it doesn't match.
++Data from a file below \fISOURCE\fR is read once to check it and again
++to write it, so \fISOURCE\fR must not change while \fBmkfs.erofs\fR runs.
++Data that no hash in the manifest covers is taken as it is, with a
++warning, but not with \fB\-\-uapi16-verify\fR.
++Names that share an inodeToken have to carry the same fields for the
++file, or the build fails.
++
++Without \fB\-\-uapi16-verify\fR, \fBmkfs.erofs\fR doesn't verify the
++signatures of the manifest, so verify it before building from it.
++A manifest, or a file in it, that is revoked or outside its validity
++window at the current time, whatever \fB\-T\fR or \fBSOURCE_DATE_EPOCH\fR say,
++fails the build.
++So a manifest past its window can't be built again.
++
++Fields that the manifest doesn't record default to 0755 for directories,
++0777 for symbolic links and 0644 for any other file, to UID and GID 0 and
++to the build time.
++A regular file that the manifest says is read-only and that has no mode
++gets no write permission.
++
++The UUID of the filesystem is fsUUID of the manifest.
++Without one, it is derived from the SHA-256 hash of the signed part of
++the manifest, so that signing the manifest keeps it.
++The label of the filesystem is fsLabel of the manifest.
++A new filesystem takes both from the manifest, so
++.B \-U
++and
++.B \-L
++can't override them and have to agree with them where the manifest has
++them.
++.B "\-U random"
++gives a random UUID to a manifest without fsUUID.
++
++This option cannot be used with another source, with
++.B \-\-incremental
++or with a
++.B \-\-clean
++mode other than \fBdata\fR.
++.TP
++.BI "\-\-uapi16-verify=" FILE
++Take the manifest of \fB\-\-uapi16-manifest\fR only if a pkcs7 signature of
++it was made with the key of one of the X.509 certificates in \fIFILE\fR.
++\fIFILE\fR holds them as CERTIFICATE blocks in PEM, and TRUSTED CERTIFICATE
++blocks are not read.
++Each certificate is trusted on its own, without a chain, so a CA
++certificate only trusts signatures made with its own key, not those of the
++certificates it issued.
++A certificate that says what it is for has to be for code signing and allow
++digital signatures.
++No certificate may have a critical extension that isn't understood, and
++every key needs at least 112 bits of security.
++A certificate in \fIFILE\fR that doesn't qualify fails the run.
++Certificates are not checked for their validity period or for revocation.
++Only signatures with SHA-256, SHA-384 or SHA-512 verify.
++A signature has to be a detached CMS signature over data in DER, such as
++\fBopenssl cms \-sign \-binary \-outform DER\fR makes.
++A signature whose key field isn't the SHA-256 of a certificate in
++\fIFILE\fR is passed over.
++Of the others only the first 16 pkcs7 signatures of a manifest are tried,
++and a signature with more than 8 signers isn't tried.
++A manifest without signatures, one with signatures of other mechanisms
++only, such as openpgp, and one whose pkcs7 signatures don't verify are
++refused.
++
++The validity windows and revocations of the manifest and its files are
++judged when it is verified as well.
++The signature covers the manifest, including the hashes of the data in
++it, but not the data itself, which is checked against those hashes as
++without this option.
++So a regular file whose data no hash in the manifest covers fails the
++build.
++
++The manifest is verified while it is copied into a temporary file in
++\fBTMPDIR\fR, or \fI/tmp\fR, before the image is opened, so a manifest
++that doesn't verify leaves no image behind.
++\fBTMPDIR\fR has to be a trusted directory with room for the whole
++manifest, and a manifest from a source that isn't trusted can make the copy
++as large as it likes.
++Before the signatures are checked, the verification also keeps a few dozen
++bytes in memory for each inodeToken of the manifest.
++The image is built from that copy, and a copy that changed after it was
++verified is refused.
++.TP
+ .BI "\-\-uid-offset=" UIDOFFSET
+ Add \fIUIDOFFSET\fR to all file UIDs.
+ When this option is used together with
 
 -- 
 2.53.0
