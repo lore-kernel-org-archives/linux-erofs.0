@@ -2,52 +2,53 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7857606A31D
-	for <linux-erofs@archiver.kernel.org>; Mon,  7 Dec 2026 17:21:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29477606A31D
+	for <linux-erofs@archiver.kernel.org>; Mon,  7 Dec 2026 18:22:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APISehg0
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=h0Rk6ln1
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjpmr2xVNz2yQJ;
-	Tue, 08 Dec 2026 04:21:48 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796664108;
-	cv=none; b=hqZEs4DCOXWAvF401UPDsKK1ju9/QNTkNvaDvrbc9Jq/d77/uoWgY8Y+brM2mxopJ9z/N0psLhd3DLp7dBBed9uRmYC3UyqkrXmyKrM8+ycXefyl4QmlFKpmNA69dPpJxLYm3794nK8AbXiBZHyldqVAeLiym6CSKOwhyZJENICCCQVSDWmrbJgwV7U6JmXJL3uwIyynH1b6fGfAcwjJpalmrpRiqHR57/Qf6MiTezPViZbAyNr4Ygouo0JcXaaEKImjUgnOPRITcElsEavqz82tarYWFUJJ1VL+LJm0rV+ER4GMRtT8mRaA6MniHT16EX9iqjd6VJa3gBVi8UnwrA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjr745jY9z2yNj;
+	Tue, 08 Dec 2026 05:22:40 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=210.118.77.12
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796667760;
+	cv=none; b=QEkR0yj7oWe+u+IrwLokFtpEg1WlMpTjxOdVg8oPwLmeOpsMdPTyHA5s+mGbrVsXiynLESnhu+v9QrkPS/PlyAspiY427Y+V6e9MfZvSV71OG8mGlWJahvZHNFmFRJVzb0Ahl/kzEVoUI1rXB/mjY8OHgEbCoINBj28XiFGGLEhP60pAC46iIOHwS7vc1for2vqnDxSoW7mgZr4tOiU2gbOkdjCeNXPtEKUIUUesPDNUN5x0bikfqb0Faq/4fjyrbbC0EDQhx6nGklmHEqcg/EZIBy98F1F5BIKzNGCAKbEilGKNfDqpI8VnW+rQ4ITtA7LvLajIM7ToVKQpZOPczw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796664108; c=relaxed/relaxed;
-	bh=t2aetAC5Rjh4laNZ8elYkINyyN5OezHHNrhpZ6FyTGY=;
-	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=JjfMAuVMJRzZIxPTP28rAHLCfHkOASWdE5lA972VeSec8rwCkVnd5Ma04FvToFvyK4Vr34BG9V1FMQwBpvDuomNlUnsmMarLFen+VhWKkatxGt92K+OW2d4Mq9HQOHyM9o5n9O5ZakFusTqGvq/reRW4tKyp491p3LymejbeRtlnpMecrA9hbggQBvtaFJP7if2OB+PeFtQjrfmccH7rX1rQMXcWdhOm0bO91pO/UiafQZJiHbPAWz0Mk+gcH65q3siXJPLCkC+gQMIr6v7stCxeflPi75GFl6Jdpv0S13jLuRLNuE6hzrKRrGrQFdCGmmxzjLlk2/PIXgZN3NTCUg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APISehg0; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=brauner@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1796667760; c=relaxed/relaxed;
+	bh=0wm+2SeVF9k80PQm3mNhUWa6z1tmGrcYwzMe3ArRAgc=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:From:In-Reply-To:
+	 Content-Type:References; b=amjO5GeLZClNUhf5a10KC8Zc8JPmn7ESI24PMtuktyKnFfGsNCf8GnnoLm8gQzhmBbNHOimY9WVLpvAAzKu4NJJVvZfE3zBGOnYtPt3RSK2R7XVz03l2vDkjgeuuTFIXZW6pznjH+zl34+QxXBSqsu1mpAhblj35OnudA2uDGMFSmY0PIJlRZo1yvkiPRPZEuHMShvu3+HEb9qFFncNsWRjLehxewt5rHSzNtBJl9yxGx3l9sRvtuBHejhSbE8tkedU+kOD4TsN01dXALEQt9E1VF14eRXP15/wIuHlNWszFwNDwyOAuqzHqRvHo2wWsBL4LHZOxIYJTCQUVJNLrbQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=samsung.com; dkim=pass (1024-bit key; unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=h0Rk6ln1; dkim-atps=neutral; spf=pass (client-ip=210.118.77.12; helo=mailout2.w1.samsung.com; envelope-from=m.wilczynski@samsung.com; receiver=lists.ozlabs.org) smtp.mailfrom=samsung.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APISehg0;
+	dkim=pass (1024-bit key; unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=h0Rk6ln1;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=brauner@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=samsung.com (client-ip=210.118.77.12; helo=mailout2.w1.samsung.com; envelope-from=m.wilczynski@samsung.com; receiver=lists.ozlabs.org)
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjpmq4fxcz2yQl
-	for <linux-erofs@lists.ozlabs.org>; Tue, 08 Dec 2026 04:21:47 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 29E71408CF;
-	Mon,  7 Dec 2026 17:21:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB1051F00936;
-	Mon,  7 Dec 2026 17:21:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796664106;
-	bh=t2aetAC5Rjh4laNZ8elYkINyyN5OezHHNrhpZ6FyTGY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=APISehg0Ai48+SIXQn0vId6qOxtQE3Wj/HNa5cBMxPfG1lubRBj1S4dmw3TmNFgBC
-	 t7kPHHF+mpRb1yfTzLIVhgnPKQKkBYVDs22SQ5loz2YuMoCHv/Rmb8Bro3iR76Qpns
-	 /yolmsXuPoNiTHjxjxGiGw01SYdFYXuYh8oiB0rS8Z+c/GvY3+WnCo9iZ0FoT6lD5S
-	 YG3rImJY3/7noUvZCN8blTO6hCV3kM/9IQbwufpDOny2eSaMqH2eGiKyHfWYxwaHZB
-	 o+fL3mgERkVqkwzLuvc+nF31kq/dMYuqIIcHrR1hKsFYxL75FzYKNiuPU6HXxoFtZ/
-	 zMNEARKUIIDBg==
-From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 07 Dec 2026 18:20:48 +0100
-Subject: [PATCH 10/10] erofs-utils: manpage: document --uapi16-manifest and
- --uapi16-verify
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjr7239LFz2y2T
+	for <linux-erofs@lists.ozlabs.org>; Tue, 08 Dec 2026 05:22:35 +1100 (AEDT)
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261207182224euoutp02ab7b9c6106456e6b49917dcc2072d5cb~vC8tabt7X0684006840euoutp027;
+	Mon,  7 Dec 2026 18:22:24 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261207182224euoutp02ab7b9c6106456e6b49917dcc2072d5cb~vC8tabt7X0684006840euoutp027
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796667744;
+	bh=0wm+2SeVF9k80PQm3mNhUWa6z1tmGrcYwzMe3ArRAgc=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=h0Rk6ln19s80kwcezpd3wl6zDMTTNYa7eb4kfnzNfkb5qWadcZuKHKWangcMcksbH
+	 VH39eXJuwp68O/lt7OZR2D6d1On56TjsoLv+oyJBTvInAHdjkp83vI1JKCxa1mAfZ3
+	 mj9ln/9YlfKpK+OZkoOwAbhuw69o3AO+A03ANLWs=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261207182224eucas1p1b7586d4bf92053aee53ef12b4d9d223c~vC8tKtd_z1164611646eucas1p1G;
+	Mon,  7 Dec 2026 18:22:24 +0000 (GMT)
+Received: from [192.168.1.44] (unknown [106.210.136.40]) by
+	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261207182222eusmtip15a8acf0127ba68b74a827892d5bd1447~vC8rOi5Mm2962829628eusmtip1a;
+	Mon,  7 Dec 2026 18:22:21 +0000 (GMT)
+Message-ID: <b4d2a4cb-50c0-45ec-9228-5cda23e21fae@samsung.com>
+Date: Mon, 7 Dec 2026 19:22:21 +0100
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -59,172 +60,98 @@ List-Subscribe: <mailto:linux-erofs+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 16/18] lib/lz4: take lz4 PR #2216's lz4hc hash chain
+ search speedup
+To: Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers
+	<ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt
+	<justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer
+	<tsbogend@alpha.franken.de>, "James E.J. Bottomley"
+	<James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko
+	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
+	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
+	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
+	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Jens
+	Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
+	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, Yann Collet
+	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang
+	<xiang@kernel.org>, Chao Yu <chao@kernel.org>, Jaegeuk Kim
+	<jaegeuk@kernel.org>, Eric Biggers <ebiggers@kernel.org>, Herbert Xu
+	<herbert@gondor.apana.org.au>, David Laight <david.laight.linux@gmail.com>,
+	Sungguk <sungguk.na@samsung.com>, Jaehoon Chung <jh80.chung@samsung.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org,
+	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
+	linux-mm@kvack.org, linux-doc@vger.kernel.org, Jonathan Corbet
+	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
+Content-Language: en-US
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+In-Reply-To: <axYg7RGyOhgTTheN@google.com>
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-uapi16-manifest-v1-10-736f6e802064@kernel.org>
-References: <20261207-uapi16-manifest-v1-0-736f6e802064@kernel.org>
-In-Reply-To: <20261207-uapi16-manifest-v1-0-736f6e802064@kernel.org>
-To: linux-erofs@lists.ozlabs.org, Gao Xiang <xiang@kernel.org>
-Cc: Li Guifu <bluce.lee@aliyun.com>, Huang Jianan <jnhuang95@gmail.com>, 
- Yifan Zhao <zhaoyifan28@huawei.com>, Chao Yu <chao@kernel.org>, 
- Miao Xie <miaoxie@huawei.com>, Fang Wei <fangwei1@huawei.com>, 
- Lennart Poettering <lennart@poettering.net>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>, 
- Chengyu Zhu <hudson@cyzhu.com>
-X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5898; i=brauner@kernel.org;
- h=from:subject:message-id; bh=HE23z9798XIHCQD9aBwlQC6nAtcUqDSDRuQSDFIAh1A=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFusFVsiC+/To+BP1DI5UfGcMQiiO/dKxod7js
- aqQj28EUcWJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxbrBQAKCRCOsFbVPuyx
- LaRgD/9lgM50cVQpdPS3vFu2wzOrw79QMzYrIwUDaYWQloNnKW3ExpjRHLsOVnwPS8HDNj+BKEc
- dy6z18Q0cIDlnALQSTOQs3naW3eSXXnDJb8ejf3a7ikUYHX2AdVU1XPuAM7yW46+g58cgGM+Yc/
- xHsrMidOfBrjbluW0CVClE7phz75BZ7z9r9HydW2YaSTT1SBAQCyFzMxu73fYZobczxbRJhXdJr
- dkhv/KOzAHa3FChmwfR7gYCvgZWlglxNJOcy7bMosfIeSWacNBMig29K9lXhROZthlmIVF3dPMH
- UUeryF4yx7ZD3iSiHaFUT+41dXnL49szrwR1TERgZzHsosQhOn0pqR2NWkipG9evjDiz5YQRpUe
- I+w9olASugoW5KvSeicVQEz7ecufGl8//+J1XZIbLatKG2E48LzvBg6hzRRXnnpbxDqDRcLj2dD
- JU6A04WOLKKrvN6VhWIg8zy5o0zOObegA6HOrCv0XzEwTXWA5aj+MPoRiQIdC1M0iZ4kZSDelFV
- cn99QLKSRFHUZ8j6gQImijUyLYXphy+bXqtlfhJMEHRyHJY4n0XI168qizmYQxvpvKOplDZcESv
- 6kWKlek+FixyZQmPDY7eYTlcY7XaYp+U4tx0tICf249htz1cUooLYNq00taq2hl7ZKJFZgcwQjG
- +s5Gue7yWYHiAsQ==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-CMS-MailID: 20261207182224eucas1p1b7586d4bf92053aee53ef12b4d9d223c
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747
+References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+	<CGME20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747@eucas1p2.samsung.com>
+	<20261202-lz4-vendor-upstream-v3-16-a53bffa82fbb@samsung.com>
+	<axYgcgKnVdGxkv2M@google.com> <axYg7RGyOhgTTheN@google.com>
+X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document --uapi16-manifest and --uapi16-verify for mkfs.erofs, and list
-UAPI.16 file manifests among the sources it builds images from.
 
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
- man/mkfs.erofs.1 | 102 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 102 insertions(+)
 
-diff --git a/man/mkfs.erofs.1 b/man/mkfs.erofs.1
-index a66025c..a2fa907 100644
---- a/man/mkfs.erofs.1
-+++ b/man/mkfs.erofs.1
-@@ -28,6 +28,9 @@ an S3 bucket or a prefix within it
- .IP \(bu 2
- an OCI image reference
- .IP \(bu 2
-+the directory of the files that a UAPI.16 file manifest references, see
-+\fB\-\-uapi16-manifest\fR below
-+.IP \(bu 2
- other EROFS image(s), see \fIREBUILD MODE\fR below
- .RE
- .SH OPTIONS
-@@ -441,6 +444,105 @@ filesystem with other data-only layers.
- \fBheaderball\fR: Generate a meta-only EROFS image from a stream identical
- to a tarball except that file data is not present after each file header.
- .TP
-+.BI "\-\-uapi16-manifest=" FILE
-+Generate the image from the UAPI.16 file manifest \fIFILE\fR, see
-+https://uapi-group.org/specifications/specs/file_manifest/.
-+\fISOURCE\fR is the directory that the files the manifest references are
-+in.
-+\fIFILE\fR is read once from its start, so it can be a pipe.
-+
-+The data of a regular file is taken from a literal in the manifest first,
-+and otherwise from the files below \fISOURCE\fR in the order the manifest
-+lists them.
-+A file that is missing, can't be read or is too short falls back to the
-+next one.
-+Such a file is opened without following symbolic links.
-+URLs, encoded sources and sub-manifests are not supported.
-+The data is checked against the hashes in the manifest before it is
-+written, and the build fails if it doesn't match.
-+Data from a file below \fISOURCE\fR is read once to check it and again
-+to write it, so \fISOURCE\fR must not change while \fBmkfs.erofs\fR runs.
-+Data that no hash in the manifest covers is taken as it is, with a
-+warning, but not with \fB\-\-uapi16-verify\fR.
-+Names that share an inodeToken have to carry the same fields for the
-+file, or the build fails.
-+
-+Without \fB\-\-uapi16-verify\fR, \fBmkfs.erofs\fR doesn't verify the
-+signatures of the manifest, so verify it before building from it.
-+A manifest, or a file in it, that is revoked or outside its validity
-+window at the current time, whatever \fB\-T\fR or \fBSOURCE_DATE_EPOCH\fR say,
-+fails the build.
-+So a manifest past its window can't be built again.
-+
-+Fields that the manifest doesn't record default to 0755 for directories,
-+0777 for symbolic links and 0644 for any other file, to UID and GID 0 and
-+to the build time.
-+A regular file that the manifest says is read-only and that has no mode
-+gets no write permission.
-+
-+The UUID of the filesystem is fsUUID of the manifest.
-+Without one, it is derived from the SHA-256 hash of the signed part of
-+the manifest, so that signing the manifest keeps it.
-+The label of the filesystem is fsLabel of the manifest.
-+A new filesystem takes both from the manifest, so
-+.B \-U
-+and
-+.B \-L
-+can't override them and have to agree with them where the manifest has
-+them.
-+.B "\-U random"
-+gives a random UUID to a manifest without fsUUID.
-+
-+This option cannot be used with another source, with
-+.B \-\-incremental
-+or with a
-+.B \-\-clean
-+mode other than \fBdata\fR.
-+.TP
-+.BI "\-\-uapi16-verify=" FILE
-+Take the manifest of \fB\-\-uapi16-manifest\fR only if a pkcs7 signature of
-+it was made with the key of one of the X.509 certificates in \fIFILE\fR.
-+\fIFILE\fR holds them as CERTIFICATE blocks in PEM, and TRUSTED CERTIFICATE
-+blocks are not read.
-+Each certificate is trusted on its own, without a chain, so a CA
-+certificate only trusts signatures made with its own key, not those of the
-+certificates it issued.
-+A certificate that says what it is for has to be for code signing and allow
-+digital signatures.
-+No certificate may have a critical extension that isn't understood, and
-+every key needs at least 112 bits of security.
-+A certificate in \fIFILE\fR that doesn't qualify fails the run.
-+Certificates are not checked for their validity period or for revocation.
-+Only signatures with SHA-256, SHA-384 or SHA-512 verify.
-+A signature has to be a detached CMS signature over data in DER, such as
-+\fBopenssl cms \-sign \-binary \-outform DER\fR makes.
-+A signature whose key field isn't the SHA-256 of a certificate in
-+\fIFILE\fR is passed over.
-+Of the others only the first 16 pkcs7 signatures of a manifest are tried,
-+and a signature with more than 8 signers isn't tried.
-+A manifest without signatures, one with signatures of other mechanisms
-+only, such as openpgp, and one whose pkcs7 signatures don't verify are
-+refused.
-+
-+The validity windows and revocations of the manifest and its files are
-+judged when it is verified as well.
-+The signature covers the manifest, including the hashes of the data in
-+it, but not the data itself, which is checked against those hashes as
-+without this option.
-+So a regular file whose data no hash in the manifest covers fails the
-+build.
-+
-+The manifest is verified while it is copied into a temporary file in
-+\fBTMPDIR\fR, or \fI/tmp\fR, before the image is opened, so a manifest
-+that doesn't verify leaves no image behind.
-+\fBTMPDIR\fR has to be a trusted directory with room for the whole
-+manifest, and a manifest from a source that isn't trusted can make the copy
-+as large as it likes.
-+Before the signatures are checked, the verification also keeps a few dozen
-+bytes in memory for each inodeToken of the manifest.
-+The image is built from that copy, and a copy that changed after it was
-+verified is refused.
-+.TP
- .BI "\-\-uid-offset=" UIDOFFSET
- Add \fIUIDOFFSET\fR to all file UIDs.
- When this option is used together with
+On 12/7/26 04:01, Sergey Senozhatsky wrote:
+> On (26/12/07 11:58), Sergey Senozhatsky wrote:
+>> On (26/12/02 18:33), Michal Wilczynski wrote:
+>>> lz4hc levels 3 to 9 spend most of their time in the hash chain loop of
+>>> LZ4HC_InsertAndGetWiderMatch(). In v1.11.1 that loop reads more values
+>>> than x86_64 has general-purpose registers, and tests for an external
+>>> dictionary on every candidate, even when none is loaded. On the 4K
+>>> pages zram compresses, v1.11.1's lz4hc is slower than the fork it
+>>> replaces.
+>>>
+>>> Take the lz4hc.c change of upstream pull request #2216, "lz4hc: speed
+>>> up the hash chain search without a dictionary": input without a
+>>> dictionary gets its own copy of the search, without the external
+>>> dictionary branch, which checks the maximum match length on pointers
+>>> it already holds. Output is unchanged.
+>>>
+>>> The pull request is not merged yet. If upstream changes it, this patch
+>>> follows; once a release has it, the next re-sync replaces this patch.
+>>> Note the change in lz4_deps.h's description of upstream/.
+>>>
+>>> Link: https://protect2.fireeye.com/v1/url?k=5b5d5526-3ad64061-5b5cde69-000babff99aa-cc3caba8e94f1042&q=1&e=6caaac6b-409b-47c1-97e5-17a95b024f96&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2216
+>>
+>> Worth noting that this and next PRs are not merged upstream yet,
+>> as far as I can tell.  Do we want to wait until they are merged?
+> 
+> Ah, #2217 was closed in favor of #2230.  It probably makes sense
+> to not take any un-merged PRs (now and in the future).
+> 
 
+Agreed, the intention is to carry only merged changes, ideally released
+ones (#2230 is merged already, just not released yet).
+
+I carried those patches in v3 so as not to regress zram, as explained in
+the cover letter. v4 will drop 16-18 and take only what upstream has
+merged.
+
+Best regards,
 -- 
-2.53.0
-
+Michal Wilczynski <m.wilczynski@samsung.com>
 
