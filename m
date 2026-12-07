@@ -2,85 +2,109 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC53606A324
-	for <linux-erofs@archiver.kernel.org>; Mon,  7 Dec 2026 03:00:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59BD3606A31F
+	for <linux-erofs@archiver.kernel.org>; Mon,  7 Dec 2026 03:01:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=NoI0X/8+
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=DuNL+YXJ
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjRfQ5bykz2xlh;
-	Mon, 07 Dec 2026 13:59:58 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::32b"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796612398;
-	cv=none; b=Kyn8PWUp2TSYLEX0EhYlM2gXF/yuJ5b7uNQAs/u1yNajpBPyGAMn1TbrCx4PTja54dM2PHOdDPQZoFGaqM4thCMR1qmXUOZzsD77SpUzGAUhldTcPTFUHKCyTi3xGK0oog4broQntrRJoFqzIU42jZi4kBdwkP6cpfMH0XLd0JpG4ZIpzUmHCgtpnGV+T7I9Dta1bTc5B/nI78cEY6U4Em7iqUrkaU/BvOu0/4SHqWVBbayNOn5FgwwgRT2pn4hhGnbILX3FA+nkAP6g+02bs8ePb1KwO00aRQIlFaEtOTN7G7pcmhnqEGykLSjyyEKwkA+kYaurIK+JATWpeMACpw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjRhH0D9Wz2xlh;
+	Mon, 07 Dec 2026 14:01:35 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1329"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796612495;
+	cv=none; b=PPyQHa1tbeDP1RuaHmWL5ghgx+4N8W7kgEzo0w80C0tW/dzcr5OK7JafleJ6paTdi4J8RNJ3i6ru6Y1u7WhAYWyjnrVEH0UyjQ6heGXKvgmHGuOL1NV2PXWTFRPccs85lkuZVU9iIfxryd4VDre3Z6B0xrj/EB2aBEEJo4z22uN8wdCpj3uIoiY+LgxPLRfUaDIDkF3e+ktv8LAkHfMHcjGGj7GtylCtM2UEfOozuNVpVWCDmIVSx56o2Tq/klV978zHWcRl+dXoLUP+ZvDg0uMK0aZv+XN/MMXriR2AV6Z4Q9X9VSwckPHpMD1/OglmzXB+fQWfC5BB/+UWRta0og==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796612398; c=relaxed/relaxed;
-	bh=+QMZIcfVqNWENJVnipNWjwNRqW9+QI4RVQ2FSbcGLfI=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=bSP0WN5YwXk/Yva7YMOE58ZNLVUHj+VYqeyrRJDkci4IOnW6GfJVcC4g25vicV8fQvGSfIPDYNchpXiww0btsbxjhzQAtEIVPcKZ+abNlKucUU+tAhY2GJipAttyns9DzDUZOcI8Xo6jB6gqIlSKjOFyN1GHBkFCt5a7x0XrF9ZuUhuNvRwtSphYoBO7x/BrLh/+ohkVJEa7hqh1UaJ6GTTl1coAOoDf+29B3naxi2MJLPYpWa2wsRZLYf/s6i/hI+4cENxmzniwgd+wptaelHhXDDArEYR/grQGniVeet1F01hvg2KzVPJ4wBAYlBwbT+mBSDQeocnvKeyDlyTe8Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=docker.com; dkim=pass (2048-bit key; unprotected) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=NoI0X/8+; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::32b; helo=mail-wm1-x32b.google.com; envelope-from=xiang.gao@docker.com; receiver=lists.ozlabs.org) smtp.mailfrom=docker.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=docker.com
+	t=1796612495; c=relaxed/relaxed;
+	bh=dbg8oEnRFyzsk+Sqp3T6p/wmBSnnYwUN0sshooyrlIw=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=VbdUVOdWo5NrR5Ek1Y08Bji8FXeAnI6BpohtID/N3EhnJm1/a6REYGAu6bAKkNwt2QNtKnxRvPagEvBoUH/VSndIv+1IpwhJVVl9aChsjZBaxfjSsDFzafb3N2G+E3vfgpCeiJb8kw53oNQzRSId26PVAXgJacjipAj4NuSNVSMG5D69lokbuWaDubNH3+7JlLI5m4GPWCAyURPfl30J2pL/WwzZEstCJXrlw9ASH/a3doivyQybPgrdZoHm0f0HHin+GvGh3/K3jlCExDhLnPREiz+qUwwZsGbz0ebRkrBtGdM2GdAHjGQNE4y9tMPbiYb83aW2Ez+pfUVLzLRoZQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=chromium.org; dkim=pass (1024-bit key; unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=DuNL+YXJ; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1329; helo=mail-dy1-x1329.google.com; envelope-from=senozhatsky@chromium.org; receiver=lists.ozlabs.org) smtp.mailfrom=chromium.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=chromium.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=NoI0X/8+;
+	dkim=pass (1024-bit key; unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=DuNL+YXJ;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=docker.com (client-ip=2a00:1450:4864:20::32b; helo=mail-wm1-x32b.google.com; envelope-from=xiang.gao@docker.com; receiver=lists.ozlabs.org)
-Received: from mail-wm1-x32b.google.com (mail-wm1-x32b.google.com [IPv6:2a00:1450:4864:20::32b])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=chromium.org (client-ip=2607:f8b0:4864:20::1329; helo=mail-dy1-x1329.google.com; envelope-from=senozhatsky@chromium.org; receiver=lists.ozlabs.org)
+Received: from mail-dy1-x1329.google.com (mail-dy1-x1329.google.com [IPv6:2607:f8b0:4864:20::1329])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjRfP12Kpz2xSN
-	for <linux-erofs@lists.ozlabs.org>; Mon, 07 Dec 2026 13:59:56 +1100 (AEDT)
-Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso27399505e9.3
-        for <linux-erofs@lists.ozlabs.org>; Sun, 06 Dec 2026 18:59:56 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjRhG05h0z2xSN
+	for <linux-erofs@lists.ozlabs.org>; Mon, 07 Dec 2026 14:01:33 +1100 (AEDT)
+Received: by mail-dy1-x1329.google.com with SMTP id 5a478bee46e88-3874cf36e63so4357137eec.0
+        for <linux-erofs@lists.ozlabs.org>; Sun, 06 Dec 2026 19:01:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=docker.com; s=google; t=1796612388; x=1797217188; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+QMZIcfVqNWENJVnipNWjwNRqW9+QI4RVQ2FSbcGLfI=;
-        b=NoI0X/8+Fx5IArx2hpV09xwD9VrRhE7XpsQxLnWFuuBMshKI6aLNcoaHfvcSSi0JAB
-         sZjFvGSdLEFKzDUUffdWhezw7WsNxU09KJKOCtwLr4BsDTj3x8zYzHugHge+Pfdbja8R
-         jVD5XlvKe0FgwPl602phJJgQGFkew0002OK1fosnXiG5HOka93RFjHbnTUAEJa5MJrmz
-         a+FuoizjEyn8qFZzoYCf5YS+GCGXmAnM70hOiNyRiURXGGuG+39kjHZQiUBZpGCyda0J
-         FtFGg15ptFFtKQDtXyGawGPFFYLTed6+7HS6XsBqapFgeUpkVqlHlostkT+dkBc+bN0R
-         cVMg==
+        d=chromium.org; s=google; t=1796612492; x=1797217292; darn=lists.ozlabs.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dbg8oEnRFyzsk+Sqp3T6p/wmBSnnYwUN0sshooyrlIw=;
+        b=DuNL+YXJ/XHgN2meIY0TuW5bFw8lXtCTLISb/FeMwMLr5BSCgxKLcPGqlmn3thwCG1
+         O9aFO1qJXzygh37+WAeJFW4uwJicsi+Z5eMmHUAM6rz1XBYIwZulwesM2PQRYdZzbuEQ
+         3FjF7GONshC3V73fSh8lLkCJ6pM73nzxU6bIg=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796612388; x=1797217188;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+QMZIcfVqNWENJVnipNWjwNRqW9+QI4RVQ2FSbcGLfI=;
-        b=2xx2vL1qSusxou9P+17Y3ES1mzsrDwAMFzI5Cq2bxuzZv0RmPZX0+Dx2xApVXpQlNm
-         bu8BxsV1Pv19daJS64ia9gXXrNjvsC5m8g4BNOXq4BKVDtzGw7Udsic/xVjo2PhD4T28
-         lR9NXLOs79f7lG/r5Di0j+Y+hb9iaRFKP9jONo9E2WzQ1IVZOfX0FOf/9gQKOh2ry7mO
-         1TuLowu+qPqV+bd2ok7VOBt6nhBY/a4p8GCXZUx0Y+CaCalcTXn76V/ky7c0GQX1TUVJ
-         CvqCRRy3RQSOy9b8uNDxptvSyJ+RfXk1NSqvDjWOrN3Q86Q25nsG5Qt9rSCmyMWdvDUx
-         87Jg==
-X-Gm-Message-State: APuU4Z/9kzSmiofymlfmYdppg72kZlw/MVHRRENI20/iS/0KiR7zvYQF
-	x8HPchny2buduwrGLhWBPrIt+4c1c/XGdXkFJpGm0lQMV+Yk4UlKBmYWALUW5nxauCckiv9jwvw
-	oDY3k
-X-Gm-Gg: AZFdTZfDFy0dUSPGiX0W9AR8o3wCf7p4luiTSJLGJvMhkniuCscyL0tQumYILgi11Y5
-	R6P78NHBVAYSPZEkJyO8+JEIJnPqTdKegDz7+xPBpPXoAk7Cm1+ImDvcdz07OUpU0E1a8Km73Do
-	PBSyZf0z0SL2eybky7vCx1fVS6dbT3Ifyq6j+PjbWWbQHa0wS3JJ/o2bnD/qTVtqX33WXCnNMhq
-	c1vuGYrrTUjfl7MB93b74+kzl0qmBK6wLPtGq6VlT4xzrsWFL3++nZI3D0gUvxioaXeWw/A0Rw+
-	s5aPiwYlih7VGs4oMIbS8b7aQN922WcLIaz3B2DIz/IOFqYtoCvpi4PV2FomlQnhTvQFvEn1KJy
-	tiewojhz/m16U51KH2D+PP2IHQuj7ykQSQilHfHuy3Z88WBmwAOPdIJZ+MDY88RP+sWnmpe2ORX
-	shxlDGThPdBRflpCPa1kuRkRI88otJM3iYakbpXCWORONYlEp+TiTxRlqIlu5YlrC3cXkrQVwtS
-	l37MG8zmJw8w21urJFiy5UbELqBPEIBW9MJapcSOQD/tICo1YH9+you5uSItqG33zZBiVUhnnzX
-	9EppfGRC2G9+DjACFSXqIlq0K+IrgJqRbAhhO2HCMjZX
-X-Received: by 2002:a05:600c:45c3:b0:4a1:813f:2a60 with SMTP id 5b1f17b1804b1-4bbeb8512b3mr167866375e9.11.1796612388361;
-        Sun, 06 Dec 2026 18:59:48 -0800 (PST)
-Received: from F7R9GP321C ([212.144.246.212])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17426825csm19672138f8f.46.2026.12.06.18.59.45
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 06 Dec 2026 18:59:47 -0800 (PST)
-From: Gao Xiang <xiang.gao@docker.com>
-To: linux-erofs@lists.ozlabs.org
-Cc: LKML <linux-kernel@vger.kernel.org>,
-	YanXin Li <fadouse@pm.me>,
-	stable@vger.kernel.org,
-	Gao Xiang <xiang.gao@docker.com>
-Subject: [PATCH v3] erofs: validate fsoffset alignment and fix metadata reads
-Date: Mon,  7 Dec 2026 03:59:43 +0100
-Message-ID: <20261207025943.46870-1-xiang.gao@docker.com>
-X-Mailer: git-send-email 2.54.0
+        d=1e100.net; s=20260707; t=1796612492; x=1797217292;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dbg8oEnRFyzsk+Sqp3T6p/wmBSnnYwUN0sshooyrlIw=;
+        b=WOGjmyc3gYffvoj3PKeJ1tMv8d6xj6t5eYFbtPVnLP3QBiP0kP79OmCyW3GwB4GUfy
+         I5ZJJuQWQO5kMgc09aSUXvjQdwvRicsidAwDP5cFukZ/jXtWEDyRvclqAE5JGTXOcf/y
+         5P5hnzofOw2qdwjXWsCQK8ncqmUJBe3z1eIyEuhdRNGmMbw50SWPL7ngMxKfYgGp7iuP
+         o85/Po3ztw7qz6+Tj50Q3HdbHjlAE6KqTOqw0cuBycR38yVru1JXz9rSKGlX0Va+qlnW
+         Ih5D1LK8aGkhP1THp7hJvF8ir5TCU84HNM+yhKixUidjjJCuvUWdPooGmWtfXqaHjknb
+         eRIA==
+X-Forwarded-Encrypted: i=1; AL+hErHyQiZbCy8TUArt7PboMInk4ZV4IarGB9VAnOW5qET9Qh19pTFxMScEvkqsA6XUZ6mj86wD3zj0ioLLrQ==@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uFW8Jr2XlFD5vQSnqxGpFy9X4KTtreeQGImnzarHo3/vSPmNxfa
+	5v4maQ+2PdDSaluJQ8LIA4HLjvdXAR/h7HJzW/DNDifxwp0B6tmaO0T0tB99GZIcZw==
+X-Gm-Gg: AZFdTZeOjAm3HfXPoklU1Xl/4MIurnhw4YGK7QQokOWseb2xPnuG0RzorT9aPBs7ivH
+	GNdVMi9g7E/cnyyCREZ05faAi0DGUX5zRvIvOgKBRGQEUKNiyhlMVy0zhIw+FZMNPRrysUWF0ef
+	14wsPopGA6BBh5ywHJqlzZ5wsSgkIxNUu0NJkHdE+uyMNLPHmbAyGYE/5airw+1qIGmpQ24tntF
+	o3d+WNnVj5GXx2G8yWqvueUcObcIR5qbEApsEsRnT32zr+PI2rqDsAIC0BfdDKKfEuDBL6mB+a/
+	HroAMUhnkFXtCn9owiGm79EeOhdKbWEfrXbtd6/M2o1wwUK/ohJojmpardTYHVQXAlTy8shbEEk
+	A2BeMaz4Xw6iX9AAI5Rl8ap+fbfbA2gKyiUBy8U3L9hY+HaJV0IfN4+N7L43ZdYc/FJ53p6jihE
+	JkDSjvaWaKknLl6uolpYrEBJfk1KLgd7Vr7MEIJNd38v6loxx5YlAEi2EgnuyDT0RD3/qjFyIYY
+	QLPJUiQdoZAt1+Qe2K7u925ynW7N8Q8wAGz98WOm6n2pXqGZmTJiIum6aTt+oBK2Qpkx8djJQrB
+	msOUxY/8gGizwKslIoIFw+I6pCxZ6E+9J5voUzthl+JmyVuhtz9jlKh8R+6ca7L5aSp+8HZu05y
+	mBN1ejUVi67doDw==
+X-Received: by 2002:a05:7301:4309:b0:387:4952:474c with SMTP id 5a478bee46e88-38752142299mr9435113eec.21.1796612491748;
+        Sun, 06 Dec 2026 19:01:31 -0800 (PST)
+Received: from google.com ([2a00:79e0:2031:6:c478:7b0d:d73b:e808])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm42751552eec.21.2026.12.06.19.01.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 19:01:31 -0800 (PST)
+Date: Mon, 7 Dec 2026 12:01:22 +0900
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Michal Wilczynski <m.wilczynski@samsung.com>
+Cc: Nathan Chancellor <nathan@kernel.org>, 
+	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
+	Justin Stitt <justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>, 
+	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>, 
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
+	Minchan Kim <minchan@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mips@vger.kernel.org, 
+	linux-parisc@vger.kernel.org, linux-s390@vger.kernel.org, linux-block@vger.kernel.org, 
+	Yann Collet <yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang <xiang@kernel.org>, 
+	Chao Yu <chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Eric Biggers <ebiggers@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	David Laight <david.laight.linux@gmail.com>, Sungguk <sungguk.na@samsung.com>, 
+	Jaehoon Chung <jh80.chung@samsung.com>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	linux-erofs@lists.ozlabs.org, linux-f2fs-devel@lists.sourceforge.net, 
+	linux-crypto@vger.kernel.org, linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+	Jonathan Corbet <corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>, 
+	Sergey Senozhatsky <senozhatsky@chromium.org>
+Subject: Re: [PATCH v3 16/18] lib/lz4: take lz4 PR #2216's lz4hc hash chain
+ search speedup
+Message-ID: <axYg7RGyOhgTTheN@google.com>
+References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+ <CGME20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747@eucas1p2.samsung.com>
+ <20261202-lz4-vendor-upstream-v3-16-a53bffa82fbb@samsung.com>
+ <axYgcgKnVdGxkv2M@google.com>
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -92,148 +116,40 @@ List-Subscribe: <mailto:linux-erofs+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axYgcgKnVdGxkv2M@google.com>
+X-Spam-Status: No, score=-8.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FSL_HELO_FAKE,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: YanXin Li <fadouse@pm.me>
+On (26/12/07 11:58), Sergey Senozhatsky wrote:
+> On (26/12/02 18:33), Michal Wilczynski wrote:
+> > lz4hc levels 3 to 9 spend most of their time in the hash chain loop of
+> > LZ4HC_InsertAndGetWiderMatch(). In v1.11.1 that loop reads more values
+> > than x86_64 has general-purpose registers, and tests for an external
+> > dictionary on every candidate, even when none is loaded. On the 4K
+> > pages zram compresses, v1.11.1's lz4hc is slower than the fork it
+> > replaces.
+> > 
+> > Take the lz4hc.c change of upstream pull request #2216, "lz4hc: speed
+> > up the hash chain search without a dictionary": input without a
+> > dictionary gets its own copy of the search, without the external
+> > dictionary branch, which checks the maximum match length on pointers
+> > it already holds. Output is unchanged.
+> > 
+> > The pull request is not merged yet. If upstream changes it, this patch
+> > follows; once a release has it, the next re-sync replaces this patch.
+> > Note the change in lz4_deps.h's description of upstream/.
+> > 
+> > Link: https://github.com/lz4/lz4/pull/2216
+> 
+> Worth noting that this and next PRs are not merged upstream yet,
+> as far as I can tell.  Do we want to wait until they are merged?
 
-For block-backed mounts, fsoffset is validated too late, allowing
-out-of-bounds reads of the superblock, its checksum and compression
-configurations.  Metadata copies also ignore the backing offset.
-
-On a 4 KiB-page kernel with Generic KASAN, reproduce by placing a
-1 KiB-block image after a 3072-byte prefix in a loop backing file.
-With /dev/loopN exposing the whole file, run:
-
-  mount -t erofs -o fsoffset=3072 /dev/loopN /mnt
-
-The superblock falls in the next page, past the mapped page:
-
-  BUG: KASAN: use-after-free in erofs_fc_fill_super+0x2b04/0x36c0
-  Read of size 4 at addr ffff88800f8c1000 by task test_erofs_fsof/102
-  ...
-  erofs_fc_fill_super
-  get_tree_bdev_flags
-  erofs_fc_get_tree
-  vfs_get_tree
-  fc_mount
-  path_mount
-  __x64_sys_mount
-
-Fix this by validating sector alignment upfront, mapping the superblock
-at its actual offset, checking block alignment before checksumming and
-including the backing offset when bounding metadata copies.
-
-Reject fsoffset=4095 and fsoffset=2048 for 4 KiB-block images with -EINVAL
-before unsafe accesses.  Keep supporting fsoffset=3072 for 1 KiB-block
-images and fsoffset=2048 for 2 KiB-block images with compression configs.
-
-Fixes: c36ec00d7f67 ("erofs: add 'fsoffset' mount option to specify filesystem offset")
-Cc: stable@vger.kernel.org
-Signed-off-by: YanXin Li <fadouse@pm.me>
-[ Gao Xiang: adjust the logic a bit and refine the commit message. ]
-Signed-off-by: Gao Xiang <xiang.gao@docker.com>
----
-v3:
- - don't use PAGE_SIZE since erofs_bread() can handle it correctly
-
- fs/erofs/super.c | 29 ++++++++++++++++-------------
- 1 file changed, 16 insertions(+), 13 deletions(-)
-
-diff --git a/fs/erofs/super.c b/fs/erofs/super.c
-index ce05557bd998..8b292ce1299e 100644
---- a/fs/erofs/super.c
-+++ b/fs/erofs/super.c
-@@ -38,9 +38,9 @@ void _erofs_printk(struct super_block *sb, const char *fmt, ...)
- 	va_end(args);
- }
- 
--static int erofs_superblock_csum_verify(struct super_block *sb, void *sbdata)
-+static int erofs_superblock_csum_verify(struct super_block *sb,
-+					struct erofs_super_block *dsb)
- {
--	struct erofs_super_block *dsb = sbdata + EROFS_SUPER_OFFSET;
- 	u32 len = 1 << EROFS_SB(sb)->blkszbits, crc;
- 
- 	if (len > EROFS_SUPER_OFFSET)
-@@ -109,8 +109,8 @@ void *erofs_read_metadata(struct super_block *sb, struct erofs_buf *buf,
- 	*lengthp = len;
- 
- 	for (i = 0; i < len; i += cnt) {
--		cnt = min_t(int, sb->s_blocksize - erofs_blkoff(sb, *offset),
--			    len - i);
-+		cnt = min_t(int, len - i, sb->s_blocksize -
-+				erofs_blkoff(sb, buf->off + *offset));
- 		ptr = erofs_bread(buf, *offset, true);
- 		if (IS_ERR(ptr)) {
- 			kfree(buffer);
-@@ -252,16 +252,14 @@ static int erofs_read_superblock(struct super_block *sb)
- 	struct erofs_sb_info *sbi = EROFS_SB(sb);
- 	struct erofs_buf buf = __EROFS_BUF_INITIALIZER;
- 	struct erofs_super_block *dsb;
--	void *data;
- 	int ret;
- 
--	data = erofs_read_metabuf(&buf, sb, 0, false);
--	if (IS_ERR(data)) {
-+	dsb = erofs_read_metabuf(&buf, sb, EROFS_SUPER_OFFSET, false);
-+	if (IS_ERR(dsb)) {
- 		erofs_err(sb, "cannot read erofs superblock");
--		return PTR_ERR(data);
-+		return PTR_ERR(dsb);
- 	}
- 
--	dsb = (struct erofs_super_block *)(data + EROFS_SUPER_OFFSET);
- 	ret = -EINVAL;
- 	if (le32_to_cpu(dsb->magic) != EROFS_SUPER_MAGIC_V1) {
- 		erofs_err(sb, "cannot find valid erofs superblock");
-@@ -273,6 +271,11 @@ static int erofs_read_superblock(struct super_block *sb)
- 		erofs_err(sb, "blkszbits %u isn't supported", sbi->blkszbits);
- 		goto out;
- 	}
-+	if (sbi->dif0.fsoff & ((1UL << sbi->blkszbits) - 1)) {
-+		erofs_err(sb, "fsoffset %llu is not aligned to block size %lu",
-+			  sbi->dif0.fsoff, 1UL << sbi->blkszbits);
-+		goto out;
-+	}
- 	if (dsb->dirblkbits) {
- 		erofs_err(sb, "dirblkbits %u isn't supported", dsb->dirblkbits);
- 		goto out;
-@@ -280,7 +283,7 @@ static int erofs_read_superblock(struct super_block *sb)
- 
- 	sbi->feature_compat = le32_to_cpu(dsb->feature_compat);
- 	if (erofs_sb_has_sb_chksum(sbi)) {
--		ret = erofs_superblock_csum_verify(sb, data);
-+		ret = erofs_superblock_csum_verify(sb, dsb);
- 		if (ret)
- 			goto out;
- 	}
-@@ -553,6 +556,9 @@ static int erofs_fc_parse_param(struct fs_context *fc,
- 			clear_opt(&sbi->opt, DIRECT_IO);
- 		break;
- 	case Opt_fsoffset:
-+		if (result.uint_64 & (SECTOR_SIZE - 1))
-+			return invalfc(fc, "fsoffset %llu is not " __stringify(SECTOR_SIZE) "-byte aligned",
-+				       result.uint_64);
- 		sbi->dif0.fsoff = result.uint_64;
- 		break;
- 	case Opt_inode_share:
-@@ -741,9 +747,6 @@ static int erofs_fc_fill_super(struct super_block *sb, struct fs_context *fc)
- 			return -EINVAL;
- 		}
- 	}
--	if (sbi->dif0.fsoff & (sb->s_blocksize - 1))
--		return invalfc(fc, "fsoffset %llu is not aligned to block size %lu",
--			       sbi->dif0.fsoff, sb->s_blocksize);
- 
- 	if (test_opt(&sbi->opt, DAX_ALWAYS) && sbi->blkszbits != PAGE_SHIFT) {
- 		erofs_info(sb, "unsupported blocksize for DAX");
--- 
-2.54.0 (Apple Git-157)
-
+Ah, #2217 was closed in favor of #2230.  It probably makes sense
+to not take any un-merged PRs (now and in the future).
 
