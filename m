@@ -2,42 +2,140 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EFC9606A31F
-	for <linux-erofs@archiver.kernel.org>; Mon,  7 Dec 2026 09:19:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61930606A321
+	for <linux-erofs@archiver.kernel.org>; Mon,  7 Dec 2026 10:11:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+SWB4Lc
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjc4K2m8yz2yDc;
-	Mon, 07 Dec 2026 20:19:29 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=156.147.23.51
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796635169;
-	cv=none; b=IlC5Q4V9U8KN52hFHmvm/1jmI8l3jl0VGb8VzrLH1kT6wLesIyslWAyS6yYwddot5hcwm/dq7QJvqCB4i+xa/d5b4IAlY6+uXCG4e+GZTXAosvO0nIUGQq+toRb5BRNoN2JU4BchVXa/irh0P/Waj67AhrBrDCMXCKHnN5DGi7L+bhld6LxhHgM0ryIA7GYaoWCbCRGlcB5lpRIf4OYcX+UCV6bsp6KIWKEc8QFHRndPp4yncRF7/pkc034Xcc+6DqHuOflKbtAb1nfYceNSa7gsqihEzt8f3CWfXx7ata0uggWK4svIZRm1Ch4w1bKoH+3kLpPNAzOhf80QtOA1WQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjdDh3Q7Jz2xNC;
+	Mon, 07 Dec 2026 21:11:48 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796638308;
+	cv=none; b=SDN8y+ZMGcSDVDnpfMPKl9J2xX9va1+1VfMtmvIZUSgaYk5vPuT3NBksVaN3LVxhJajlilocQqWQp2n6FbHlocrbKiYj7tlGxm2vgMkzn/zl0VqXarIiKb9aiEne70xQTMziVRbwTx2q3FjakeIxMbGr9JAL28EWLKXrAGU7/fqQNnKdhzx+l8nY4TIerOZadAKB1KQQlXPi2nqUaD0d+iXDyZHu6oRgid95sbk10Y1UgUkPeBsTtDYwQTHbIQJNPUjMpvDHhADwqeiAVZFyAO51cpOHcBwZXBv+lg5HHoBCM3l1IwrnYEeEkUeXeJumxIbJoChl5yRPvBQoOMPgwA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796635169; c=relaxed/relaxed;
-	bh=KU+cwPkjD9VVW4c38eHfkS4J8v+Dke7GaEx0i0dwk9w=;
-	h=From:To:Cc:Subject:Date:Message-Id:MIME-Version; b=kUszcW/T81du9h0zpU4JcYFc6Y5q0XGsRHNO/bsRWo5AgHoTeVwOwDNFdHUVjj88af4Bwsg/qXvqhNfRaiZaiFCu1G2pthrB/C93zLlTlx4klmFqbXijbG20wtUjzIjfsxCRywQxZVqWdpjxbLk+X6AOX5KyUUSeFGvk4KiT+JWjnCfNWzLIXMxKdSTSU6jlG3B7/N/HMz0EQqKeQimXkOMvltQlGDI5881V1zJyJyuvUSwNn0jOgdKvHSHlwmOyEfmiwxq0FT1MbC5qSSpw8vL0kuMACRp/a54Iroein8hgCAL4FcOLwbnRcixhW8eZJrZGhJGsKfLz6tRhRJvRLw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=lge.com; spf=pass (client-ip=156.147.23.51; helo=lgeamrelo11.lge.com; envelope-from=seula2.lee@lge.com; receiver=lists.ozlabs.org) smtp.mailfrom=lge.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=lge.com
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=lge.com (client-ip=156.147.23.51; helo=lgeamrelo11.lge.com; envelope-from=seula2.lee@lge.com; receiver=lists.ozlabs.org)
-Received: from lgeamrelo11.lge.com (lgeamrelo11.lge.com [156.147.23.51])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	t=1796638308; c=relaxed/relaxed;
+	bh=GI0qfV9Ld6HmLeEica6V3ADkzInI4K9/3Mwd1A5Q274=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=hk6OgsQ1YHrVz/EuPkAJytyMCN0Zsk9IoMK3q4/Iv/1dIl2s2TyQryAsTzlnlBLDTBZ81R+L/923F7Gp4DR/ss45YSYhO4fBfFQ4D5ThQb7XRd1Lab1xtly3w4YSJSyV/puL5I3+gURVTlwwFhtQiXTiEAR2X6+zUfHkPcLRLklEbKyNs8eyF1Dz+Jtdg4Tzq6B7icGXq1XJLKwgq+EDXwsXjYv9q9sIXVUKLCJH2Ok4h4N2IOhoAAIEHaQuzu10vhXkZHiR7t42AYWvGHRuC10XkkY/q2RAUtKA33rWWeIkUFeLaoyzvaS4t+wwHX8zTGlRuD1W6RED7nHPNAlmzQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+SWB4Lc; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+Authentication-Results: lists.ozlabs.org;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+SWB4Lc;
+	dkim-atps=neutral
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjc4J1hc3z2y7r
-	for <linux-erofs@lists.ozlabs.org>; Mon, 07 Dec 2026 20:19:27 +1100 (AEDT)
-Received: from unknown (HELO lgeamrelo04.lge.com) (156.147.1.127)
-	by 156.147.23.51 with ESMTP; 7 Dec 2026 18:19:23 +0900
-X-Original-SENDERIP: 156.147.1.127
-X-Original-MAILFROM: seula2.lee@lge.com
-Received: from unknown (HELO aotp..) (10.157.70.65)
-	by 156.147.1.127 with ESMTP; 7 Dec 2026 18:19:23 +0900
-X-Original-SENDERIP: 10.157.70.65
-X-Original-MAILFROM: seula2.lee@lge.com
-From: Seula Lee <seula2.lee@lge.com>
-To: linux-erofs@lists.ozlabs.org
-Cc: Gao Xiang <xiang@kernel.org>,
-	Seula Lee <seula2.lee@lge.com>
-Subject: [PATCH] erofs-utils: lib: fix incremental builds without `-z`
-Date: Mon,  7 Dec 2026 18:19:21 +0900
-Message-Id: <20261207091921.3056486-1-seula2.lee@lge.com>
-X-Mailer: git-send-email 2.34.1
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjdDg1JL0z2xGr
+	for <linux-erofs@lists.ozlabs.org>; Mon, 07 Dec 2026 21:11:47 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 935EB4397A;
+	Mon,  7 Dec 2026 10:11:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 787671F00936;
+	Mon,  7 Dec 2026 10:11:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796638304;
+	bh=GI0qfV9Ld6HmLeEica6V3ADkzInI4K9/3Mwd1A5Q274=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=V+SWB4LcodFi53b0zkERZq2k3bqMGoeT/X8DkbZIIXBN1jDHYM58tB7xtI1O6IRVY
+	 mayUWmdS5Ahagkr/Q0bdJVVxCABSxI8vgBY8FEfvojQ5qGb6TKLVMoT5TQWsz79CYu
+	 9Hd5NwDbEhjpU7LCqocSoQChwBEZlNEDDrApI9SiAcUAXPfzi+u22IKV1r6GYZx13w
+	 DCgb4lrga7iHcCd5lApNwyogKz0DQbmk6BpfapvYdNW3b4XDt9qWc0fM3ZUbL7nVYP
+	 RO46ask1FjkITw8SACQX/aRl1bYKWNvbBa9D5x3QVxHT4kTOUeTuR4dQM7cpbFI90a
+	 D4vH83WsBKvxw==
+Date: Mon, 7 Dec 2026 11:11:25 +0100
+From: Gao Xiang <xiang@kernel.org>
+To: Juhyung Park <qkrwngud825@gmail.com>,
+	Yann Collet <yann.collet.73@gmail.com>
+Cc: Michal Wilczynski <m.wilczynski@samsung.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>,
+	Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-doc@vger.kernel.org, llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	Sungguk <sungguk.na@samsung.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	linux-s390@vger.kernel.org,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Corbet <corbet@lwn.net>,
+	David Laight <david.laight.linux@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Yann Collet <yann.collet.73@gmail.com>,
+	Gao Xiang <xiang@kernel.org>,
+	"S. Biplab Raut" <Biplab.Raut@amd.com>, linux-block@vger.kernel.org,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Nick Terrell <terrelln@meta.com>, linux-parisc@vger.kernel.org,
+	linux-mips@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+	linux-crypto@vger.kernel.org, linux-alpha@vger.kernel.org,
+	linux-erofs@lists.ozlabs.org
+Subject: Re: [f2fs-dev] [PATCH v3 00/18] lib/lz4: stop forking upstream LZ4,
+ vendor it instead
+Message-ID: <axaGTVRNNjuguDOB@XiangdeMacBook-Pro.local>
+Mail-Followup-To: Juhyung Park <qkrwngud825@gmail.com>,
+	Yann Collet <yann.collet.73@gmail.com>,
+	Michal Wilczynski <m.wilczynski@samsung.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>,
+	Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-doc@vger.kernel.org, llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	Sungguk <sungguk.na@samsung.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	linux-s390@vger.kernel.org,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Corbet <corbet@lwn.net>,
+	David Laight <david.laight.linux@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>, Gao Xiang <xiang@kernel.org>,
+	"S. Biplab Raut" <Biplab.Raut@amd.com>, linux-block@vger.kernel.org,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Nick Terrell <terrelln@meta.com>, linux-parisc@vger.kernel.org,
+	linux-mips@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+	linux-crypto@vger.kernel.org, linux-alpha@vger.kernel.org,
+	linux-erofs@lists.ozlabs.org
+References: <CGME20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65@eucas1p2.samsung.com>
+ <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+ <9bb70578-26aa-4c94-a3a4-c4d4cbfa2d1c@gmail.com>
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -49,135 +147,44 @@ List-Subscribe: <mailto:linux-erofs+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <9bb70578-26aa-4c94-a3a4-c4d4cbfa2d1c@gmail.com>
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since commit bb9f75521465 ("erofs-utils: lib: migrate `c_compr_opts`"),
-`sbi->available_compr_algs` decides whether files are compressed, but
-on incremental builds it is loaded from the base image even if no
-compressor is set up for this run:
+Hi Juhyung,
 
-$ mkfs.erofs -zlz4 img.erofs dir1
-$ mkfs.erofs --incremental=data img.erofs dir2 # with a >4KiB file
-Segmentation fault (core dumped)
+On Mon, Dec 07, 2026 at 04:16:50PM +0900, Juhyung Park wrote:
+> FYI,
+> 
+> 1. The 'current' macro rename is merged upstream:
+> https://github.com/lz4/lz4/pull/2112
+> 
+> 2. Latest LZ4 tag causes EROFS decompression corruption.
+> I've been personally running latest LZ4 and encountered this recently while
+> working on Android.
+> 
+> This was fixed upstream via https://github.com/lz4/lz4/pull/2102
+> but not released as a tag yet.
+> 
+> Once other merge concerns are resolved, might wanna ask Yann to drop a
+> stable release. I'm sure he'll cooperate if it's for kernel merge.
 
-Check if compressors are set up for this run instead.
+Yes, thanks for catching this.
 
-Fixes: bb9f75521465 ("erofs-utils: lib: migrate `c_compr_opts`")
-Signed-off-by: Seula Lee <seula2.lee@lge.com>
----
-I hit this crash while testing incremental builds without `-z`.
-Before bb9f755, files written by such a build were stored
-uncompressed (verified with df0e3b7), so this patch restores that
-behavior.
----
- lib/compress.c          | 5 +++++
- lib/inode.c             | 4 ++--
- lib/liberofs_compress.h | 1 +
- lib/remotes/s3.c        | 3 ++-
- lib/tar.c               | 3 ++-
- 5 files changed, 12 insertions(+), 4 deletions(-)
+LZ4 v1.11.1 codebase is now broken, it should be fixed before
+this series lands into the kernel:
+  either this patchset merges the inplace LZ4 fix or
+  wait for another new LZ4 release tag.
 
-diff --git a/lib/compress.c b/lib/compress.c
-index fac15b5..5ffca6e 100644
---- a/lib/compress.c
-+++ b/lib/compress.c
-@@ -2476,6 +2476,11 @@ int z_erofs_compress_init(struct erofs_importer *im)
- 	return 0;
- }
- 
-+bool z_erofs_has_compressors(struct erofs_sb_info *sbi)
-+{
-+	return sbi->zmgr && sbi->zmgr->ccfg[0].enable;
-+}
-+
- int z_erofs_compress_exit(struct erofs_sb_info *sbi)
- {
- 	int i, ret;
-diff --git a/lib/inode.c b/lib/inode.c
-index 668dd57..8c5ae85 100644
---- a/lib/inode.c
-+++ b/lib/inode.c
-@@ -2091,7 +2091,7 @@ static int erofs_mkfs_begin_nondirectory(const struct erofs_mkfs_btctx *btctx,
- 			goto err_close;
- 
- 		if (inode->datasource != EROFS_INODE_DATA_SOURCE_REBUILD_BLOB &&
--		    inode->sbi->available_compr_algs &&
-+		    z_erofs_has_compressors(inode->sbi) &&
- 		    erofs_file_is_compressible(im, inode)) {
- 			ctx.ictx = erofs_prepare_compressed_file(im, inode);
- 			if (IS_ERR(ctx.ictx)) {
-@@ -2418,7 +2418,7 @@ struct erofs_inode *erofs_mkfs_build_special_from_fd(struct erofs_importer *im,
- 		return ERR_PTR(ret);
- 	}
- 
--	if (sbi->available_compr_algs &&
-+	if (z_erofs_has_compressors(sbi) &&
- 	    erofs_file_is_compressible(im, inode)) {
- 		ictx = erofs_prepare_compressed_file(im, inode);
- 		if (IS_ERR(ictx))
-diff --git a/lib/liberofs_compress.h b/lib/liberofs_compress.h
-index 43227a2..7a2b515 100644
---- a/lib/liberofs_compress.h
-+++ b/lib/liberofs_compress.h
-@@ -30,6 +30,7 @@ int erofs_write_compress_dir(struct erofs_inode *inode, struct erofs_vfile *vf);
- 
- int z_erofs_compress_init(struct erofs_importer *im);
- int z_erofs_compress_exit(struct erofs_sb_info *sbi);
-+bool z_erofs_has_compressors(struct erofs_sb_info *sbi);
- 
- int z_erofs_mt_global_exit(void);
- 
-diff --git a/lib/remotes/s3.c b/lib/remotes/s3.c
-index 882665e..dd7dacb 100644
---- a/lib/remotes/s3.c
-+++ b/lib/remotes/s3.c
-@@ -20,6 +20,7 @@
- #include "erofs/diskbuf.h"
- #include "erofs/importer.h"
- #include "../liberofs_cache.h"
-+#include "../liberofs_compress.h"
- #include "liberofs_rebuild.h"
- #include "liberofs_s3.h"
- #include "liberofs_base64.h"
-@@ -1071,7 +1072,7 @@ static int s3erofs_remote_getobject(struct erofs_importer *im,
- 		return -EIO;
- 
- 	resp.pos = 0;
--	if (!sbi->available_compr_algs && im->params->no_datainline) {
-+	if (!z_erofs_has_compressors(sbi) && im->params->no_datainline) {
- 		unsigned int device_id = im->params->ddev_id_def;
- 
- 		inode->datalayout = EROFS_INODE_FLAT_PLAIN;
-diff --git a/lib/tar.c b/lib/tar.c
-index 9fca2e9..857aa60 100644
---- a/lib/tar.c
-+++ b/lib/tar.c
-@@ -19,6 +19,7 @@
- #include "liberofs_base64.h"
- #include "liberofs_cache.h"
- #include "liberofs_chunk.h"
-+#include "liberofs_compress.h"
- #include "liberofs_gzran.h"
- #include "liberofs_rebuild.h"
- #include "liberofs_sha256.h"
-@@ -1220,7 +1221,7 @@ new_inode:
- 								 inode->i_size))
- 					ret = -EIO;
- 			} else if (tar->try_no_reorder &&
--				   !sbi->available_compr_algs &&
-+				   !z_erofs_has_compressors(sbi) &&
- 				   params->no_datainline) {
- 				ret = tarerofs_write_uncompressed_file(inode, tar);
- 			} else {
+Thanks,
+Gao Xiang
 
-base-commit: 4bb0b90767f36fbc826a786214ba018bc14d35ae
--- 
-2.43.0
-
+> 
+> Thanks,
 
