@@ -1,86 +1,141 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1930606A32F
-	for <linux-erofs@archiver.kernel.org>; Tue,  8 Dec 2026 06:39:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A6A1606A31D
+	for <linux-erofs@archiver.kernel.org>; Tue,  8 Dec 2026 07:44:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jmhDIurt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QI23y3oH
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jk8Sy4FKNz2y2B;
-	Tue, 08 Dec 2026 17:39:14 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::32f"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796711954;
-	cv=none; b=WOwh6nX01ERtnSf6Xb9scSHm85oXdGyMpX9ppZP6qhLRXg35MMsQtz3+0fsgyD66R1awBhZ80H6MP/73ESf2R3LviuYnPtuD+MxKmMzwk8XVpwsWPvRgDx/Jl+1MnDAccAprP1JAUd+W7s+DYtDd5cIG2fCZYj+R2K1YjZmXsdBt1Uyxmnj7W/A1P/Nq7VFRVB+zNEIGtQ04mkBGEXJHrDz3v/Pwtfs4EVzgmFvPzQPqpkXrZtCb/+OR77aHIb95/JEthG7VNoEtowgn49qvApV/Vchj7yj+p9vHhAnvVlzAByaysZeYuWE0xYpc05jHMsH3RauNMGJgSXGb2osYOg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jk9vy19Mkz2y2B;
+	Tue, 08 Dec 2026 18:44:14 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796715854;
+	cv=none; b=J1/sUNiGk3avFH1Uit39xMbmjmJMgWpJDmTgEGvb4/0/IFYzH21S/FE9goU89SLxSOiNPtqY8GuVlANfx47+iAMiudT1/3iULhrkfszYrKVTpnuEy8Fn3bs7CLD1pUWKYLVrOf9TXWFo6iMxSLtTA62QZ8poSZmrGqISkolmP11boCx6rqvXl2iyAryVgkh766B0Y7pZxHn0DP1vXXDX8AoJDJwEwXG8+RHNw9OWjIzTaQLZY5UZTwFhvtIlXVM0xt29ncIPREbbKBxxfsVWXdiaHeHQFQCZCrVBV3n42MxYxJSjXbp2yptmNlG2X98xNd4dhhSdD8cYkRlgeX18gg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796711954; c=relaxed/relaxed;
-	bh=eSBt55Og8ooFbAyZRO9EuDv6tr0ilVB7rzeaQWAO42U=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=RzQYGhoUVP9cPZoW6tDxlLH2e0rOolihTzX/GJzqO2TXoPRZUK/6hCERfRXlrbl15YSmj5DxAhBTdpZUYvnQFink9ZpL2NnN1kZQ/ULv9sZeDYQs/HDQ9WmBsXxqJzHKbWgmynmScnsAk1km462+Qd9HcTw/93IukKTisHek3ggMOU/62Q3rk647m7p3qXrNLfvSQrmFMVrJ1NvFdIh+c8f4gQfh/GX9ZSpZVvod5+cVCuCAJ+YxQ/jg9yH3ty/1FJhmn6M+kSVuk2FefzLodwQrbJsnL8cupDGfSZ67isXv75dRav5aN3KOuQYGxCkGyWGxaslOzpFBIjGNvvYSRA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jmhDIurt; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::32f; helo=mail-wm1-x32f.google.com; envelope-from=mike.malyshev@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1796715854; c=relaxed/relaxed;
+	bh=Fds9q1AT2I/k+dwvpoM24++exz356B2+RYGgsXA5EvE=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=RnXu/5EOEX4ho62paJLDx9iR+o0guKAQRYB9CXrtS5iBx1fxvw090S5fxnwkiqXmh59dBaJ13KerQAbmuGkujbAAip/MC+uAc+6N6iryU+6LGg/jJ94hy2XE/zxngDGhemwow281/TI2QqKm6vGcer4UdSKPiHtJ1rdFnuRAsyZY4q96+R+PFzvlSoHnpSYCATnT/LsksrrO9nq7vu+0Wk91CZZVgViL1T/ccqCQpxQSLT7rpqwQqN1dqS9sV0uDGWo90uAQwLuek4C0IMAaCX1/BMu5x03666LNSqCXfzwg5SpaR+WIK3IRDty/yaQMkzRUMC/KBUmZ6imipSG2lg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QI23y3oH; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jmhDIurt;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QI23y3oH;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::32f; helo=mail-wm1-x32f.google.com; envelope-from=mike.malyshev@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-wm1-x32f.google.com (mail-wm1-x32f.google.com [IPv6:2a00:1450:4864:20::32f])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jk8Sx29qBz2xqv
-	for <linux-erofs@lists.ozlabs.org>; Tue, 08 Dec 2026 17:39:12 +1100 (AEDT)
-Received: by mail-wm1-x32f.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so30088355e9.3
-        for <linux-erofs@lists.ozlabs.org>; Mon, 07 Dec 2026 22:39:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796711949; x=1797316749; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eSBt55Og8ooFbAyZRO9EuDv6tr0ilVB7rzeaQWAO42U=;
-        b=jmhDIurt1y0JHgokVRGp8ZmqdMhGJVU1g/cyasoKwVSJeecBi8Gus8de+f0U8uVdaR
-         HZdLWtd09uM1PHBFPbFbWUEz7AnW1Q7BymgN7MV0tc2IerwZDGcXg8NIQaS0lVh/Wkvf
-         nvbR6uvRg4XmIFo0nNQcRt+rVqL+B8S5tMVjt6vIP7RuBee/D4ksOFGO2Ijsff1Vw3Vx
-         5yReBNlXdduIf2t7ilCF881U8+Mjt+vbNNsUoS830mU8zBILhQShUWwPxPC99+wYYPtA
-         T318EbJritXHBjs7lBPyNZXq5mwwGEqAOdKd29MjpkJVZd9vXDBwhSv7yAmMz0zUVcqf
-         ldRg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796711949; x=1797316749;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eSBt55Og8ooFbAyZRO9EuDv6tr0ilVB7rzeaQWAO42U=;
-        b=wrNYDyillbfVuaUsngE3s6O8WR/eR4mhCtHS6NwNR7ZY3KU7Edoe62RjfDlxBMHIsz
-         W1THaFjtGS64J5rnJ8Kjc9r4W9XJSlf3WPDAopDS7y2HZPg956gTun8wNRF4sAJ58XFB
-         tmd9YBixLMxvsA2R0TD5Bo2r6FpT0K/SlnhtOixquo15g7RwoppAIr2qDsjBpGbRJw1F
-         6/P8lkmoNzxRYowl80MSFtPL6Hs21dx8mduP7gpOLnDhI7711maUvj2IHxkf40QBGZ4W
-         QIYcUidARGl4tAB4tKJjQ5j1ZDJJ7i8nprY4jdh12rlbItJ7Pr8OxlFISXj60cYuWlPy
-         2UTA==
-X-Gm-Message-State: APuU4Z8W0NaVnqExj4ZKqbo4UV8rwNor2q6tZh44Vz6zuQlIlCPx/MUD
-	mT6DW8UqoOXWFZBO2YgCZl5MPamTbZlJ09NjQoxpnsHmrFjFAvu1YyPkrqUv+A==
-X-Gm-Gg: AZFdTZd3VHIB2Md7CpA7OGzdJ0qHOR2yKOb6izLbbFJHllo8HWREMH6j5J5WhYW2Kvz
-	Tzk41NrMro6uvpXhEEVMpM3hSIqV6mC2sRfOfhATzivZvt6BKJAh+EDvn9fxrLmby3ZDIxDACqp
-	+Md02qz7/qe3cqsUVJ+r/mCJHBLclyDeVVPadm6DaHMQJSScK/nwqGH6xLHsi+HbRY9wkhSJ4fA
-	WBTVZ5Ymv5razfnz4rdxHbiWkkuculUPk7AADi4w8Q0BDlbo+z2UiGyupQMn6pbDU3bD3IzKkro
-	rj1qopxx6gOV5xmLjNCGh016wM1CjCYsFyP2FJHL9XB92y+BHrS+zOBMA6iO8DfSfMM9kLHhXDs
-	NmQIDNjoSpPbmouGi5fq+6cm00dYlK4/bXXL0vQmbCK/VxZPpEZmKNNXUhr9iO4+J8P/En+brHW
-	X4lgdxqyTOkYF/PLtp0gjMdUw9UcARYUBgi9Sq41O8lyC6fNSnH6hJbgkOFeFWFlz2qJP4GCt1V
-	kQHRKbeDvWAIbXOytkpnxrtxZCoE6NuzTYSy2KKmm1g+ppPzZXakZXlKb09vhVgYhGCi9WifxRm
-	alPe81pdmaG3FaSSszmVah1qQIhSUFwOF6xmrIJPoyL9Cil8b/u+A+MZOSCYCrmeukG34g==
-X-Received: by 2002:a05:600c:1153:b0:4bb:6991:2330 with SMTP id 5b1f17b1804b1-4bbeb8d50c8mr181321935e9.22.1796711949138;
-        Mon, 07 Dec 2026 22:39:09 -0800 (PST)
-Received: from build-server.. ([62.96.37.222])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06bff5cesm46993425e9.14.2026.12.07.22.39.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 22:39:08 -0800 (PST)
-From: Mikhail Malyshev <mike.malyshev@gmail.com>
-To: Gao Xiang <xiang@kernel.org>
-Cc: linux-erofs@lists.ozlabs.org
-Subject: Re: [PATCH 3/5] erofs-utils: lib: tar: fix xz decoding of short reads
-Date: Tue,  8 Dec 2026 06:39:07 +0000
-Message-ID: <20261208063907.335153-1-mike.malyshev@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <axXGRsdAd3wJGYMg@XiangdeMacBook-Pro.local>
-References: <20261204083207.1068016-1-mike.malyshev@gmail.com> <20261204083207.1068016-4-mike.malyshev@gmail.com> <axXGRsdAd3wJGYMg@XiangdeMacBook-Pro.local>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jk9vw6CZRz2xqv
+	for <linux-erofs@lists.ozlabs.org>; Tue, 08 Dec 2026 18:44:12 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 9797E41622;
+	Tue,  8 Dec 2026 07:44:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CE021F00A04;
+	Tue,  8 Dec 2026 07:43:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796715849;
+	bh=Fds9q1AT2I/k+dwvpoM24++exz356B2+RYGgsXA5EvE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QI23y3oH65n4cgUfXE/Swu419Fi2nQTExYS/HGv5UJlx8s/qXxra4Zd4FnPu6biFD
+	 anB9+OTIQ2jT2L+baGH1Rt0uvEVr3gA06Pnsja49ieUJdfdmHsxkZ4jWb1pDkt+qdC
+	 DJ5UvwTaW2UTzxBTTQT4czvIiygRfY1zso+Az2PD7/K56Q7FIOs2RDhFDNWDwlnhcz
+	 ko0kyRNpHOHSFJw2qL0RLpDsyFuI72jzt6PeTjfYxi0zfQGQwpnP9bAOrsJamwhAJX
+	 eYoR07VAJbdcUwB5OkGg4KhlaOMtstwyfI/ti/rVp1pF7i8Tpr89oV+opUA7EeE6Ev
+	 bgfRSwAHHbyNg==
+Date: Tue, 8 Dec 2026 08:43:49 +0100
+From: Gao Xiang <xiang@kernel.org>
+To: Michal Wilczynski <m.wilczynski@samsung.com>
+Cc: Juhyung Park <qkrwngud825@gmail.com>,
+	Yann Collet <yann.collet.73@gmail.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>,
+	Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-doc@vger.kernel.org, llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	Sungguk <sungguk.na@samsung.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	linux-s390@vger.kernel.org,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Corbet <corbet@lwn.net>,
+	David Laight <david.laight.linux@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>, Gao Xiang <xiang@kernel.org>,
+	"S. Biplab Raut" <Biplab.Raut@amd.com>, linux-block@vger.kernel.org,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Nick Terrell <terrelln@meta.com>, linux-parisc@vger.kernel.org,
+	linux-mips@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+	linux-crypto@vger.kernel.org, linux-alpha@vger.kernel.org,
+	linux-erofs@lists.ozlabs.org
+Subject: Re: [f2fs-dev] [PATCH v3 00/18] lib/lz4: stop forking upstream LZ4,
+ vendor it instead
+Message-ID: <axe1NAT1WHz_c6xT@XiangdeMacBook-Pro.local>
+Mail-Followup-To: Michal Wilczynski <m.wilczynski@samsung.com>,
+	Juhyung Park <qkrwngud825@gmail.com>,
+	Yann Collet <yann.collet.73@gmail.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>,
+	Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-doc@vger.kernel.org, llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	Sungguk <sungguk.na@samsung.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	linux-s390@vger.kernel.org,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Corbet <corbet@lwn.net>,
+	David Laight <david.laight.linux@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>, Gao Xiang <xiang@kernel.org>,
+	"S. Biplab Raut" <Biplab.Raut@amd.com>, linux-block@vger.kernel.org,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Nick Terrell <terrelln@meta.com>, linux-parisc@vger.kernel.org,
+	linux-mips@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+	linux-crypto@vger.kernel.org, linux-alpha@vger.kernel.org,
+	linux-erofs@lists.ozlabs.org
+References: <CGME20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65@eucas1p2.samsung.com>
+ <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+ <9bb70578-26aa-4c94-a3a4-c4d4cbfa2d1c@gmail.com>
+ <axaGTVRNNjuguDOB@XiangdeMacBook-Pro.local>
+ <93b6c492-cfa7-49dc-8ae8-8053945c5ef6@samsung.com>
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -92,46 +147,81 @@ List-Subscribe: <mailto:linux-erofs+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <93b6c492-cfa7-49dc-8ae8-8053945c5ef6@samsung.com>
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Gao,
+Hi Michal,
 
-On Sun, Dec 06, 2026 at 09:32:06PM +0100, Gao Xiang wrote:
-> <quote>
-> The short-read fix makes sense, but filling the entire output buffer can
-> block even after enough data has been decoded for the caller.
-> I tested a complete small .tar.xz sent through a pipe while keeping the
-> write end open. Before this patch, mkfs.erofs finishes successfully.
-> With this patch, it waits until the writer closes the pipe because the
-> decoded archive is smaller than the 32 KiB buffer.
-> Could the loop stop once the buffered output satisfies bytes, while
-> still retrying when lzma_code() produces too little output? I tried
-> that locally, and both the large xz archive and one-byte-at-a-time input
-> cases still passed.
-> </quote>
+On Mon, Dec 07, 2026 at 07:44:55PM +0100, Michal Wilczynski wrote:
+> 
+> 
+> On 12/7/26 11:11, Gao Xiang wrote:
+> > Hi Juhyung,
+> > 
+> > On Mon, Dec 07, 2026 at 04:16:50PM +0900, Juhyung Park wrote:
+> >> FYI,
+> >>
+> >> 1. The 'current' macro rename is merged upstream:
+> >> https://protect2.fireeye.com/v1/url?k=ba6d4c94-dbe659a2-ba6cc7db-74fe485cbff1-25b24f9b970be76c&q=1&e=1e6219f8-122b-43e0-a048-653d4057cb89&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2112
+> >>
+> >> 2. Latest LZ4 tag causes EROFS decompression corruption.
+> >> I've been personally running latest LZ4 and encountered this recently while
+> >> working on Android.
+> >>
+> >> This was fixed upstream via https://protect2.fireeye.com/v1/url?k=412bb13f-20a0a409-412a3a70-74fe485cbff1-d3e4a4bb5a70934d&q=1&e=1e6219f8-122b-43e0-a048-653d4057cb89&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2102
+> >> but not released as a tag yet.
+> >>
+> >> Once other merge concerns are resolved, might wanna ask Yann to drop a
+> >> stable release. I'm sure he'll cooperate if it's for kernel merge.
+> > 
+> > Yes, thanks for catching this.
+> > 
+> > LZ4 v1.11.1 codebase is now broken, it should be fixed before
+> > this series lands into the kernel:
+> >   either this patchset merges the inplace LZ4 fix or
+> >   wait for another new LZ4 release tag.
+> > 
+> > Thanks,
+> > Gao Xiang
+> > 
+> >>
+> >> Thanks,
+> > 
+> 
+> Hi Gao, Juhyung,                                                                                                                                                                                                               
+> Thanks for looking. v3 already carries that fix as patch 11 sets
+> LZ4_DECOMPRESS_INPLACE_MARGIN() to upstream's new + 65 lz4 PR #2104.
+> 
+> Agreed it is cleaner to take it from upstream though. #2104, #2112 and
+> #2230 are all merged, so v4 will pick those upstream commits and drop
+> the override. I've also asked Yann for a release with them in previously
+> closed #2230 PR thread [1].
 
-Thanks, that is right.  I reproduced it with a 3 KiB .tar.xz and a
-writer that keeps the pipe open for a few seconds after it: dev
-finishes at once, and with this patch mkfs.erofs waits until the writer
-closes the pipe.
+Thanks, but that is not a blocker for this series.
 
-In v2 the loop stops once the buffer holds the bytes asked for, or at
-the end of the stream, and decodes again while lzma_code() gives too
-little, so short reads and one-byte-at-a-time input keep working.
+> 
+> Gao, could you have a look at patch 11?
+> 
+> [1] - https://github.com/lz4/lz4/pull/2230#issuecomment-7492288313
 
-A plain tar and --ungzip have the same problem on dev already, since
-erofs_io_read() and gzread() also fill the whole buffer before
-returning.  v2 fixes them the same way.
+Thanks for the explanation, yeah, I checked it,
+that is fine.
 
-I'll wait for comments on the rest of the series and then send v2 of
-the whole series.
+It looks okay to me now.
 
 Thanks,
-Mikhail
+Gao Xiang
+
+> 
+> Best regards,
+> -- 
+> Michal Wilczynski <m.wilczynski@samsung.com>
+> 
 
