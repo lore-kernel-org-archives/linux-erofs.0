@@ -1,92 +1,84 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69FA1606A32F
-	for <linux-erofs@archiver.kernel.org>; Thu, 10 Dec 2026 15:55:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C721606A31A
+	for <linux-erofs@archiver.kernel.org>; Thu, 10 Dec 2026 16:39:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w5OthDez
+	dkim=pass (2048-bit key) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=ySaYJ8B9
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jlcjb0wJyz30hC;
-	Fri, 11 Dec 2026 02:55:15 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2607:f8b0:4864:20::329" arc.chain=google.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796918115;
-	cv=pass; b=IuwG5h63vu7CxWYPVeiHM9sbV1EcLM+Rckie5XA9MmuXzgShBgRhN1SgnMrUEr1ZhB/Ylgs2BdT/QGCXKuwR6M7RdZMHC0tC9q2cYpY6d1TzJuWfWyZag47RI15tTdxJ5eJnvYOLAKx5G9yADS+aPUIzsIjPPufmiz1SN24owrj84qrcsKISBqIwVDlr3853RZfqzbWhIMM78WP2bT/6Q1ZYrebj6s/StyJkmAaE6OquQNL1YzQnCILJiQrfVzNIuurelcV0ebX88tSHS1We893lQK9KtCZf3ul0JvIkuKWjpEwzxlAgg7wyDizQAq7uFFhCW4SzOibMHPtiLp/FpQ==
-ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796918115; c=relaxed/relaxed;
-	bh=J0c/QD/XV+jQZ0lRP7DX+1EH1e0CZLUTl1Zhpu1vWs0=;
-	h=MIME-Version:From:Date:Message-ID:Subject:To:Content-Type; b=C/ryVHCfrgJ+e7VDMmsFCkja0oUa3l5YG36sZsDxl9uh/ax9DC1GgyxA+A88EMSJm33W7X/BMWiz2jqYOJN9vmH8cAR42+nVfCKQhj9RAR2heR4OlSBwT9x/472Qfv/DZcjZhVLtB7xkeZB/1lAPTVwosBhiuCNwEwFSjiiTKyAo0ds0KwIf9575ctYO7uUfcsCUEguAHdm80In9y+uscvVjzorhoxQx/YpvmRVd94fWRKYQNBiX14nzcx1RuIHUAJpL7EW2oyw3Dpcfej8G0Unj67kYCi2ETnyvWPN3nZic1e68OI9EaI5aqP1G5qVmchWM+U2CczZZvdYeN69CnQ==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w5OthDez; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::329; helo=mail-ot1-x329.google.com; envelope-from=seikhimran1010@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jldhF57CGz30hg;
+	Fri, 11 Dec 2026 03:39:09 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::534"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796920749;
+	cv=none; b=QrSkFYRGA2HRFkFCCXjJUmp7T+SxICLShIQJTBhCs9DN+kKZMsfrPBErblWSgh9F65pF1PCykgsknMLWZa9pA1ld59UN+vGIR5rRWvTr8su6C2iK1HvvlDVafoESBddbDSBMTPbs3UdE9Q2TDoSdQ7/f2gLfLOnnIV2kMtxvd0geZmULryp30gBCv42ZjK0ePQOZw7uXUzX9jfbsLqLh2YU9zvtRUS97gz+CJIw2qROqwOvObyflS28ph+YkZCYpgXKezgC6IC02+s2v3cfGWPSPwQhwomN+sOA8vY9iYDLip8mxWQIw1korf3LX3umohXGTHMffj1npYE6L3pEW7A==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1796920749; c=relaxed/relaxed;
+	bh=m0oebr1rpsOSK4aNYjM8LIkzkq2uAaZer6maUD4haNk=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=kD+9FgL/qxrY/yX+wq+DwBrANLi48maRJVfpHXDFKPz/eC/RzqOlbP9+++uzhYa/iIkqFNraepI9zGfDvUXtSspSzSGycbvSo1h+9j/g6abpP+kHcgYBkWiArfIBihSo6ji1fGtclrapXiHq6fRUG2Qxb0MRZN9kXmn8QoTAiVAb4bR+WlId3kD+SQXHc5WXgIGovg8rJAXXdOcXsRVYDnDip/KYf5DolWCCAfFNzma+eiRro3BjZx6ENumtIIE4/83PnM+y97ruYqGJInGDz3U2bEM+iI5lli5uOuL+WBKls/kv8/Q0wY9Ew5LmKuUt91W841VPiJcmBGxmRDVRtA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=docker.com; dkim=pass (2048-bit key; unprotected) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=ySaYJ8B9; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::534; helo=mail-pg1-x534.google.com; envelope-from=xiang.gao@docker.com; receiver=lists.ozlabs.org) smtp.mailfrom=docker.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=docker.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w5OthDez;
+	dkim=pass (2048-bit key; unprotected) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=ySaYJ8B9;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::329; helo=mail-ot1-x329.google.com; envelope-from=seikhimran1010@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-ot1-x329.google.com (mail-ot1-x329.google.com [IPv6:2607:f8b0:4864:20::329])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=docker.com (client-ip=2607:f8b0:4864:20::534; helo=mail-pg1-x534.google.com; envelope-from=xiang.gao@docker.com; receiver=lists.ozlabs.org)
+Received: from mail-pg1-x534.google.com (mail-pg1-x534.google.com [IPv6:2607:f8b0:4864:20::534])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlcjZ12Fpz30Yb
-	for <linux-erofs@lists.ozlabs.org>; Fri, 11 Dec 2026 02:55:13 +1100 (AEDT)
-Received: by mail-ot1-x329.google.com with SMTP id 46e09a7af769-8629fc8ad64so9954a34.1
-        for <linux-erofs@lists.ozlabs.org>; Thu, 10 Dec 2026 07:55:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796918110; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mNB6DzIWu2ZriVE8/zphr/8f8/8yGZens/dZLXhWaVhCOSWabn/5+uYjnLcWv2VUMO
-         85+3264vpGP189iYUc18EqvB5hahEbSj/4eYAyDbjRAjIkEi6jCYEeNT9xGKcD72CtaB
-         DUMAycA0f4k6Vengjn0zQUOqfk6IORbsV6G/hjD/3WvuSrijUWjVHnPVgVcstSEVvnMp
-         vzBXpCJun+RCSGjn263lnlWTyBRd5MuXgfONnbzk6P4FWzRrWDMcz6hkJeRX3TicTYNj
-         jbu0Mi+YRhH73GMT8FIiEkgMvkLvzFfniKyzJvfQrdSlJu5376XkbU+5VURrWlbmKA1j
-         h+ZA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=J0c/QD/XV+jQZ0lRP7DX+1EH1e0CZLUTl1Zhpu1vWs0=;
-        fh=wOhGMmq2KH+KOElLlPuS8ws9o9ArjDb4wH58JVHh4Vg=;
-        b=qUCGshrS+GuzODT//z9U5turb4QLoDdByhxmErADQvG41COhfu53r+JuqaW0MGHijN
-         iDssvP/gr4oeDjqFoVljR4daUCSDSGqWzTPra9uMJn6/IB1DZD6Gb3DNNh1LwD/PyDDk
-         NWP/hO73o8xkLm/Ij2qT+YNjVKEY6hwtpvZseWLqIoiiddp+bPYbUFBwWm31uG8cXOTl
-         4Op+leuv+NQy5Tv51OYa/FEA5cbUKq7sbXiveTkNEl9bSmCzYdkAshL/YdCqAOrX2egn
-         IdH6dkQ6bisay5INlfeN/h9qMmLqDl2ibe/a6bnEiqR9G4UoASQ0htqkX3Ma6Jy0nOZu
-         +oDw==;
-        darn=lists.ozlabs.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jldhD3HqHz30Wh
+	for <linux-erofs@lists.ozlabs.org>; Fri, 11 Dec 2026 03:39:07 +1100 (AEDT)
+Received: by mail-pg1-x534.google.com with SMTP id 41be03b00d2f7-ce13249fff8so639261a12.0
+        for <linux-erofs@lists.ozlabs.org>; Thu, 10 Dec 2026 08:39:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796918110; x=1797522910; darn=lists.ozlabs.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=J0c/QD/XV+jQZ0lRP7DX+1EH1e0CZLUTl1Zhpu1vWs0=;
-        b=w5OthDezgZmLvJD2pOfzR6NQUELhTmFUZ6xzxclV5G7IAhGaXeBSzoSORKdCIj/VbZ
-         aqKqgUjdeVm/S++kPRLafSFTqwHYiZTB5z7mFBrBdB/aGjOKiq0m6SbUgeVwrcgG8wMS
-         xxlRiayDM1SoNwmKiCd28X8hxOR5dno5EBY4C1qnEfKRcEG1TyIyP4W4oGeW+vL1JiJt
-         KNEyUGz5s9q/jF/BMTvZWcHyfWSqbdS78i0muqxY7VXiBEQb14kALcj/OXr7TnrgG8t/
-         4Egfi+tHxoX6OSoYk22LLZ1JrKcAwJvMWBQpVisWWxsZ8la39Fv0d82aC6q/5S0ifqDZ
-         Ojgw==
+        d=docker.com; s=google; t=1796920744; x=1797525544; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=m0oebr1rpsOSK4aNYjM8LIkzkq2uAaZer6maUD4haNk=;
+        b=ySaYJ8B9vtSAdG1I6Rda9SQwqAASiREWfQjDsQkqC5wGDTsEx5jEYWck/HS/a79p6B
+         izKTW8Gjpj/2GcZvifgEr3WCWVqp3AI0HQ6avLFVltwbEhjKBDO3zsgYL1Y1IWxJNEv9
+         WMtIqCXQiAJCe2JEWPuWruJqVEEvKbwCzXE+xZ18pPG7t06l4ugk1AZJbhuRi15GUhDq
+         /xxMbjPbyvG2HaUN/mEERatRBy8UgNY+VlHKqlFCw9IWkA3DUr9EZ8lkiOH/6UrdBhzK
+         qr8es75A9fS7CTDZBWpw7oy/iL8IAKqmufED1YAZUVvLaq+gcF4hfXqeO7B6YTnBR+rC
+         9NXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796918110; x=1797522910;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J0c/QD/XV+jQZ0lRP7DX+1EH1e0CZLUTl1Zhpu1vWs0=;
-        b=O0vSSglRKc3xWumYNSr2+SHj8eFDijpVL7UeY6RSU1jz6ZIp6ht5kmSGSvEhOKj2GB
-         xw6Zd3zsBONAfHDfvgsO5YQBoe1GiGhwnNen9zvizBZhET+3ReCCHTQV66e8RNEtXl/U
-         US8E7EpGx+Oycyc5ZYmGANmwMDrvax72/BdAggAiC4LkEuChjk7O5fHJaIFxyluh8mcR
-         kU+pMxit2NvRfnnAmhiSZpF9HAwY0nfi9nflOnmwZV+lr5U1OjhnaH+l7YrsM+Vv/MIw
-         XDP1I02w42e38LBWV/eAt43bRUZwC/xF8FCRV/f4gjSZwRPOORw+4UZlB18mLg9X0vnd
-         sQnQ==
-X-Gm-Message-State: APuU4Z+TX9ypqi1LvI7PG7L9VNgkTPdjquYS6LCw49Vyrlt7u55HuqFM
-	mparWQiOli9AamoLQW42INzPhroMX+pvb3+gdGkpi0B8mDCbD3cqnzpMMXdvsROS2CxNKlWZOm7
-	YBMwg6KWWd52YXnYdoyPNb7hrgYeo82vhaQ==
-X-Gm-Gg: AZFdTZdughEA0XBuzXhG3TkikR3L0K8HkXaAvcnyFIdtloBi3BLmnpHf3OBe0+YmH6K
-	dqrlv3VRjucAMjBzXWDs02WKBvc40J6Vw87Sb3YgELFHxpIz6h2fyDmw7S7W+1ZnGSXeSFU0U5f
-	2/hLA3r+FLHJyl1p8YQg3tzoT5V50hIPeCvAykEt/DhhGG7XZFvnhffIqxref4P4bWJwnBkKvun
-	ukZ10Rvv3TMYzJHxXpoUP5pQtMLBd1JpgSrfIREk4BTeGmx8zTOu/Fo33SfTNSoV1NmaLmO+3ui
-	+xmmBdY1C1qER/cQrp9q2DpFj90LzQPDlamvU03wYsz0EM3e88AEUf9Z2GT27jUW8LKviEpJaYz
-	f2iPKK2XxgsM4Y2NPQ0Y/HKge5xUMSvWC+gg=
-X-Received: by 2002:a05:6830:45a3:b0:864:4a26:34a with SMTP id
- 46e09a7af769-8644a2605d9mr2767208a34.31.1796918110348; Thu, 10 Dec 2026
- 07:55:10 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Thu, 10 Dec 2026 09:55:09 -0600
+        d=1e100.net; s=20260707; t=1796920744; x=1797525544;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=m0oebr1rpsOSK4aNYjM8LIkzkq2uAaZer6maUD4haNk=;
+        b=CXtEDrf4XUFEa3OqMRElz6+TpKVqTlFDjkNalSdlknspZNr0DYYiON7mXDcLmNBCY3
+         Fd9meBcKaoYtIE7eDjNOJUMK+8nT1xAmb1gpmtgy5SSqPZ+M3csrQgVBFvelqwiOMbed
+         UpxHojZ1w3WQIY5V0q79EO73WdAgldRPfTbWmD1SegcGHzUb3l6/1UJ8JUGSzQKp2T2L
+         FECgyJtS+Rq2fXxwp7DHOLVOZr/qbZX4uZaqIKfModVE5++9rnwg1joZyikrj3pwAZLS
+         1chXsxqITRGyatS4Cuiwv2zY3HOQovZUpBi1FPR3+kfVcGxhPphB6vwGlBIQOLsDqS8z
+         5pkg==
+X-Gm-Message-State: APuU4Z/NGOVR8oxPPKMg3UIRNmIzZW7jYO+6iyvRZXY6Un7aDJ97C647
+	OuR/s8GhuW9C9B37TLLMFnzjDqH8ufAcbsfhoeTSlLJuysXgvNIviLlPL5UM4FX9cTfFfkjUi/p
+	8AfT7NmY=
+X-Gm-Gg: AZFdTZcNgItKXTS9YjOaqJ+7Q+ATFdgFpCmGJfctbW+CLf9uvfrICVqasZ+vwdTgbL/
+	y0dgXRI4Ktw2U0q3t6Fg2831W+GHcbmGBJ/YqvoJgyDYwZ1Weojdm1cWxD1hFWRulDAXP5W72US
+	S/8hiBDL+GYYIHpPmAzxaRe/O8GkkEdRZ7u9VeNSUwzHzCMthsnjjC+/dNyR/K4AopzZXVK42OQ
+	nngvsp8c4usnPq/E/W6zl+/I83ks4HfZPmWRIgdhnISn3KpHBRLROl61spk121sfYpnOWf12N/R
+	AcoQp4r+yJWhq4afdzsxa63haQkI9FJ9Xywa52K7/DznBgQ9660YBO8tfc5lJz9fIhHXSrIH/sR
+	bbHkAiBIcX9G2XpUbM4vSiAHNqq4t4/E98Kb0TdxCHOwix3/U62aElLO6nMgHIfOTIT2w300hJ5
+	vdzeUH68PSXorYGJTCGuyuTErbLMkDoCyFhdKHcOo9zPtVSdPImPDaICFUHn4kgKR62Jvz0oE86
+	Q3JEjFNUuYvTuMXHmn477AtoEa4BiWKVVaTpXaiNHhkZhWzSIQgPZwy/4uyajkNHxQ46R338xr1
+	NLxprx7F4ct70WkgHu20pdqu6x72v7Sl0U3EpQ==
+X-Received: by 2002:a05:6a21:e08a:b0:3f9:563:a646 with SMTP id adf61e73a8af0-41dace8ce0cmr2864609637.2.1796920744251;
+        Thu, 10 Dec 2026 08:39:04 -0800 (PST)
+Received: from F7R9GP321C ([65.152.133.111])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17475cfd8sm3903650a12.29.2026.12.10.08.39.03
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 10 Dec 2026 08:39:03 -0800 (PST)
+From: Gao Xiang <xiang.gao@docker.com>
+To: linux-erofs@lists.ozlabs.org
+Cc: LKML <linux-kernel@vger.kernel.org>,
+	Gao Xiang <xiang.gao@docker.com>
+Subject: [PATCH 1/2] erofs: open extra devices when parsing mount options
+Date: Thu, 10 Dec 2026 08:38:57 -0800
+Message-ID: <20261210163858.67419-1-xiang.gao@docker.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -98,69 +90,184 @@ List-Subscribe: <mailto:linux-erofs+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Seikh Imran <seikhimran1010@gmail.com>
-Date: Thu, 10 Dec 2026 09:55:09 -0600
-X-Gm-Features: Aa3M54rrBpExOU5xVRFHdOau5TJWHql1EKWGZP-LtwGP14xuc90pulasfIZTrkQ
-Message-ID: <CAK_UmHSgR7sSm4P_9s7RMS+maKWbi7emfSsh4h4m3iefA3dAnw@mail.gmail.com>
-Subject: Question about submitting erofs-utils Issue #38 patch
-To: linux-erofs@lists.ozlabs.org
-Content-Type: multipart/alternative; boundary="000000000000a86d990662499943"
-X-Spam-Status: No, score=0.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---000000000000a86d990662499943
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Open device= paths in erofs_fc_parse_param() and keep the files directly
+in erofs_device_info. This removes dif->path and avoids retaining
+pathnames for the lifetime of the mount.
 
-Hello EROFS maintainers,
+For block-backed mounts, claim and register each block device once the
+superblock is available. Check that the claimed device matches the
+opened file. Distinguish claimed files by their block-device inode so
+partial mount cleanup releases each file correctly.
 
-I=E2=80=99m working on Issue #38: =E2=80=9CDirectory Block Spare Space Is N=
-ot Zeroed=E2=80=9D in
-erofs-utils and have prepared a fix.
+Signed-off-by: Gao Xiang <xiang.gao@docker.com>
+---
+ fs/erofs/internal.h |  1 -
+ fs/erofs/super.c    | 71 +++++++++++++++++++++++----------------------
+ 2 files changed, 36 insertions(+), 36 deletions(-)
 
-I=E2=80=99ve committed my changes and pushed them to my fork:
+diff --git a/fs/erofs/internal.h b/fs/erofs/internal.h
+index c16dfa752cf9..d05d1a224854 100644
+--- a/fs/erofs/internal.h
++++ b/fs/erofs/internal.h
+@@ -42,7 +42,6 @@ typedef u64 erofs_off_t;
+ typedef u64 erofs_blk_t;
+ 
+ struct erofs_device_info {
+-	char *path;
+ 	struct file *file;
+ 	struct dax_device *dax_dev;
+ 	u64 fsoff, dax_part_off;
+diff --git a/fs/erofs/super.c b/fs/erofs/super.c
+index a55f553b24c5..1b02e7c1cc4c 100644
+--- a/fs/erofs/super.c
++++ b/fs/erofs/super.c
+@@ -137,8 +137,8 @@ static int erofs_init_device(struct erofs_buf *buf, struct super_block *sb,
+ 			     struct erofs_device_info *dif, erofs_off_t *pos)
+ {
+ 	struct erofs_sb_info *sbi = EROFS_SB(sb);
++	struct file *file = dif->file;
+ 	struct erofs_deviceslot *dis;
+-	struct file *file;
+ 	bool _48bit;
+ 
+ 	dis = erofs_read_metabuf(buf, sb, *pos, false);
+@@ -146,34 +146,36 @@ static int erofs_init_device(struct erofs_buf *buf, struct super_block *sb,
+ 		return PTR_ERR(dis);
+ 
+ 	if (!sbi->devs->flatdev) {
+-		file = erofs_is_fileio_mode(sbi) ?
+-				filp_open(dif->path, O_RDONLY | O_LARGEFILE, 0) :
+-				fs_bdev_file_open_by_path(dif->path,
+-						BLK_OPEN_READ, sb->s_type, sb);
+-		if (IS_ERR(file)) {
+-			if (file == ERR_PTR(-ENOTBLK))
+-				return -EINVAL;
+-			return PTR_ERR(file);
+-		}
+-
+ 		if (!erofs_is_fileio_mode(sbi)) {
+-			dif->dax_dev = fs_dax_get_by_bdev(file_bdev(file),
++			struct block_device *bdev;
++
++			if (!S_ISBLK(file_inode(file)->i_mode))
++				return -EINVAL;
++			bdev = file_bdev(file);
++			file = fs_bdev_file_open_by_dev(bdev->bd_dev,
++						BLK_OPEN_READ, sb->s_type, sb);
++			if (IS_ERR(file))
++				return PTR_ERR(file);
++			if (file_bdev(file) != bdev) {
++				fs_bdev_file_release(file, sb);
++				return -ENXIO;
++			}
++			fput(dif->file);
++			dif->file = file;
++			dif->dax_dev = fs_dax_get_by_bdev(bdev,
+ 					&dif->dax_part_off, NULL, NULL);
+ 		} else if (!S_ISREG(file_inode(file)->i_mode)) {
+-			fput(file);
+ 			return -EINVAL;
+ 		} else if (erofs_is_stacked_file(file)) {
+-			erofs_err(sb, "%s: file-backed devices cannot be on stacked fses",
+-				  dif->path);
+-			fput(file);
++			erofs_err(sb, "%pD: file-backed devices cannot be on stacked fses",
++				  file);
+ 			return -EINVAL;
+ 		}
+ 		if (!dif->dax_dev && test_opt(&sbi->opt, DAX_ALWAYS)) {
+-			erofs_info(sb, "DAX unsupported by %s. Turning off DAX.",
+-				   dif->path);
++			erofs_info(sb, "DAX unsupported by %pD. Turning off DAX.",
++				   file);
+ 			clear_opt(&sbi->opt, DAX_ALWAYS);
+ 		}
+-		dif->file = file;
+ 	}
+ 
+ 	_48bit = erofs_sb_has_48bit(sbi);
+@@ -489,6 +491,7 @@ static int erofs_fc_parse_param(struct fs_context *fc,
+ 	struct erofs_sb_info *sbi = fc->s_fs_info;
+ 	struct fs_parse_result result;
+ 	struct erofs_device_info *dif;
++	struct file *file __free(fput) = NULL;
+ 	int opt, ret;
+ 
+ 	opt = fs_parse(fc, erofs_fs_parameters, param, &result);
+@@ -527,22 +530,22 @@ static int erofs_fc_parse_param(struct fs_context *fc,
+ 			return -EINVAL;
+ 		break;
+ 	case Opt_device:
++		if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE)
++			break;
++		file = filp_open(param->string, O_RDONLY | O_LARGEFILE, 0);
++		if (IS_ERR(file))
++			return PTR_ERR(file);
+ 		dif = kzalloc_obj(*dif);
+ 		if (!dif)
+ 			return -ENOMEM;
+-		dif->path = kstrdup(param->string, GFP_KERNEL);
+-		if (!dif->path) {
+-			kfree(dif);
+-			return -ENOMEM;
+-		}
+ 		down_write(&sbi->devs->rwsem);
+ 		ret = idr_alloc(&sbi->devs->tree, dif, 0, 0, GFP_KERNEL);
+ 		up_write(&sbi->devs->rwsem);
+ 		if (ret < 0) {
+-			kfree(dif->path);
+ 			kfree(dif);
+ 			return ret;
+ 		}
++		dif->file = no_free_ptr(file);
+ 		++sbi->devs->extra_devices;
+ 		break;
+ 	case Opt_domain_id:
+@@ -922,15 +925,17 @@ static int erofs_release_device_info(int id, void *ptr, void *data)
+ {
+ 	struct super_block *sb = data;
+ 	struct erofs_device_info *dif = ptr;
++	struct file *file = dif->file;
+ 
+ 	fs_put_dax(dif->dax_dev, NULL);
+-	if (dif->file) {
+-		if (S_ISBLK(file_inode(dif->file)->i_mode))
+-			fs_bdev_file_release(dif->file, sb);
++	if (file) {
++		/* Claimed files use the block-device inode directly. */
++		if (S_ISBLK(file_inode(file)->i_mode) &&
++		    file_inode(file) == file->f_mapping->host)
++			fs_bdev_file_release(file, sb);
+ 		else
+-			fput(dif->file);
++			fput(file);
+ 	}
+-	kfree(dif->path);
+ 	kfree(dif);
+ 	return 0;
+ }
+@@ -959,11 +964,7 @@ static void erofs_fc_free(struct fs_context *fc)
+ {
+ 	struct erofs_sb_info *sbi = fc->s_fs_info;
+ 
+-	/*
+-	 * Freed here only if an error occurs before the sb is set up; at that
+-	 * point no block-backed device has been claimed (that happens in
+-	 * fill_super), so the NULL sb never reaches fs_bdev_file_release().
+-	 */
++	/* Devices owned by the mount context have no superblock registration. */
+ 	if (sbi)
+ 		erofs_sb_free(sbi, NULL);
+ }
+-- 
+2.54.0 (Apple Git-157)
 
-   - Branch: lib-zero-metadata-spare-space
-   - Commit: 9f3dcdfa41de5fc98bfbe9991fb4e698fd8e3fbd
-
-I tried to open a pull request on GitHub, but the repository says that the
-owner has disabled pull-request creation.
-
-I noticed that EROFS contributions are handled through the mailing list, so
-I wanted to check the preferred process before submitting the patch. Should
-I send the complete patch inline as a plain-text email to this list for
-review?
-
-I=E2=80=99d appreciate your guidance. Thank you for your time.
-
-Best regards,
-Seikh Imran
-
---000000000000a86d990662499943
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<p>Hello EROFS maintainers,</p>
-<p>I=E2=80=99m working on Issue #38: =E2=80=9CDirectory Block Spare Space I=
-s Not Zeroed=E2=80=9D in erofs-utils and have prepared a fix.</p>
-<p>I=E2=80=99ve committed my changes and pushed them to my fork:</p>
-<ul>
-<li>Branch: lib-zero-metadata-spare-space</li>
-<li>Commit: 9f3dcdfa41de5fc98bfbe9991fb4e698fd8e3fbd</li>
-</ul>
-<p>I tried to open a pull request on GitHub, but the repository says that t=
-he owner has disabled pull-request creation.</p>
-<p>I noticed that EROFS contributions are handled through the mailing list,=
- so I wanted to check the preferred process before submitting the patch. Sh=
-ould I send the complete patch inline as a plain-text email to this list fo=
-r review?</p>
-<p>I=E2=80=99d appreciate your guidance. Thank you for your time.</p>
-<p>Best regards,<br>
-Seikh Imran</p>
-
---000000000000a86d990662499943--
 
