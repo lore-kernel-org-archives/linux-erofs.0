@@ -1,53 +1,105 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6055606A31A
-	for <linux-erofs@archiver.kernel.org>; Wed,  9 Dec 2026 21:02:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF351606A33E
+	for <linux-erofs@archiver.kernel.org>; Thu, 10 Dec 2026 08:52:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bGD+UIg+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh0jCjY8
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jl7ZB3Y8hz2xmV;
-	Thu, 10 Dec 2026 08:02:10 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796850130;
-	cv=none; b=hwPFEA7Z3/LedvEZblgXq1sW3QTL88JBWQVySISVLPyJbD2t0PDeWzd8eq66oB2KaioDz/VqYtlazy/dasIdTuqUjkvu3ZhqZMdivWRLHoBGa6lTrhID0LVg5shM+Lwc4pKN3TLUPxhGflORWCEow4nPcT7toXkwpqnA1fkDE/k9IlBPRCZ14Mooh+GltxuclHyXNWtj9ZyiupVP7uHkz/e6kpNl3Q3KJPOCyZhRSTxYAQjmxo4nQjEJqp4Z1LONAsEQDaNASN9EqPpnizvOM6RX7jlflyfNXXQTCLV8CRbj+79QkXRtKjwVREP8nWocaEXaiozaTE2FUiqpjeyxzQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jlRLH6q6gz2yfp;
+	Thu, 10 Dec 2026 19:52:55 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796892775;
+	cv=none; b=AmwP+8drbQDiFqbh6I4E/Sy0IaAIHNcnE0eKjSVMWJwZ91KnbN4z0k9Z5CiqDYPIpBBWK5eodBAiIS3lDxavRWO9WQpvBFTNz4uQzCYcl8SPujnzKjeooiBlTn9y6XPBKR/Zl8DahdfRy9DTQ4Mdupv92E/ZdlhQyzkbXEF2b//LdUqoBWGEMHL7F3nQ1W3G12HobGauDNk3VG94phWkXHxNpEt7NMESBPUMcSmLymYCGkwAJkSPMkFNPd1d8BF96yF4K3/tSa5m/LExYei0mOcESMYWdC0a0DzvLqbjV4AUywwzWBAJxa/bUNk1x3v+/SKRsstAUxGa/u7gW4dmew==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796850130; c=relaxed/relaxed;
-	bh=rIci+4BRo+V5Df2gNsJmFGnOqdNMl8IF0CYvNU4z3ls=;
-	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=mDdm9kSgKW/GxqiYjBjo7v6sE9aXKsWrFxTrF7Ytq7x12mKSepIwT6YmYsdgTLR7yClPoIgjPyu7GcZG4yCgtt9YI/nBJ0u2WN/t+g7dVUz8UAeG+9Jv5uJbh4zMCHopi2yDfMJP4CIZbrRvtBh7jgNUgfsvKZuwE4r6mkhX1jRfgpi0onam/AZggH2DYYzdTLvb3KQNJV3t5n8Aq5HYpCBndl3vzN/QqxDxB+wGMr2ChGGOP52UracI2W76it+eUDhszvACZLOu7acrch5ap3xcwplElyQEGiBjIUaH6Zv/roq8dxus1RHa779+k95v2FyGuYx2iuatxV/dxEhQnQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bGD+UIg+; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=brauner@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1796892775; c=relaxed/relaxed;
+	bh=E91g7L+rsmqsM3abvkVzSoqMdc/G3guG6D8TJukretE=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=N+i++l63YCeDGioiWJx7VCuxED/AAXScjJUPn5k9RfhZNqGvRR863DjMeTIjpWImNec+S/i3BNSYsK0YO40dnAnU4Dxf2q8w5feF5fv1CfwRUlTEP4lefxRrbbvRyKvcv8XzYjbls00itAnGNlPUu5z5Bf1hnf+fFShhooumkTy5+sjhcV4/yRdSFBze0qkXa5PAXSi2O2pOc0OYHZnd3+7DS45HUsmrvmC2YPtkqidyPHdHGDWpXaTkfkwX8OsCYk52nGlX4LvvRZONgTcdhBIK5ZwRcFVHaVSlDydRMeBuu6twjpxMD/Ay5B/P6WTQrJFJlE8sVDFnDOC9Vg/UXQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh0jCjY8; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=brauner@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bGD+UIg+;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh0jCjY8;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=brauner@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=brauner@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jl7Z93xbHz2yjq
-	for <linux-erofs@lists.ozlabs.org>; Thu, 10 Dec 2026 08:02:09 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlRLH0MLTz2yfR
+	for <linux-erofs@lists.ozlabs.org>; Thu, 10 Dec 2026 19:52:54 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 053E743996;
-	Wed,  9 Dec 2026 21:02:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E9171F00936;
-	Wed,  9 Dec 2026 21:02:04 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id EEE866233A;
+	Thu, 10 Dec 2026 08:52:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19F8D1F00A06;
+	Thu, 10 Dec 2026 08:52:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796850126;
-	bh=rIci+4BRo+V5Df2gNsJmFGnOqdNMl8IF0CYvNU4z3ls=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=bGD+UIg+EWQcP48m68SlV2Yji8Dbeo1JJg0nfy4+ouA0gkxcwCkVav3n0QvMJT9VQ
-	 e3LP4BQGxiOhv92VmtKQD0o29Hgx81I6U4uXMKQsSbqDGAJ+D0s+08udRroq4WPYEW
-	 hxZI06A9S7XxvT+0A3v8WQaLXr5g5eUr1PkgyuPZr+5q6n58pwoYLS7U/gV76jnizw
-	 HltBqYzdhPHf8YtpjIp0bGcR8LgrWzw5j6Sqzk8mdOmxaTnG+mjooTNQxyt94R7UoB
-	 yXx9LtDhJoqiGS40dwnoREo6G7OrlkVFub51IMRRZkX/ucw6XcmD49Jxf/6qTuRQUD
-	 lZ5s5EM7V9AGg==
+	s=k20260515; t=1796892771;
+	bh=E91g7L+rsmqsM3abvkVzSoqMdc/G3guG6D8TJukretE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hh0jCjY8dNPk7AfofON2VGj3qc+PlDvbf1SVG1wi+ZukEHueNkkmNma77ACZ2TatJ
+	 zb25GXWThT3fPkmu1mqh24f0lWz7Vhf11xgw+Gd6oo7L6latDbAvq7EHh57QrK+7dE
+	 0ojgf07VIie3GJvtVvOhIt2CR9pBPo2dsgWxCoxWRWlXxNSDB9sOzvDqfno+1sGg0L
+	 U/IXp9oeS5dV5+8JG3HjkPFXFY9o6OR7eDrDbXSh1iYbNaFlqA4A33yj2lGC7ktObE
+	 hW7kZQPqoToi8XypzdVUlVucvxGJbvPo8Rlt6EZ/H06K5MmRlVZY20nBKpDhi6Yq5e
+	 AJEk0Gp0vtb9A==
+Date: Thu, 10 Dec 2026 09:52:27 +0100
 From: Christian Brauner <brauner@kernel.org>
-Date: Wed, 09 Dec 2026 22:01:19 +0100
-Subject: [PATCH v2 10/10] erofs-utils: manpage: document --uapi16-manifest
- and --uapi16-verify
+To: Jan Kara <jack@suse.cz>, Konstantin Adzer <info@massivetech.ru>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Dan Williams <djbw@kernel.org>, 
+	Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
+	Alison Schofield <alison.schofield@intel.com>, Eric Van Hensbergen <ericvh@kernel.org>, 
+	Latchesar Ionkov <lucho@ionkov.net>, Dominique Martinet <asmadeus@codewreck.org>, 
+	Christian Schoenebeck <linux_oss@crudebyte.com>, David Sterba <dsterba@suse.com>, 
+	David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
+	Luis de Bethencourt <luisbg@kernel.org>, Salah Triki <salah.triki@gmail.com>, 
+	Chris Mason <mason@kernel.org>, Ilya Dryomov <idryomov@gmail.com>, 
+	Alex Markuze <amarkuze@redhat.com>, Xiubo Li <xiubo.li@clyso.com>, 
+	Viacheslav Dubeyko <slava@dubeyko.com>, Jan Harkes <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, 
+	Nicolas Pitre <nico@fluxnic.net>, Tyler Hicks <code@tyhicks.com>, Gao Xiang <xiang@kernel.org>, 
+	Chao Yu <chao@kernel.org>, Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>, 
+	Sandeep Dhavale <dhavale@google.com>, Hongbo Li <hongbohbli@tencent.com>, 
+	Chunhai Guo <guochunhai@vivo.com>, Theodore Ts'o <tytso@mit.edu>, 
+	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Zhang Yi <yi.zhang@huawei.com>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Miklos Szeredi <miklos@szeredi.hu>, Andreas Gruenbacher <agruenba@redhat.com>, 
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>, 
+	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>, 
+	David Woodhouse <dwmw2@infradead.org>, Dave Kleikamp <shaggy@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>, Trond Myklebust <trondmy@kernel.org>, 
+	Anna Schumaker <anna@kernel.org>, Ryusuke Konishi <konishi.ryusuke@gmail.com>, 
+	Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, 
+	Joseph Qi <joseph.qi@linux.alibaba.com>, Heming Zhao <heming.zhao@suse.com>, 
+	Mike Marshall <hubcap@omnibond.com>, Martin Brandenburg <martin@omnibond.com>, 
+	Amir Goldstein <amir73il@gmail.com>, Anders Larsen <al@alarsen.net>, 
+	Paulo Alcantara <pc@manguebit.org>, Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
+	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
+	Bharath SM <bharathsm@microsoft.com>, Phillip Lougher <phillip@squashfs.org.uk>, 
+	Zhihao Cheng <chengzhihao1@huawei.com>, Jori Koolstra <jkoolstra@xs4all.nl>, 
+	Damien Le Moal <dlemoal@kernel.org>, Naohiro Aota <naohiro.aota@wdc.com>, 
+	Johannes Thumshirn <jth@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, linux-doc@vger.kernel.org, nvdimm@lists.linux.dev, 
+	linux-cxl@vger.kernel.org, v9fs@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	linux-afs@lists.infradead.org, linux-kernel@vger.kernel.org, linux-btrfs@vger.kernel.org, 
+	ceph-devel@vger.kernel.org, codalist@coda.cs.cmu.edu, ecryptfs@vger.kernel.org, 
+	linux-erofs@lists.ozlabs.org, linux-ext4@vger.kernel.org, 
+	linux-f2fs-devel@lists.sourceforge.net, fuse-devel@lists.linux.dev, gfs2@lists.linux.dev, 
+	linux-um@lists.infradead.org, linux-mtd@lists.infradead.org, 
+	jfs-discussion@lists.sourceforge.net, driver-core@lists.linux.dev, linux-nfs@vger.kernel.org, 
+	linux-nilfs@vger.kernel.org, ntfs@lists.linux.dev, ntfs3@lists.linux.dev, 
+	ocfs2-devel@lists.linux.dev, devel@lists.orangefs.org, linux-unionfs@vger.kernel.org, 
+	linux-cifs@vger.kernel.org, samba-technical@lists.samba.org, cgroups@vger.kernel.org
+Subject: Re: [PATCH 3/3] fs: return ERR_PTR() from iget_locked() and friends
+Message-ID: <20261210-kehrt-robust-unsummen-cc9d9d47c3b2@brauner>
+References: <cover.1796132090.git.info@massivetech.ru>
+ <367d7105e3efbc364ff4feb2facd723ad5ab0cc3.1796132090.git.info@massivetech.ru>
+ <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -59,175 +111,32 @@ List-Subscribe: <mailto:linux-erofs+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-uapi16-manifest-v2-10-1f83b72b0894@kernel.org>
-References: <20261209-uapi16-manifest-v2-0-1f83b72b0894@kernel.org>
-In-Reply-To: <20261209-uapi16-manifest-v2-0-1f83b72b0894@kernel.org>
-To: linux-erofs@lists.ozlabs.org, Gao Xiang <xiang@kernel.org>
-Cc: Li Guifu <bluce.lee@aliyun.com>, Huang Jianan <jnhuang95@gmail.com>, 
- Yifan Zhao <zhaoyifan28@huawei.com>, Chao Yu <chao@kernel.org>, 
- Miao Xie <miaoxie@huawei.com>, Fang Wei <fangwei1@huawei.com>, 
- Lennart Poettering <lennart@poettering.net>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>, 
- Chengyu Zhu <hudson@cyzhu.com>
-X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6125; i=brauner@kernel.org;
- h=from:subject:message-id; bh=lSHtmsooA2JafDIVZOANkIBAb2fCErG3ASkOEDdXYVw=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGcGsK0NnHy7E3mcgIoOvONVQuHE7Xc8vrVtW6
- /WkTqx4vZyJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxnBrAAKCRCOsFbVPuyx
- Lfp7D/kBa+lHl5DqTNZ8EL39gKhi6J9oyyO5PJkj3KuCLAMEB9dxpI3bRx4DW2JekYP/yeageVO
- J7VgHzEoEeuC2zs99jLLGh72kWlvs4Tt91RC0INhtlUcPYdwgksUjpBlK0pDc0YZRaId41dNm+j
- v29smOmPeRHkI7W5DfEGVNFMsa33BH663xDYp4W5EP2noQAHEG1y5cVleyBRf485aUgYRs5gKRh
- H1SDRJ2va3rgOJMlJDdhU7gFlszYNWdP3PcVNj6+80sgd91zT5ITKAH8W159lC5TZmVKtIK9Ahn
- 6QMSW9WULSMjU8SiNU5bqpft4PvUevoR1IZzg8TCwX0vLQyX4/Mhk7NwZFfWdCRH74VQx4tqal/
- RNIn4MdhX4fOHcxDQci7MhHzikfBgoE+kLxcPe8FsSqroyBtr5Eitx7LDsVtYSb35pHOkXsdsLn
- IybxNOViCpatrN/CS8YU+Iv4V2swZ/wH59NjhSIJ5T+f/4RKV8yjPO6B/uLVx2v5CEdsFhfzvev
- JHVu83DMSeUYcWhd46PszwasCUNXZ9G1QgaaFq/9VwwC0xm0me2Zsfqbth+6OMJP/Jz1/yckYD2
- kApnVEi3/YkK6mpHfON38WiT9fAoCcI64wbwbCR+5QDfrwqcy2EHWgdXdU1ZQn/EFwVBvvb52Tl
- 4QClnhEPuDwuBsg==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document --uapi16-manifest and --uapi16-verify for mkfs.erofs, and list
-UAPI.16 file manifests among the sources it builds images from.
+On Wed, Dec 02, 2026 at 12:29:04PM +0100, Jan Kara wrote:
+> Thanks for the patch! How did you generate it? I'm just slightly worried
+> that merging this is error prone - if this patch races with anybody adding
+> new user of these converted functions, we'll get mostly silent breakage.
+> More robust would be to add a newly named function like iget5_locked_err()
+> and iget_locked_err(), convert everybody and remove old functions, and then
+> in the next release rename iget5_locked_err() and iget_locked_err() back.
+> But I'm not sure if it's really worth the hassle - we don't get that many
+> new iget users. I guess up to Christian how he feels about merging this.
 
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
- man/mkfs.erofs.1 | 105 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 105 insertions(+)
+That is an insane Cc/To list...
 
-diff --git a/man/mkfs.erofs.1 b/man/mkfs.erofs.1
-index a66025c..44b77e9 100644
---- a/man/mkfs.erofs.1
-+++ b/man/mkfs.erofs.1
-@@ -28,6 +28,9 @@ an S3 bucket or a prefix within it
- .IP \(bu 2
- an OCI image reference
- .IP \(bu 2
-+the directory of the files that a UAPI.16 file manifest references, see
-+\fB\-\-uapi16-manifest\fR below
-+.IP \(bu 2
- other EROFS image(s), see \fIREBUILD MODE\fR below
- .RE
- .SH OPTIONS
-@@ -441,6 +444,108 @@ filesystem with other data-only layers.
- \fBheaderball\fR: Generate a meta-only EROFS image from a stream identical
- to a tarball except that file data is not present after each file header.
- .TP
-+.BI "\-\-uapi16-manifest=" FILE
-+Generate the image from the UAPI.16 file manifest \fIFILE\fR, see
-+https://uapi-group.org/specifications/specs/file_manifest/.
-+\fISOURCE\fR is the directory that the files the manifest references are
-+in.
-+\fIFILE\fR is read once from its start, so it can be a pipe.
-+
-+The data of a regular file is taken from a literal in the manifest first,
-+and otherwise from the files below \fISOURCE\fR in the order the manifest
-+lists them.
-+A file that is missing, can't be read or is too short falls back to the
-+next one.
-+Such a file is opened without following symbolic links.
-+URLs, encoded sources and sub-manifests are not supported.
-+The data is checked against the hashes in the manifest before it is
-+written, and the build fails if it doesn't match.
-+Data from a file below \fISOURCE\fR is read once to check it and again
-+to write it, so \fISOURCE\fR must not change while \fBmkfs.erofs\fR runs.
-+Data that no hash in the manifest covers is taken as it is, with a
-+warning, but not with \fB\-\-uapi16-verify\fR.
-+Names that share an inodeToken have to carry the same fields for the
-+file, or the build fails.
-+
-+Without \fB\-\-uapi16-verify\fR, \fBmkfs.erofs\fR doesn't verify the
-+signatures of the manifest, so verify it before building from it.
-+A manifest with more than 16 signatures fails the build.
-+A manifest, or a file in it, that is revoked or outside its validity
-+window at the current time, whatever \fB\-T\fR or \fBSOURCE_DATE_EPOCH\fR say,
-+fails the build.
-+So a manifest past its window can't be built again.
-+
-+Fields that the manifest doesn't record default to 0755 for directories,
-+0777 for symbolic links and 0644 for any other file, to UID and GID 0 and
-+to the build time.
-+A regular file that the manifest says is read-only and that has no mode
-+gets no write permission.
-+
-+The UUID of the filesystem is fsUUID of the manifest.
-+Without one, it is derived from the SHA-256 hash of the signed part of
-+the manifest, so that signing the manifest keeps it.
-+The label of the filesystem is fsLabel of the manifest.
-+A new filesystem takes both from the manifest, so
-+.B \-U
-+and
-+.B \-L
-+can't override them and have to agree with them where the manifest has
-+them.
-+.B "\-U random"
-+gives a random UUID to a manifest without fsUUID.
-+
-+This option cannot be used with another source, with
-+.B \-\-incremental
-+or with a
-+.B \-\-clean
-+mode other than \fBdata\fR.
-+.TP
-+.BI "\-\-uapi16-verify=" FILE
-+Take the manifest of \fB\-\-uapi16-manifest\fR only if a pkcs7 signature of
-+it was made with the key of one of the X.509 certificates in \fIFILE\fR.
-+\fIFILE\fR holds them in PEM.
-+Each certificate is trusted on its own, without a chain, so a CA
-+certificate only trusts signatures made with its own key, not those of the
-+certificates it issued.
-+A certificate that says what it is for has to be for code signing and allow
-+digital signatures.
-+No certificate may have a critical extension that isn't understood, and
-+every key needs at least 112 bits of security.
-+A certificate in \fIFILE\fR that doesn't qualify fails the run.
-+Certificates are not checked for their validity period or for revocation.
-+A signature only verifies with the digest that fits its key: SHA-512 for
-+Ed25519 and ML-DSA, SHA-256 for SLH-DSA-SHA2-128s and -128f and SHA-512 for
-+the other SLH-DSA-SHA2 sets, and for EC and RSA one of SHA-256, SHA-384 and
-+SHA-512 that is at least as strong as the key by NIST SP 800-57, so SHA-384
-+or SHA-512 for P-384.
-+Signatures by keys of other types, such as Ed448 or RSA-PSS, never verify,
-+but their certificates are taken.
-+A signature has to be a detached CMS signature over data in DER, such as
-+\fBopenssl cms \-sign \-binary \-outform DER \-md\fR \fIDIGEST\fR makes.
-+A signature whose key field isn't the SHA-256 of a certificate in
-+\fIFILE\fR is passed over, and a signature with more than 8 signers isn't
-+tried.
-+A manifest without signatures, one with signatures of other mechanisms
-+only, such as openpgp, and one whose pkcs7 signatures don't verify are
-+refused.
-+
-+The validity windows and revocations of the manifest and its files are
-+judged when it is verified as well.
-+The signature covers the manifest, including the hashes of the data in
-+it, but not the data itself, which is checked against those hashes as
-+without this option.
-+So a regular file whose data no hash in the manifest covers fails the
-+build.
-+
-+The manifest is verified while it is copied into a temporary file in
-+\fBTMPDIR\fR, or \fI/tmp\fR, before the image is opened, so a manifest
-+that doesn't verify leaves no image behind.
-+\fBTMPDIR\fR has to be a trusted directory with room for the whole
-+manifest, and a manifest from a source that isn't trusted can make the copy,
-+and the memory the verification takes, as large as it likes.
-+The image is built from that copy, and a copy that changed after it was
-+verified is refused.
-+.TP
- .BI "\-\-uid-offset=" UIDOFFSET
- Add \fIUIDOFFSET\fR to all file UIDs.
- When this option is used together with
-
--- 
-2.53.0
-
+Whenever feasible we won't do incremental conversions anymore. Part is
+LLMs now and the other part is that the actual conversion never happens
+and we sit around with gazillion helpers. Let's just convert everyone in
+one go. We don't get many new iget users. A new caller that still checks
+for NULL is easy enough to catch in -next. I'd rather not carry *_err()
+variants and then have the pinky-promise to fix it later.
 
