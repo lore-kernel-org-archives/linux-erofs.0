@@ -1,84 +1,88 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C721606A31A
-	for <linux-erofs@archiver.kernel.org>; Thu, 10 Dec 2026 16:39:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EB31606A335
+	for <linux-erofs@archiver.kernel.org>; Thu, 10 Dec 2026 16:39:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=ySaYJ8B9
+	dkim=pass (2048-bit key) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=CA7wGb74
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jldhF57CGz30hg;
-	Fri, 11 Dec 2026 03:39:09 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::534"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796920749;
-	cv=none; b=QrSkFYRGA2HRFkFCCXjJUmp7T+SxICLShIQJTBhCs9DN+kKZMsfrPBErblWSgh9F65pF1PCykgsknMLWZa9pA1ld59UN+vGIR5rRWvTr8su6C2iK1HvvlDVafoESBddbDSBMTPbs3UdE9Q2TDoSdQ7/f2gLfLOnnIV2kMtxvd0geZmULryp30gBCv42ZjK0ePQOZw7uXUzX9jfbsLqLh2YU9zvtRUS97gz+CJIw2qROqwOvObyflS28ph+YkZCYpgXKezgC6IC02+s2v3cfGWPSPwQhwomN+sOA8vY9iYDLip8mxWQIw1korf3LX3umohXGTHMffj1npYE6L3pEW7A==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jldj26p6Zz30hg;
+	Fri, 11 Dec 2026 03:39:50 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::630"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796920790;
+	cv=none; b=myHFk5zIFI7cPzBeU8E4AVKwgmxBNipB1X4yJM0xZX2MwKNJjNdkHPgJTn8E4GH+SnjTH/EvKJhLAaLKejld9dAdC1GSylLpS5/edBSwlzuvk56ci1sSbD71O+8Ovk4EWbpjIxyI/Ht6uJEw30OqAWgB6L6Eza546rIzy6AnibRx+/xmWESMyfFqXrUcXt+VflpZInkth3im/0EYmhZeupXgMLLgUOtUM+yZxVLw021OwSjNewep5Z8uPi/DT8/+HmF7HxcXOQ6q3PdBYsXYWYF/tCwAJU4vZIE5OAePdBPvT8S7VLasDUnG9hCpfUjFr+I3zKC5R2JmIDEQismctw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796920749; c=relaxed/relaxed;
+	t=1796920790; c=relaxed/relaxed;
 	bh=m0oebr1rpsOSK4aNYjM8LIkzkq2uAaZer6maUD4haNk=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=kD+9FgL/qxrY/yX+wq+DwBrANLi48maRJVfpHXDFKPz/eC/RzqOlbP9+++uzhYa/iIkqFNraepI9zGfDvUXtSspSzSGycbvSo1h+9j/g6abpP+kHcgYBkWiArfIBihSo6ji1fGtclrapXiHq6fRUG2Qxb0MRZN9kXmn8QoTAiVAb4bR+WlId3kD+SQXHc5WXgIGovg8rJAXXdOcXsRVYDnDip/KYf5DolWCCAfFNzma+eiRro3BjZx6ENumtIIE4/83PnM+y97ruYqGJInGDz3U2bEM+iI5lli5uOuL+WBKls/kv8/Q0wY9Ew5LmKuUt91W841VPiJcmBGxmRDVRtA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=docker.com; dkim=pass (2048-bit key; unprotected) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=ySaYJ8B9; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::534; helo=mail-pg1-x534.google.com; envelope-from=xiang.gao@docker.com; receiver=lists.ozlabs.org) smtp.mailfrom=docker.com
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version; b=PZc0paoYUYoexbBsnCeBngjzAV1+cV1MTzKvoYEM53y/uEw3fnBJl1BYzV9rJsZY2m3+eFArH4aL5bESsiPXv9jcBCjobE4cifjnaAfh66lyYSfQLTz8dvxd30yD2tLacHbhTPIWHa7UDbrlBQVgC86xJ1W6PEpOxkapPHx84bJlgqiPHeRllZYa4pqmuWNFuolRTWAWBMfOX/JGBVvcwstYs/2Y+2sMQwT5Y2RXoO1KWn/TGcA0eFW/YAyPt/CH8yafsxOSAFJGJ9IuAE/BXf3oXGHmDOkNxOpPffzJIN6cWcUqr3MoHjbGag1924PrZujE4n0emWocLnbxmBikBg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=docker.com; dkim=pass (2048-bit key; unprotected) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=CA7wGb74; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::630; helo=mail-pl1-x630.google.com; envelope-from=xiang.gao@docker.com; receiver=lists.ozlabs.org) smtp.mailfrom=docker.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=docker.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=ySaYJ8B9;
+	dkim=pass (2048-bit key; unprotected) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=CA7wGb74;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=docker.com (client-ip=2607:f8b0:4864:20::534; helo=mail-pg1-x534.google.com; envelope-from=xiang.gao@docker.com; receiver=lists.ozlabs.org)
-Received: from mail-pg1-x534.google.com (mail-pg1-x534.google.com [IPv6:2607:f8b0:4864:20::534])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=docker.com (client-ip=2607:f8b0:4864:20::630; helo=mail-pl1-x630.google.com; envelope-from=xiang.gao@docker.com; receiver=lists.ozlabs.org)
+Received: from mail-pl1-x630.google.com (mail-pl1-x630.google.com [IPv6:2607:f8b0:4864:20::630])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jldhD3HqHz30Wh
-	for <linux-erofs@lists.ozlabs.org>; Fri, 11 Dec 2026 03:39:07 +1100 (AEDT)
-Received: by mail-pg1-x534.google.com with SMTP id 41be03b00d2f7-ce13249fff8so639261a12.0
-        for <linux-erofs@lists.ozlabs.org>; Thu, 10 Dec 2026 08:39:07 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jldj21fWDz30Wh
+	for <linux-erofs@lists.ozlabs.org>; Fri, 11 Dec 2026 03:39:50 +1100 (AEDT)
+Received: by mail-pl1-x630.google.com with SMTP id d9443c01a7336-2f05bc71e01so14611175ad.0
+        for <linux-erofs@lists.ozlabs.org>; Thu, 10 Dec 2026 08:39:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=docker.com; s=google; t=1796920744; x=1797525544; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=m0oebr1rpsOSK4aNYjM8LIkzkq2uAaZer6maUD4haNk=;
-        b=ySaYJ8B9vtSAdG1I6Rda9SQwqAASiREWfQjDsQkqC5wGDTsEx5jEYWck/HS/a79p6B
-         izKTW8Gjpj/2GcZvifgEr3WCWVqp3AI0HQ6avLFVltwbEhjKBDO3zsgYL1Y1IWxJNEv9
-         WMtIqCXQiAJCe2JEWPuWruJqVEEvKbwCzXE+xZ18pPG7t06l4ugk1AZJbhuRi15GUhDq
-         /xxMbjPbyvG2HaUN/mEERatRBy8UgNY+VlHKqlFCw9IWkA3DUr9EZ8lkiOH/6UrdBhzK
-         qr8es75A9fS7CTDZBWpw7oy/iL8IAKqmufED1YAZUVvLaq+gcF4hfXqeO7B6YTnBR+rC
-         9NXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796920744; x=1797525544;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=docker.com; s=google; t=1796920787; x=1797525587; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
         bh=m0oebr1rpsOSK4aNYjM8LIkzkq2uAaZer6maUD4haNk=;
-        b=CXtEDrf4XUFEa3OqMRElz6+TpKVqTlFDjkNalSdlknspZNr0DYYiON7mXDcLmNBCY3
-         Fd9meBcKaoYtIE7eDjNOJUMK+8nT1xAmb1gpmtgy5SSqPZ+M3csrQgVBFvelqwiOMbed
-         UpxHojZ1w3WQIY5V0q79EO73WdAgldRPfTbWmD1SegcGHzUb3l6/1UJ8JUGSzQKp2T2L
-         FECgyJtS+Rq2fXxwp7DHOLVOZr/qbZX4uZaqIKfModVE5++9rnwg1joZyikrj3pwAZLS
-         1chXsxqITRGyatS4Cuiwv2zY3HOQovZUpBi1FPR3+kfVcGxhPphB6vwGlBIQOLsDqS8z
-         5pkg==
-X-Gm-Message-State: APuU4Z/NGOVR8oxPPKMg3UIRNmIzZW7jYO+6iyvRZXY6Un7aDJ97C647
-	OuR/s8GhuW9C9B37TLLMFnzjDqH8ufAcbsfhoeTSlLJuysXgvNIviLlPL5UM4FX9cTfFfkjUi/p
-	8AfT7NmY=
-X-Gm-Gg: AZFdTZcNgItKXTS9YjOaqJ+7Q+ATFdgFpCmGJfctbW+CLf9uvfrICVqasZ+vwdTgbL/
-	y0dgXRI4Ktw2U0q3t6Fg2831W+GHcbmGBJ/YqvoJgyDYwZ1Weojdm1cWxD1hFWRulDAXP5W72US
-	S/8hiBDL+GYYIHpPmAzxaRe/O8GkkEdRZ7u9VeNSUwzHzCMthsnjjC+/dNyR/K4AopzZXVK42OQ
-	nngvsp8c4usnPq/E/W6zl+/I83ks4HfZPmWRIgdhnISn3KpHBRLROl61spk121sfYpnOWf12N/R
-	AcoQp4r+yJWhq4afdzsxa63haQkI9FJ9Xywa52K7/DznBgQ9660YBO8tfc5lJz9fIhHXSrIH/sR
-	bbHkAiBIcX9G2XpUbM4vSiAHNqq4t4/E98Kb0TdxCHOwix3/U62aElLO6nMgHIfOTIT2w300hJ5
-	vdzeUH68PSXorYGJTCGuyuTErbLMkDoCyFhdKHcOo9zPtVSdPImPDaICFUHn4kgKR62Jvz0oE86
-	Q3JEjFNUuYvTuMXHmn477AtoEa4BiWKVVaTpXaiNHhkZhWzSIQgPZwy/4uyajkNHxQ46R338xr1
-	NLxprx7F4ct70WkgHu20pdqu6x72v7Sl0U3EpQ==
-X-Received: by 2002:a05:6a21:e08a:b0:3f9:563:a646 with SMTP id adf61e73a8af0-41dace8ce0cmr2864609637.2.1796920744251;
-        Thu, 10 Dec 2026 08:39:04 -0800 (PST)
+        b=CA7wGb74AsXc1RXaAcdGTbdpWJjbKAMHyLYxK38iqq27PWL2fUJ98rAUfFpyJr32Rg
+         3eTBRcBXQslKG7bZerdB+GzgRe6EoSe9aKsjBBuqsj5GJNMNOod5BTr1aEDrFR+6x3Zm
+         iUx+9Nmy9iPQx/MMbfT9EowcCj6/dEwCHrvIRD8aM3gb4J8FNVb1MYmdR7cfPFlw1Hwq
+         74cGeCdv56Lxr2zmafq7VOalf4CSFCg9pNBuizkjqzP1aHYqSa+lgu31ckjYr4nj7jEN
+         BtSYdrNqYq+qIB/eiTaytIS4eVllMtPBsr7rJ8jnZT81WQfIB5VvXg2ygTTYTDKL6G+O
+         TI8g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796920787; x=1797525587;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=m0oebr1rpsOSK4aNYjM8LIkzkq2uAaZer6maUD4haNk=;
+        b=PbqATd/WVSlcWWDOVk/nE0A3k9PwQF6BRgBE4B2U/kMPlgsZHvsmeYFZoFM8bWpj9e
+         zAjulM7qxLRpQsJSLphqvtZLW/jHBfkbunwNduog4+gn3I/4zzKfSBqqe4gUg8RsB0EV
+         YAogc/OdoHuP7+vSepY02wcl5joVo4kgif7U96mEga4iF/h6/kkHPm0LAM8papB24//U
+         NruMTQR8ChsXGaucD/+36K1bKh0Wc+IDFQY1mkf5JcHCSy37l1Bfkx+ubC9mliqcLy4Q
+         XNoYEu+HHjwW9RHX9BsiUoY/kteoa20eUvCsKKzSwvj9HRqRgC4vfdtxE5R07wp6ev9f
+         EeaQ==
+X-Gm-Message-State: AB4q+uGONyfNksjKxU4oAO45XLVSsUsXYjAb9GrsI4rERZxefLjkQAbc
+	V0kcrdud1p7xeM3VffFMCN/oMdPvoJxXz7DH19wmQW9EDt2OdyH88c8PvSknzCabmf2JwRHzfGZ
+	iCKZ20Yo=
+X-Gm-Gg: AZFdTZcUSSs32q7zp0ca8y8aJY+ISJbsK3D4AbyI+1+d9CdnjQPlhYaNQ1qKVJ/3nQi
+	M/I/xduHPEkAetvQgOxzXMeUtWrsU2az4dWlGI5ckLGhkIgD9vuFEo4cRK3Bi9niNIjvo9WVfCz
+	Px02zeGnK36JFvqzEOHDSz/3dpd7JqG86L3ISylhAEPH6Di5uG9nujFQcEhn1PiePXsQ5/DWYLp
+	5cYoV0rfL0Gij/f5gYpwu/OGaX8CVyeo0sDmC5hnVZwDgJp0kK9rbWwJ/QoIKJGQ0UB3nmRyR3U
+	f8K+32CrUEJFRnOoe8evZGlMxHqCWBfpijI5zysE4ugIggQOtj+z/+k+ZtlZWePaLnWcUsKqhNR
+	SPk4KIs7tASkvsaIUAh+Zd+XXXirljai42TFOKfB1pFhYx/J3rDQFsBjZhLCL8+JDPb24NUqPrY
+	GxkYXRYy3QCz5gzys6Jts1VcRV5YcTIkE3fxyrJXd3qVEwMcepH4U8ZpiJ0G1s+AVisMUVgtQRK
+	Hf93ObC5Xj77I/JF2KXGNBndeVh1QrM70DvhEe7M64S/k6tEhfvRCLGJR2HWOIpmhGd2+2MPwuJ
+	Yv6oGg7xJh2nVM4XJDKFKw1Jh9VWPi5xqBmztA==
+X-Received: by 2002:a17:903:2f8e:b0:2ef:d79b:680f with SMTP id d9443c01a7336-2f42c55eb33mr81649675ad.15.1796920787229;
+        Thu, 10 Dec 2026 08:39:47 -0800 (PST)
 Received: from F7R9GP321C ([65.152.133.111])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17475cfd8sm3903650a12.29.2026.12.10.08.39.03
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b571esm43413375ad.15.2026.12.10.08.39.46
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 08:39:03 -0800 (PST)
+        Thu, 10 Dec 2026 08:39:46 -0800 (PST)
 From: Gao Xiang <xiang.gao@docker.com>
 To: linux-erofs@lists.ozlabs.org
 Cc: LKML <linux-kernel@vger.kernel.org>,
 	Gao Xiang <xiang.gao@docker.com>
 Subject: [PATCH 1/2] erofs: open extra devices when parsing mount options
-Date: Thu, 10 Dec 2026 08:38:57 -0800
-Message-ID: <20261210163858.67419-1-xiang.gao@docker.com>
+Date: Thu, 10 Dec 2026 08:39:43 -0800
+Message-ID: <20261210163944.67635-1-xiang.gao@docker.com>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261210163858.67419-1-xiang.gao@docker.com>
+References: <20261210163858.67419-1-xiang.gao@docker.com>
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
