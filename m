@@ -1,92 +1,92 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22D7E606A31D
-	for <linux-erofs@archiver.kernel.org>; Thu, 10 Dec 2026 15:31:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69FA1606A32F
+	for <linux-erofs@archiver.kernel.org>; Thu, 10 Dec 2026 15:55:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XKfglPRk
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w5OthDez
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jlcBR2L9yz30W9;
-	Fri, 11 Dec 2026 02:31:43 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2001:4860:4864:20::2b" arc.chain=google.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796916703;
-	cv=pass; b=TTtypee2Unkijv2hJrkmdRALNtt4EEeZRmBmRylkmMNKakurY4cbGQeMFJ6xylRykpoDQWG/oiBd1mWwfBER7uOxr+g3kSsxyZ7Ip9NG7JYZ4fAoHiThtnMsjOBwZDGgwWuYbT7X1uT57+JKrFXjSXW3YiSCA+1xNTWGvjAJizRIPB3mK7BUFUggW5B1HaSPxSuNzJyh24XCkibx8tO/YLY093eZAA1JHaaJ+DVohIzMeW6MHBo79JJ3BbUM4CBCcfHud6Sl9JC4wQwRGmOw7nPOrCU5tynTgvKdQnYNM9fkduzGCq/6qZxappu6Nbw3XqJvsVYnPM7cBL0gT1Vnrg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jlcjb0wJyz30hC;
+	Fri, 11 Dec 2026 02:55:15 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2607:f8b0:4864:20::329" arc.chain=google.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796918115;
+	cv=pass; b=IuwG5h63vu7CxWYPVeiHM9sbV1EcLM+Rckie5XA9MmuXzgShBgRhN1SgnMrUEr1ZhB/Ylgs2BdT/QGCXKuwR6M7RdZMHC0tC9q2cYpY6d1TzJuWfWyZag47RI15tTdxJ5eJnvYOLAKx5G9yADS+aPUIzsIjPPufmiz1SN24owrj84qrcsKISBqIwVDlr3853RZfqzbWhIMM78WP2bT/6Q1ZYrebj6s/StyJkmAaE6OquQNL1YzQnCILJiQrfVzNIuurelcV0ebX88tSHS1We893lQK9KtCZf3ul0JvIkuKWjpEwzxlAgg7wyDizQAq7uFFhCW4SzOibMHPtiLp/FpQ==
 ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796916703; c=relaxed/relaxed;
-	bh=6Pq1zUp0LUqt6+KAPvCZQfwox8UeXFZL2Fpynx8+rHQ=;
-	h=MIME-Version:From:Date:Message-ID:Subject:To:Content-Type; b=QCGr0qc6Cor2Mv+AYsGJIZyoTMq3vC0iEp/42K37GRsrL4rcenGJ+fTrpOKo9HXTUdexoSkGecrok8uNIObnuZcwcQnSBIzpBXfhyp1Dsg+M0Dwb8vYN5Lo8o/UvhrkljjUqKC4c/hz2qeKg16LtU12zpcjqtF+Elj4rFTOBqTLxO2iJNA+cZJWJJ6WWym63Sh2R09UY6Za5JG/5dACClAqMCw66Hqz85liRnXVcp1k2YrD8GbpvGeXpdVdoDzwSvqIpgRtJjixLLKIilLk7DXynF71C5wMMIfkOKN6om2ev2WVRjzaYsMZeyGm4fjIAlu6yix3YiSrnoO9LurvQZA==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XKfglPRk; dkim-atps=neutral; spf=pass (client-ip=2001:4860:4864:20::2b; helo=mail-oa1-x2b.google.com; envelope-from=seikhimran1010@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	t=1796918115; c=relaxed/relaxed;
+	bh=J0c/QD/XV+jQZ0lRP7DX+1EH1e0CZLUTl1Zhpu1vWs0=;
+	h=MIME-Version:From:Date:Message-ID:Subject:To:Content-Type; b=C/ryVHCfrgJ+e7VDMmsFCkja0oUa3l5YG36sZsDxl9uh/ax9DC1GgyxA+A88EMSJm33W7X/BMWiz2jqYOJN9vmH8cAR42+nVfCKQhj9RAR2heR4OlSBwT9x/472Qfv/DZcjZhVLtB7xkeZB/1lAPTVwosBhiuCNwEwFSjiiTKyAo0ds0KwIf9575ctYO7uUfcsCUEguAHdm80In9y+uscvVjzorhoxQx/YpvmRVd94fWRKYQNBiX14nzcx1RuIHUAJpL7EW2oyw3Dpcfej8G0Unj67kYCi2ETnyvWPN3nZic1e68OI9EaI5aqP1G5qVmchWM+U2CczZZvdYeN69CnQ==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w5OthDez; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::329; helo=mail-ot1-x329.google.com; envelope-from=seikhimran1010@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XKfglPRk;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w5OthDez;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2001:4860:4864:20::2b; helo=mail-oa1-x2b.google.com; envelope-from=seikhimran1010@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-oa1-x2b.google.com (mail-oa1-x2b.google.com [IPv6:2001:4860:4864:20::2b])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::329; helo=mail-ot1-x329.google.com; envelope-from=seikhimran1010@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-ot1-x329.google.com (mail-ot1-x329.google.com [IPv6:2607:f8b0:4864:20::329])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlcBP25Wqz30Vf
-	for <linux-erofs@lists.ozlabs.org>; Fri, 11 Dec 2026 02:31:40 +1100 (AEDT)
-Received: by mail-oa1-x2b.google.com with SMTP id 586e51a60fabf-4d37b7b345cso1369216fac.0
-        for <linux-erofs@lists.ozlabs.org>; Thu, 10 Dec 2026 07:31:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796916692; cv=none;
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlcjZ12Fpz30Yb
+	for <linux-erofs@lists.ozlabs.org>; Fri, 11 Dec 2026 02:55:13 +1100 (AEDT)
+Received: by mail-ot1-x329.google.com with SMTP id 46e09a7af769-8629fc8ad64so9954a34.1
+        for <linux-erofs@lists.ozlabs.org>; Thu, 10 Dec 2026 07:55:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796918110; cv=none;
         d=google.com; s=arc-20260327;
-        b=jzs+f4/2MH0Qe8xSdraJNvm0fq4uBiBfUOWqYcAioNIaIerHC1ergi+hFfWuYKnCtw
-         NhF6dtzksloD3kMmAKd1KSGAg94Zt4IKTFJ3DbcWOojS8G8kx2L+8g30wx4GaW80YxOD
-         q3xZIBoTheCUHa/Y8NvAhV30q921djFUHRXOlUlEHpSJuNpWxpXXSceXlfEWqIQXRoLR
-         wZIo+hJHk++CkNvruDyqt713k5yp0aOlgGf3N60C4lo4YfiNiY6cPNbpPZbXI7pQS+5V
-         WLsmlVtBNtNXHxkIzgPESUQJ/CA9ludKKNJpGm9L4Kw/Fs1gvGvJfadyIYZktE8ZH4Cs
-         ig9g==
+        b=mNB6DzIWu2ZriVE8/zphr/8f8/8yGZens/dZLXhWaVhCOSWabn/5+uYjnLcWv2VUMO
+         85+3264vpGP189iYUc18EqvB5hahEbSj/4eYAyDbjRAjIkEi6jCYEeNT9xGKcD72CtaB
+         DUMAycA0f4k6Vengjn0zQUOqfk6IORbsV6G/hjD/3WvuSrijUWjVHnPVgVcstSEVvnMp
+         vzBXpCJun+RCSGjn263lnlWTyBRd5MuXgfONnbzk6P4FWzRrWDMcz6hkJeRX3TicTYNj
+         jbu0Mi+YRhH73GMT8FIiEkgMvkLvzFfniKyzJvfQrdSlJu5376XkbU+5VURrWlbmKA1j
+         h+ZA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=6Pq1zUp0LUqt6+KAPvCZQfwox8UeXFZL2Fpynx8+rHQ=;
+        bh=J0c/QD/XV+jQZ0lRP7DX+1EH1e0CZLUTl1Zhpu1vWs0=;
         fh=wOhGMmq2KH+KOElLlPuS8ws9o9ArjDb4wH58JVHh4Vg=;
-        b=n5UCA64CAjxoX/02oT1epkC7Rki/hiJegVyJlI5TCVfQpdFFMVO+sQ4Zr2VzRoSlif
-         KUpHM6E1WrvBr4P71ktwK2mfbd5iX3e41T2CpgeF9EcK7K9EHH6noVronKcHTwY4flHf
-         g3Bh8Zd0+muYV/alWMCH+b7F8NxmFoJrBebMC/oJzoD2Yu8hRPvzZNIDZlVHLD8RorbS
-         K664c1Gh8+ncDfuCHr8G/vcX/F/8/JmYlakt7cQJZHHVgBBsVTGGEPnkwo/oimm2FkDD
-         i/ho9cbFX9Jo2+4Sj+vxH5LxCdRSTb+uhQFt3cb5t96Ze6p7jcjr1tMupDC6q5hM/2gC
-         3SXw==;
+        b=qUCGshrS+GuzODT//z9U5turb4QLoDdByhxmErADQvG41COhfu53r+JuqaW0MGHijN
+         iDssvP/gr4oeDjqFoVljR4daUCSDSGqWzTPra9uMJn6/IB1DZD6Gb3DNNh1LwD/PyDDk
+         NWP/hO73o8xkLm/Ij2qT+YNjVKEY6hwtpvZseWLqIoiiddp+bPYbUFBwWm31uG8cXOTl
+         4Op+leuv+NQy5Tv51OYa/FEA5cbUKq7sbXiveTkNEl9bSmCzYdkAshL/YdCqAOrX2egn
+         IdH6dkQ6bisay5INlfeN/h9qMmLqDl2ibe/a6bnEiqR9G4UoASQ0htqkX3Ma6Jy0nOZu
+         +oDw==;
         darn=lists.ozlabs.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796916692; x=1797521492; darn=lists.ozlabs.org;
+        d=gmail.com; s=20260707; t=1796918110; x=1797522910; darn=lists.ozlabs.org;
         h=content-type:to:subject:message-id:date:from:mime-version:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=6Pq1zUp0LUqt6+KAPvCZQfwox8UeXFZL2Fpynx8+rHQ=;
-        b=XKfglPRkziSSYsOlxBLvJTzKjueoohwsldFEHF/JdSuwRSTWVArW9xM2zgcz3z5Vf9
-         B4DbZKmqrRp+eRYrConRpkQg2tl/uhRDtTZ1ZzIpLziWGIyUFwOtOv3Bm3U8fvD5U3l3
-         y0ppMAydG4+Xmk8SxyupV3p5WhvvgbrW3KXd3qrx8H+nq1WnVqNswucZoMk/fOdc61W3
-         PSQv+7xh7FzSpkN47Vb4QFwvuDj1DHiRhliyGzIGHczP8YItF4AV7FGYXTvMf4Opwc7E
-         BEEH/Po76b/prUiZruP4rrNBnuksKHelmhnZ+MnzvoBo2saWQL81AcfRMmXQ7WyIGGh8
-         n0Sw==
+        bh=J0c/QD/XV+jQZ0lRP7DX+1EH1e0CZLUTl1Zhpu1vWs0=;
+        b=w5OthDezgZmLvJD2pOfzR6NQUELhTmFUZ6xzxclV5G7IAhGaXeBSzoSORKdCIj/VbZ
+         aqKqgUjdeVm/S++kPRLafSFTqwHYiZTB5z7mFBrBdB/aGjOKiq0m6SbUgeVwrcgG8wMS
+         xxlRiayDM1SoNwmKiCd28X8hxOR5dno5EBY4C1qnEfKRcEG1TyIyP4W4oGeW+vL1JiJt
+         KNEyUGz5s9q/jF/BMTvZWcHyfWSqbdS78i0muqxY7VXiBEQb14kALcj/OXr7TnrgG8t/
+         4Egfi+tHxoX6OSoYk22LLZ1JrKcAwJvMWBQpVisWWxsZ8la39Fv0d82aC6q/5S0ifqDZ
+         Ojgw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796916692; x=1797521492;
+        d=1e100.net; s=20260707; t=1796918110; x=1797522910;
         h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6Pq1zUp0LUqt6+KAPvCZQfwox8UeXFZL2Fpynx8+rHQ=;
-        b=yzD49x9jCBSEF9FHTZ+GxCaxgFx5Czsc+dEgFg+t/Z/XjaMg/nw07fadSKXQklSiBC
-         H27oXnTSdLS3jl07XMnFqG3MUem2e3LDP0RIhuwnbFgsKxL9r0c1occ3k4pDdt2YTtpl
-         23moPbWu3XXWYknHmzusFU4I1HZIz2L/hQLJnl17m5TyC6kB7Gp1ls6A/ln8+fEJd/ys
-         D7VgDPuHk1NHo7MlmZ122nj7YjaBK2q0UD1n5/VSar6ljoje93MENfaSQMoYdbvOucDt
-         +sCLRYYkocJfPnl6RwsLZUAgWuLKVevkbPWY41S47EpMB4ZEhAWFr1PRRVoEkdDTHNIa
-         CfvQ==
-X-Gm-Message-State: AB4q+uEfClhZdl/aUQAFnC1+fIyL1FlJyrMVQCAQRJueMFpQsYym/k+c
-	2u/i/l0E9vn8HSKZhfKByLHbnzec3kr5ToWKe8QSHjfQDX9IKsI7lZ8znttqmLzZwo/ckyReJ3W
-	u0mJywi8OLphPxWphuAtKjH1162GZnYGN4A==
-X-Gm-Gg: AZFdTZfaevC9gbHFoL0keBNtAEv6DGV1w8Ir0FuOg+cuxVfJ9nkitEYxDR42X+Yo5c2
-	QF1B4kTIvlhwZF67BZgt+AOuBuDG2XQzUGD68ZWPC1WbQ4mq0pU8LYbly23M0Zk4nReIyw9Ya+s
-	TZV3xKme8wK4I3odxncetlzYqoDBtS6WA17swPABzO/VjvqTnW57SgeR+slkzLNrgFyvhr7JuQ6
-	zatH/8AJ9Gh2OcNNkBQH0QwsvqcXHqms+2yuXdv37fkoGYypYzjkrY64eKn9elw7CUL7ZjLgsOY
-	RU3UweVGVV0mNBGWaBST0qRWssmGWzJ2dKpulR/0KCSvTbDMsxbx0ZDwWMoWMS8A7rGxMxArkrK
-	RR/+6QXeE72gQc+y+qPmyvV+J4ePTCJHRDSQ=
-X-Received: by 2002:a05:6870:b3ec:b0:493:186e:b51 with SMTP id
- 586e51a60fabf-4f512cd45f2mr4858511fac.20.1796916691799; Thu, 10 Dec 2026
- 07:31:31 -0800 (PST)
+        bh=J0c/QD/XV+jQZ0lRP7DX+1EH1e0CZLUTl1Zhpu1vWs0=;
+        b=O0vSSglRKc3xWumYNSr2+SHj8eFDijpVL7UeY6RSU1jz6ZIp6ht5kmSGSvEhOKj2GB
+         xw6Zd3zsBONAfHDfvgsO5YQBoe1GiGhwnNen9zvizBZhET+3ReCCHTQV66e8RNEtXl/U
+         US8E7EpGx+Oycyc5ZYmGANmwMDrvax72/BdAggAiC4LkEuChjk7O5fHJaIFxyluh8mcR
+         kU+pMxit2NvRfnnAmhiSZpF9HAwY0nfi9nflOnmwZV+lr5U1OjhnaH+l7YrsM+Vv/MIw
+         XDP1I02w42e38LBWV/eAt43bRUZwC/xF8FCRV/f4gjSZwRPOORw+4UZlB18mLg9X0vnd
+         sQnQ==
+X-Gm-Message-State: APuU4Z+TX9ypqi1LvI7PG7L9VNgkTPdjquYS6LCw49Vyrlt7u55HuqFM
+	mparWQiOli9AamoLQW42INzPhroMX+pvb3+gdGkpi0B8mDCbD3cqnzpMMXdvsROS2CxNKlWZOm7
+	YBMwg6KWWd52YXnYdoyPNb7hrgYeo82vhaQ==
+X-Gm-Gg: AZFdTZdughEA0XBuzXhG3TkikR3L0K8HkXaAvcnyFIdtloBi3BLmnpHf3OBe0+YmH6K
+	dqrlv3VRjucAMjBzXWDs02WKBvc40J6Vw87Sb3YgELFHxpIz6h2fyDmw7S7W+1ZnGSXeSFU0U5f
+	2/hLA3r+FLHJyl1p8YQg3tzoT5V50hIPeCvAykEt/DhhGG7XZFvnhffIqxref4P4bWJwnBkKvun
+	ukZ10Rvv3TMYzJHxXpoUP5pQtMLBd1JpgSrfIREk4BTeGmx8zTOu/Fo33SfTNSoV1NmaLmO+3ui
+	+xmmBdY1C1qER/cQrp9q2DpFj90LzQPDlamvU03wYsz0EM3e88AEUf9Z2GT27jUW8LKviEpJaYz
+	f2iPKK2XxgsM4Y2NPQ0Y/HKge5xUMSvWC+gg=
+X-Received: by 2002:a05:6830:45a3:b0:864:4a26:34a with SMTP id
+ 46e09a7af769-8644a2605d9mr2767208a34.31.1796918110348; Thu, 10 Dec 2026
+ 07:55:10 -0800 (PST)
 Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Thu, 10 Dec 2026 09:31:30 -0600
+ Thu, 10 Dec 2026 09:55:09 -0600
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -99,103 +99,68 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 From: Seikh Imran <seikhimran1010@gmail.com>
-Date: Thu, 10 Dec 2026 09:31:30 -0600
-X-Gm-Features: Aa3M54qTMI009glJNR6Rmrl26YJ76z_XAxAM2Ag2DNbtLTBul1aeDzDpTZ8ZD2g
-Message-ID: <CAK_UmHQ-87x0TAByOptTooL=bmNjdVpbDxuoFW9V1yvuEZ-fcw@mail.gmail.com>
-Subject: [PATCH] erofs-utils: lib: zero spare space in metadata blocks
+Date: Thu, 10 Dec 2026 09:55:09 -0600
+X-Gm-Features: Aa3M54rrBpExOU5xVRFHdOau5TJWHql1EKWGZP-LtwGP14xuc90pulasfIZTrkQ
+Message-ID: <CAK_UmHSgR7sSm4P_9s7RMS+maKWbi7emfSsh4h4m3iefA3dAnw@mail.gmail.com>
+Subject: Question about submitting erofs-utils Issue #38 patch
 To: linux-erofs@lists.ozlabs.org
-Content-Type: multipart/alternative; boundary="0000000000001b12f0066249455f"
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+Content-Type: multipart/alternative; boundary="000000000000a86d990662499943"
+X-Spam-Status: No, score=0.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,HTTPS_HTTP_MISMATCH,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---0000000000001b12f0066249455f
+--000000000000a86d990662499943
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Hello EROFS maintainers,
 
-I=E2=80=99m submitting this patch to address Issue #38 (
-https://github.com/erofs/erofs-utils/issues/38
-<https://www.google.com/url?q=3Dhttps://github.com/erofs/erofs-utils/issues=
-/38&source=3Dgmail&ust=3D1797003090505000&sa=3DE>),
-where unused space in EROFS metadata blocks may retain stale data when
-writing to a target that is not zero-initialized.
+I=E2=80=99m working on Issue #38: =E2=80=9CDirectory Block Spare Space Is N=
+ot Zeroed=E2=80=9D in
+erofs-utils and have prepared a fix.
 
-The buffer manager writes the actual contents of metadata buffers and the
-tail of the last block in each buffer block. However, alignment gaps
-between buffers may remain unwritten, and tail zeroing can be skipped when
-deferred buffers are still present. On regular files, this issue may be
-hidden by ftruncate(), but block devices do not necessarily provide
-zero-filled space after discard.
+I=E2=80=99ve committed my changes and pushed them to my fork:
 
-This patch addresses these gaps by:
+   - Branch: lib-zero-metadata-spare-space
+   - Commit: 9f3dcdfa41de5fc98bfbe9991fb4e698fd8e3fbd
 
-   - Zero-filling alignment gaps through dedicated buffers handled by the
-   normal flush path.
-   - Ensuring block-tail padding is zeroed even when deferred buffers
-   remain.
-   - Explicitly zeroing alignment padding before compressed extent metadata
-   is written.
+I tried to open a pull request on GitHub, but the repository says that the
+owner has disabled pull-request creation.
 
-These changes aim to ensure that unused metadata space is consistently
-zeroed without overwriting valid metadata.
+I noticed that EROFS contributions are handled through the mailing list, so
+I wanted to check the preferred process before submitting the patch. Should
+I send the complete patch inline as a plain-text email to this list for
+review?
 
-I have built and tested the changes locally, including reproductions using
-pre-filled output targets. I would appreciate your review and feedback on
-whether this approach is suitable, particularly regarding buffer handling
-and error paths.
+I=E2=80=99d appreciate your guidance. Thank you for your time.
 
-Thank you for your time.
+Best regards,
+Seikh Imran
 
-Link: https://github.com/erofs/erofs-utils/issues/38
-<https://www.google.com/url?q=3Dhttps://github.com/erofs/erofs-utils/issues=
-/38&source=3Dgmail&ust=3D1797003090505000&sa=3DE>
-
-Signed-off-by: Seikh Imran seikhimran1010@gmail.com
-
---0000000000001b12f0066249455f
+--000000000000a86d990662499943
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<p>Hi,</p>
-<p>I=E2=80=99m submitting this patch to address Issue #38 (<a href=3D"https=
-://www.google.com/url?q=3Dhttps://github.com/erofs/erofs-utils/issues/38&am=
-p;source=3Dgmail&amp;ust=3D1797003090505000&amp;sa=3DE">https://github.com/=
-erofs/erofs-utils/issues/38</a>), where unused space in EROFS metadata bloc=
-ks may retain stale data when writing to a target that is not zero-initiali=
-zed.</p>
-<p>The buffer manager writes the actual contents of metadata buffers and th=
-e tail of the last block in each buffer block. However, alignment gaps betw=
-een buffers may remain unwritten, and tail zeroing can be skipped when defe=
-rred buffers are still present. On regular files, this issue may be hidden =
-by ftruncate(), but block devices do not necessarily provide zero-filled sp=
-ace after discard.</p>
-<p>This patch addresses these gaps by:</p>
+<p>Hello EROFS maintainers,</p>
+<p>I=E2=80=99m working on Issue #38: =E2=80=9CDirectory Block Spare Space I=
+s Not Zeroed=E2=80=9D in erofs-utils and have prepared a fix.</p>
+<p>I=E2=80=99ve committed my changes and pushed them to my fork:</p>
 <ul>
-<li>Zero-filling alignment gaps through dedicated buffers handled by the no=
-rmal flush path.</li>
-<li>Ensuring block-tail padding is zeroed even when deferred buffers remain=
-.</li>
-<li>Explicitly zeroing alignment padding before compressed extent metadata =
-is written.</li>
+<li>Branch: lib-zero-metadata-spare-space</li>
+<li>Commit: 9f3dcdfa41de5fc98bfbe9991fb4e698fd8e3fbd</li>
 </ul>
-<p>These changes aim to ensure that unused metadata space is consistently z=
-eroed without overwriting valid metadata.</p>
-<p>I have built and tested the changes locally, including reproductions usi=
-ng pre-filled output targets. I would appreciate your review and feedback o=
-n whether this approach is suitable, particularly regarding buffer handling=
- and error paths.</p>
-<p>Thank you for your time.</p>
-<p>Link: <a href=3D"https://www.google.com/url?q=3Dhttps://github.com/erofs=
-/erofs-utils/issues/38&amp;source=3Dgmail&amp;ust=3D1797003090505000&amp;sa=
-=3DE">https://github.com/erofs/erofs-utils/issues/38</a></p>
-<p>Signed-off-by: Seikh Imran <a href=3D"mailto:seikhimran1010@gmail.com">s=
-eikhimran1010@gmail.com</a></p>
+<p>I tried to open a pull request on GitHub, but the repository says that t=
+he owner has disabled pull-request creation.</p>
+<p>I noticed that EROFS contributions are handled through the mailing list,=
+ so I wanted to check the preferred process before submitting the patch. Sh=
+ould I send the complete patch inline as a plain-text email to this list fo=
+r review?</p>
+<p>I=E2=80=99d appreciate your guidance. Thank you for your time.</p>
+<p>Best regards,<br>
+Seikh Imran</p>
 
---0000000000001b12f0066249455f--
+--000000000000a86d990662499943--
 
