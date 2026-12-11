@@ -2,53 +2,82 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 729BB606A31D
-	for <linux-erofs@archiver.kernel.org>; Fri, 11 Dec 2026 02:08:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE8B2606A31A
+	for <linux-erofs@archiver.kernel.org>; Fri, 11 Dec 2026 02:32:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=tencent.com header.i=@tencent.com header.a=rsa-sha256 header.s=s201512 header.b=Fuqgk4OA
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FH1Pud7p
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jltKT6GP3z2yYY;
-	Fri, 11 Dec 2026 13:08:45 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=43.155.80.173
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796954925;
-	cv=none; b=Qz6BNz38KJSBUzRxwKiY28g6rOQ+ZiSfOLidrFQDLAcidHUmyJLQnyYN6T4dk/oN9WcExmoW6V3WtMNi+0iOIXO0dA32S7Y4MNhwf4cQU1MP8t0b956e16GZDvpGYwzaBXHsLk2TsuZIylSF/lPQYTyCB2ewNMjLrMUDbwp0Rt+iZQBKetVciuLggQr91ucEBNz3hOU5Gt8wu36Y8rGhn8QN4B8FfRhsLKs6FVsa+OodmbDS7q6twqejAzKM+1ciRizpDdRfovlh87A73D7U7pcDMOtBkRAAUpGnz2wewIR6XL0XG+2VeMTcPpIuUJtHv8+wTRAG40FLAgCvBlir4g==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jltrL3d1tz2xf8;
+	Fri, 11 Dec 2026 13:32:02 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::52a"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796956322;
+	cv=none; b=H/ptq6c9aWwy+fe8hilDyecyFUJJaJ5jKcnPalvW5b3GKV71roLpZY626R8S/244Fe5pEmNK9AM6ynRJFs1+6LAbISfxHsPlXFL+6oxt11xcwcmokWGctwrT2rxtOlBLanHWr1vSNI4wnyV6aU+LNR7Ac4t3D80zCKm79+oPGiQOObLMS6QIzC+jyUDGw8Elz6TB9EMJD+lFgmIlaQFlikaBs43/Dzww6BaVLvfQvE6uF9qI8ZoQRoNO6B/Vdbmf8nF6QTV893a2RRJiSEqQgqzhTOaVwXLTNcbhFhEFlhqKvrXYubFcY8sZzYTFxIgTMC1yPYOvaS0tEkiH31AbUg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796954925; c=relaxed/relaxed;
-	bh=7ZWSmu5azccP5eLyXsSXunxG/VgoPeKunHD6cRmiZRw=;
-	h=From:To:Cc:Subject:Mime-Version:Content-Type:Date:Message-ID; b=kFA32mM0x6PSotZdXExFd7/nYBLHzmjVOlmyrBl0gckJbBgQNpx7WeRfbKh0bmFJaMYKiV0CFS3NfvcWjOAXgAdOkYuvBHJji/2Psg9k70qWLtSWOmTip3Uh6w0BW4HXFyXX5sNGZGsjmndLEIm4prCru1ezQVzXxtLMFT1g1spIGOFow1T1XWegPTJalOqtiNo4xOU9LJ+jUstYGH0Ya46F6oNLlws7iFZCthzjJSuaSKOU+mp19AXbeO354S+AgFdydfy51DUO85oB9nmDyM2vAQrcEQam0w3hnXQRmEYrX8DB9Zj1CXx83rPn4BU+J2PoCzzmIx2eNavmj+NoaA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=tencent.com; dkim=pass (1024-bit key; unprotected) header.d=tencent.com header.i=@tencent.com header.a=rsa-sha256 header.s=s201512 header.b=Fuqgk4OA; dkim-atps=neutral; spf=pass (client-ip=43.155.80.173; helo=bg5.exmail.qq.com; envelope-from=hudsonzhu@tencent.com; receiver=lists.ozlabs.org) smtp.mailfrom=tencent.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=tencent.com
+	t=1796956322; c=relaxed/relaxed;
+	bh=ziCirWPU7TKZlimGRXF2BFiPzdaLAHHx3NaInWjbld0=;
+	h=Content-Type:Message-ID:Date:MIME-Version:Subject:To:References:
+	 From:In-Reply-To; b=oukpptn4hfXvSWj6scWbBTCgBE3K5IU1y6plFf95RNHT6Zzk9OZsQTq+sRH8/TTD63G+r60/1cK43Dywb+1VOr1QFZND4ryPPVTUBH/qm2WwIEvdTGyvBQOs2TRqXO8FKxz5E7XCMdjd6EsZv9rZFouHspuD96dTdJ8Y43Fv8CeUEHFq5KiEwkhYoNf547qHT2qFsbNCCIFUIV7LYB8MYoL/ZEJAZgOZaflIyusGvctQCPPpnJh35EblFKimODTwI2piVtqG4kOwfPVRhzaHSuTAt7CMDbOIViAqLPQM6EDTNg5uQOHbVyaqMO/Eg6vhPqnhSb5VdKQy2H77RZRrpg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FH1Pud7p; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::52a; helo=mail-ed1-x52a.google.com; envelope-from=stopire@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=tencent.com header.i=@tencent.com header.a=rsa-sha256 header.s=s201512 header.b=Fuqgk4OA;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FH1Pud7p;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=tencent.com (client-ip=43.155.80.173; helo=bg5.exmail.qq.com; envelope-from=hudsonzhu@tencent.com; receiver=lists.ozlabs.org)
-X-Greylist: delayed 331 seconds by postgrey-1.37 at boromir; Fri, 11 Dec 2026 13:08:40 AEDT
-Received: from bg5.exmail.qq.com (bg5.exmail.qq.com [43.155.80.173])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::52a; helo=mail-ed1-x52a.google.com; envelope-from=stopire@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-ed1-x52a.google.com (mail-ed1-x52a.google.com [IPv6:2a00:1450:4864:20::52a])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jltKN3XzTz2xcB
-	for <linux-erofs@lists.ozlabs.org>; Fri, 11 Dec 2026 13:08:39 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tencent.com;
-	s=s201512; t=1796954900;
-	bh=7ZWSmu5azccP5eLyXsSXunxG/VgoPeKunHD6cRmiZRw=;
-	h=From:To:Subject:Mime-Version:Date:Message-ID;
-	b=Fuqgk4OAfAqH015sJRNNmKrWChNfubxN6Qm8HxIqu6ukUXlfe7MsRCZo7AYXNsO2B
-	 cL/UnPk5GksGrxvcmzhTLSxmbgHI2LpcdiME5R3XHUEySa0djUp7PeaI4hDNNJJhW0
-	 2w9sF/Ar1qIHDnTsqSEcUojNT+GMXHLnEgAedyFI=
-EX-QQ-RecipientCnt: 3
-X-QQ-GoodBg: 2
-X-QQ-SSF: 00400000000000F0
-X-QQ-FEAT: D4aqtcRDiqSN3tuOffohNHddJMApYfk9T+2nnYTswnw=
-X-QQ-BUSINESS-ORIGIN: 2
-X-QQ-Originating-IP: 71YVch+nZl41kqdG6tItawNuZIK1yGLD94Gg6hBRgYA=
-X-QQ-STYLE: 
-X-QQ-mid: lv5gz7b-3t1796954555t89a1b203
-From: "=?utf-8?B?aHVkc29uemh1KOacseaJv+Wuhyk=?=" <hudsonzhu@tencent.com>
-To: "=?utf-8?B?R2FvIFhpYW5n?=" <xiang.gao@docker.com>, "=?utf-8?B?bGludXgtZXJvZnM=?=" <linux-erofs@lists.ozlabs.org>
-Cc: "=?utf-8?B?TEtNTA==?=" <linux-kernel@vger.kernel.org>, "=?utf-8?B?R2FvIFhpYW5n?=" <xiang.gao@docker.com>
-Subject: =?utf-8?B?5Zue5aSN77yaW0ludGVybmV0XVtQQVRDSCB2MiAy?=
- =?utf-8?B?LzJdIGVyb2ZzOiBhY2NlcHQgZmlsZSBkZXNjcmlw?=
- =?utf-8?B?dG9ycyBmb3IgZXh0cmEgZGV2aWNlcw==?=
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jltrJ0RBtz2xcB
+	for <linux-erofs@lists.ozlabs.org>; Fri, 11 Dec 2026 13:31:59 +1100 (AEDT)
+Received: by mail-ed1-x52a.google.com with SMTP id 4fb4d7f45d1cf-6b894d9a075so374218a12.2
+        for <linux-erofs@lists.ozlabs.org>; Thu, 10 Dec 2026 18:31:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796956315; x=1797561115; darn=lists.ozlabs.org;
+        h=in-reply-to:from:content-language:references:to:subject:user-agent
+         :mime-version:date:message-id:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ziCirWPU7TKZlimGRXF2BFiPzdaLAHHx3NaInWjbld0=;
+        b=FH1Pud7pvxQzDMhoCuSOE2NYUa7OGn+M9nCivKx5jiokH+hu9yRTD1UQkLv9O6/hh7
+         poQ4sjUlc41d2IzYxlHMC+cYXa0Q+qKZcb7MQd34sfQ2bHlExEHAD9YmZvauKd3/znx1
+         QpGE+8LdKe5Bk47xHY4glI1AyxGC82gZnKkrboHaC/5c3JnLcmzSRJk5h/nHFo9ppum0
+         7R8HU+nY0AgIDq5bXj8Qv74Ju00CesEHRM8Iyef5pzuIUZXqCZyaLtxY6xlbedISz3Jy
+         ETNedHGcKF1s59Bsl7sK72KIDA7W2i2Ia8enurBLhQYP33y4ydJaVpHq+Nm3JDqYgct1
+         rp8Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796956315; x=1797561115;
+        h=in-reply-to:from:content-language:references:to:subject:user-agent
+         :mime-version:date:message-id:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ziCirWPU7TKZlimGRXF2BFiPzdaLAHHx3NaInWjbld0=;
+        b=UBt/2OXP7sQ4zkASQoLvPtYtufOfPDxRCvQMkH8SqEMGl5MAJ1TLiu7iAvQ+eQk9eI
+         BRzb0i2ZChehzfA2eL3mY/TD1UjAc/3SKjFonubUf2ky/m/nmvjy0MyidrxluvJT+053
+         QTwUqiKtGlyvPb7HEoeLGobzsiW9qxBDpGNc8K3gE0SYEs6zuaNYYeQSPWZU23te02H1
+         FmGx8YixvcZmEGRio9+r25thibXkaCRPyPvHO2XpbkWPNaKdKCWS5JQWGoglAGfmHMQw
+         3CQOMo5WFeS6cBdXiS4NyS6HonfoofMUsHPPUNjJpEhbJ8nOwn236KLQqgWoedK5APfT
+         p31w==
+X-Forwarded-Encrypted: i=1; AL+hErFqqNVNz5nkg4Grsb7M/Fe77nmb2Dxbyb+xX+fPvzuypHKD31wGBj3G8Hql3wJ7DamudFjN/DzZVq/znA==@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uGyQ5xDeE6LvYtKTxjy+yzU93ip1G3WqCi+ixw1Q4yzIasEELxO
+	EHWlZOeggBxMTJzEe7u8eFiJ2DZ2qdgdJtoHvftYVcEG+QGKVQ4x193G
+X-Gm-Gg: AZFdTZf9cMaSZPeUy+aSrAYxt7X5KjTOQey9PlCBIDHbSJcjiFSSefx8aq/ELXX/Qnu
+	MhscRZsInOK1Ltwhd0bKbzuWisS8PU5XUOHcld/yGFObx3PFUyrkGWd1g70lVMZM/TzxWRkyMcj
+	7nJibv5XzrnYTR899bN2gqUiXyeEv+/4tnJT0mA9f4PX8tbIH4eGXymq0tOh0Z8urSWqBPPjVPV
+	9GpjRHE33TUrTf70sRevNWpuqD6M8fEpoHTU43B4o7uINfO4u6A3qdtJ/YwqIGWHnj/eD30d5Z3
+	coDO43OI59UGpkEdiqtURNPZ2o5OGsF2TzRdqabKPCuuP8NXllLN0Fi8ad53KC40+7XFxQ2xmy1
+	P/vg6AqW5eN1r9SqqMKPsPqy9SFZv2FTnlNH3mRiFlfZoEaXxvh3I/HL4PGz0mc+vXRH9vDhMTJ
+	aagrmjiY9WTD34YHVJMF23+jX/YJkb+giaMqtK68MITQpMzfWN2rRcePeWFbHZcd8FF6pDr8sk0
+	KKEZtIw8dL3h5BLb/XeCqbNFaWKyqFo+0LA80JZ297Fd8RQy6bdgQxS83WohUpurXIv5hOO7L2u
+	IHd9NgT5PwSybQX4IFDAzz6yCxd1hfdy6m2kXNDPT3EyAg==
+X-Received: by 2002:a05:6402:914:b0:6b8:818d:520c with SMTP id 4fb4d7f45d1cf-6c169142997mr725847a12.5.1796956314825;
+        Thu, 10 Dec 2026 18:31:54 -0800 (PST)
+Received: from [127.0.0.1] ([124.70.231.37])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c160a3c9f8sm330414a12.28.2026.12.10.18.31.51
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 18:31:53 -0800 (PST)
+Content-Type: multipart/alternative;
+ boundary="------------98bO2C0Lcn9nYbIwH9HC9idU"
+Message-ID: <f00df80c-08d9-45e8-84d7-79876a40ad3d@gmail.com>
+Date: Fri, 11 Dec 2026 10:31:48 +0800
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -59,162 +88,115 @@ List-Subscribe: <mailto:linux-erofs+subscribe@lists.ozlabs.org>,
   <mailto:linux-erofs+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: multipart/alternative;
-	boundary="----=_NextPart_6B1B59BB_DE5BDA60_24255727"
-Content-Transfer-Encoding: 8Bit
-Date: Fri, 11 Dec 2026 10:02:35 +0800
-X-Priority: 3
-Message-ID: <tencent_348CE5C741256D3615D83480@qq.com>
-X-QQ-MIME: TCMime 1.0 by Tencent
-X-Mailer: QQMail 2.x
-X-QQ-Mailer: QQMail 2.x
-X-QQ-ReplyHash: 2180128996
-X-BIZMAIL-ID: 674965517931122426
-X-Address-Ticket:version=;type=;ticket_id=;id_list=;display_name=;session_id=;
-X-QQ-SENDSIZE: 520
-Received: from qq.com (unknown [127.0.0.1])
-	by smtp.qq.com (ESMTP) with SMTP
-	id ; Fri, 11 Dec 2026 10:02:36 +0800 (CST)
-Feedback-ID: lv:tencent.com:qybglogicsvrgz:qybglogicsvrgz5b-0
-X-QQ-XMAILINFO: NZ6J0R8zuoutgLBRwY2ylngheHcA0QeCw6QcdjQlbByX+Oj7zAQinpci
-	uRPGsNxR4jW0gUTTrRDmSzz2axHii4Qb9f9+F197OQ14+EfofSSsXfF9zITHXPChcbtNaZ7
-	rLfV2BUqTA1YdI+dEjPIGTpMhXGhCBdw8FJgSYf9p+wjfqNhs5pCigy5rq4+JBoa8GRFKGK
-	cLBBp60QUsDWz2eG6uwcCbkUgr7gJw5M4/tbiRmTGaPmmrrfhsoDTBr5rqZUkaW8Zp9dn6P
-	/IzNsGryuy6ES3JxppCnNDN/ICV7SAfRVuoLkL2O2qNHZSUmrDXRWCRsb3T94sjK33zurm5
-	TWy1La0pOTAdcPkPriDQa26FyueG6f/KQKuLr7TKFTYmfEtWV8EcVesYVZpQOfWHQcWUZ5m
-	CX7KARTbUY3hxI/3guXesgMFlje9zIuLkqezdNPSQ4wk9Fazho5dZWdRj8xnGh66obpaXA4
-	LFV/eq0fo8mjp7drvOXqLfMXBf6KAzdLDv8n9mkWqSpfHqwy7RawOw6sIvPHZEAmcRBtyH5
-	UYoMoP/w+sCSonHymrdzXtSWMALapfUqkeISDWsCdwslyp1PG1/eZlDtSQCmekOl0y4ezkj
-	IMMkPP3CKoZvyjqRj3fLMCnOFDBB1QirsnsdOGAh7gRb0dBJGKd1C4+XVzMNFVAebTF9g3i
-	NB7n4yE4Rkc3uzGww0A1D135Penj43I43y4Xxy0ktEOxItnY4G8fVsqh2bVnzXXUUJMv7DK
-	ZO1IJ7k6NDCG9+KQVpC7BpnHarYPnhPRciZ9HphXlHalL8r33lbxZVXkT9RRuyfQBkslaEm
-	yPvH8jpXof8Ik3CiQukoKvHfeWMaiUqfep8yXCh/XwiqvkBMSWCVXU+W6lxcmjiRrWquPcs
-	1ZvwSHf8u4iaJc+l/2IDHuPPtTbjFGbuiExz6FHGXwkrZcOVW4CpfN1QAcM2AiLxBQVzeUl
-	OdqJBY9BPmJ3QDzpFuiaiQ7gX/OexI1lwTERIZOBLud/xDE4b0gQ92nOzPYX4EsNTlPMmw6
-	/j43yCEVTxkhO9kKRX/voZw3g/G04KRfUP4RHvIGjbtNEBFrwIGwBsi/x1RTQmOv84G/bOJ
-	G42o7dC0lkYTTZeBI38MFE=
-X-QQ-XMRINFO: OWPUhxQsoeAVty+cU041QXjo9h0OJpcvQQ==
-X-QQ-RECHKSPAM: 0
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MSGID_FROM_MTA_HEADER,SPF_HELO_PASS,SPF_PASS autolearn=ham
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: Question about submitting erofs-utils Issue #38 patch
+To: Seikh Imran <seikhimran1010@gmail.com>, linux-erofs@lists.ozlabs.org
+References: <CAK_UmHSgR7sSm4P_9s7RMS+maKWbi7emfSsh4h4m3iefA3dAnw@mail.gmail.com>
+Content-Language: en-US
+From: Yifan Zhao <stopire@gmail.com>
+In-Reply-To: <CAK_UmHSgR7sSm4P_9s7RMS+maKWbi7emfSsh4h4m3iefA3dAnw@mail.gmail.com>
+X-Spam-Status: No, score=-1.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 This is a multi-part message in MIME format.
+--------------98bO2C0Lcn9nYbIwH9HC9idU
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-------=_NextPart_6B1B59BB_DE5BDA60_24255727
-Content-Type: text/plain;
-	charset="utf-8"
-Content-Transfer-Encoding: base64
+Yes, please send the patch inline as plain text to this mailing list 
+using `git send-email`.
 
-UmV2aWV3ZWQtYnk6IENoZW5neXUgWmh1IDxodWRzb256aHVAdGVuY2VudC5jb20mZ3Q7DQoN
-Cg0KDQoNCg0KICAgICAgICAgICAgICAgICAgICBHYW8gWGlhbmc8eGlhbmcuZ2FvQGRvY2tl
-ci5jb20mZ3Q7Jm5ic3A75ZyoIDIwMjblubQxMuaciDEx5pelIOWRqOS6lCAwOjM5IOWGmemB
-k++8mg0KDQpGcm9tOiBDaGVuZ3l1IFpodSA8aHVkc29uemh1QHRlbmNlbnQuY29tJmd0Ow0K
-DQpBbGxvdyBwYXNzaW5nIHJlYWRhYmxlIGZpbGUgZGVzY3JpcHRvcnMgZm9yIGV4dHJhIGRl
-dmljZXMgdGhyb3VnaA0KRlNDT05GSUdfU0VUX0ZELg0KDQpTaWduZWQtb2ZmLWJ5OiBDaGVu
-Z3l1IFpodSA8aHVkc29uemh1QHRlbmNlbnQuY29tJmd0Ow0KQ28tZGV2ZWxvcGVkLWJ5OiBH
-YW8gWGlhbmcgPHhpYW5nLmdhb0Bkb2NrZXIuY29tJmd0Ow0KU2lnbmVkLW9mZi1ieTogR2Fv
-IFhpYW5nIDx4aWFuZy5nYW9AZG9ja2VyLmNvbSZndDsNCi0tLQ0KdjE6IGh0dHBzOi8vbG9y
-ZS5rZXJuZWwub3JnL3IvMjAyNjExMTIwMjU0MzkuNjI1MTEtMS1odWRzb25AY3l6aHUuY29t
-DQombmJzcDtmcy9lcm9mcy9zdXBlci5jIHwgMTAgKysrKysrKystLQ0KJm5ic3A7MSBmaWxl
-IGNoYW5nZWQsIDggaW5zZXJ0aW9ucygrKSwgMiBkZWxldGlvbnMoLSkNCg0KZGlmZiAtLWdp
-dCBhL2ZzL2Vyb2ZzL3N1cGVyLmMgYi9mcy9lcm9mcy9zdXBlci5jDQppbmRleCAxYjAyZTdj
-MWNjNGMuLmNiOGZiZGIxZGJkMSAxMDA2NDQNCi0tLSBhL2ZzL2Vyb2ZzL3N1cGVyLmMNCisr
-KyBiL2ZzL2Vyb2ZzL3N1cGVyLmMNCkBAIC00MjAsNyArNDIwLDcgQEAgc3RhdGljIGNvbnN0
-IHN0cnVjdCBmc19wYXJhbWV0ZXJfc3BlYyBlcm9mc19mc19wYXJhbWV0ZXJzW10gPSB7DQom
-bmJzcDsJCSZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyBlcm9mc19wYXJhbV9jYWNoZV9zdHJh
-dGVneSksDQombmJzcDsJZnNwYXJhbV9mbGFnKCJkYXgiLAkJCU9wdF9kYXgpLA0KJm5ic3A7
-CWZzcGFyYW1fZW51bSgiZGF4IiwJCQlPcHRfZGF4X2VudW0sIGVyb2ZzX2RheF9wYXJhbV9l
-bnVtcyksDQotCWZzcGFyYW1fc3RyaW5nKCJkZXZpY2UiLAkJT3B0X2RldmljZSksDQorCWZz
-cGFyYW1fZmlsZV9vcl9zdHJpbmcoImRldmljZSIsCU9wdF9kZXZpY2UpLA0KJm5ic3A7CWZz
-cGFyYW1fc3RyaW5nKCJkb21haW5faWQiLAkJT3B0X2RvbWFpbl9pZCksDQombmJzcDsJZnNw
-YXJhbV9mbGFnX25vKCJkaXJlY3RpbyIsCQlPcHRfZGlyZWN0aW8pLA0KJm5ic3A7CWZzcGFy
-YW1fdTY0KCJmc29mZnNldCIsCQkJT3B0X2Zzb2Zmc2V0KSwNCkBAIC01MzIsNyArNTMyLDEz
-IEBAIHN0YXRpYyBpbnQgZXJvZnNfZmNfcGFyc2VfcGFyYW0oc3RydWN0IGZzX2NvbnRleHQg
-KmZjLA0KJm5ic3A7CWNhc2UgT3B0X2RldmljZToNCiZuYnNwOwkJaWYgKGZjLSZndDtwdXJw
-b3NlID09IEZTX0NPTlRFWFRfRk9SX1JFQ09ORklHVVJFKQ0KJm5ic3A7CQkJYnJlYWs7DQot
-CQlmaWxlID0gZmlscF9vcGVuKHBhcmFtLSZndDtzdHJpbmcsIE9fUkRPTkxZIHwgT19MQVJH
-RUZJTEUsIDApOw0KKwkJaWYgKHBhcmFtLSZndDt0eXBlID09IGZzX3ZhbHVlX2lzX2ZpbGUp
-IHsNCisJCQlpZiAoIShwYXJhbS0mZ3Q7ZmlsZS0mZ3Q7Zl9tb2RlICZhbXA7IEZNT0RFX1JF
-QUQpKQ0KKwkJCQlyZXR1cm4gLUVCQURGOw0KKwkJCWZpbGUgPSBub19mcmVlX3B0cihwYXJh
-bS0mZ3Q7ZmlsZSk7DQorCQl9IGVsc2Ugew0KKwkJCWZpbGUgPSBmaWxwX29wZW4ocGFyYW0t
-Jmd0O3N0cmluZywgT19SRE9OTFkgfCBPX0xBUkdFRklMRSwgMCk7DQorCQl9DQombmJzcDsJ
-CWlmIChJU19FUlIoZmlsZSkpDQombmJzcDsJCQlyZXR1cm4gUFRSX0VSUihmaWxlKTsNCiZu
-YnNwOwkJZGlmID0ga3phbGxvY19vYmooKmRpZik7DQotLSANCjIuNTQuMCAoQXBwbGUgR2l0
-LTE1Nyk=
+You can follow these guides for details:
+- https://git-send-email.io/
+- https://docs.kernel.org/process/submitting-patches.html
 
-------=_NextPart_6B1B59BB_DE5BDA60_24255727
-Content-Type: text/html;
-	charset="utf-8"
-Content-Transfer-Encoding: base64
+Thanks,
+Yifan
 
-PGRpdiBzdHlsZT0iZm9udC1zaXplOiAxMXB0OyBsaW5lLWhlaWdodDogMS40MzsgZm9udC1m
-YW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11aSwgJnF1b3Q7UGluZ0ZhbmcgU0MmcXVv
-dDssICZxdW90O01pY3Jvc29mdCBZYUhlaSZxdW90OzsiPjxkaXYgc3R5bGU9ImZvbnQtc2l6
-ZTogMTFwdDsgbGluZS1oZWlnaHQ6IDEuNDM7Ij48c3BhbiBzdHlsZT0iZm9udC1zaXplOiAx
-MXB0OyBsaW5lLWhlaWdodDogMS40MzsiPlJldmlld2VkLWJ5OiBDaGVuZ3l1IFpodSAmbHQ7
-aHVkc29uemh1QHRlbmNlbnQuY29tJmd0Ozwvc3Bhbj48L2Rpdj48YnIgc3R5bGU9IiI+PC9k
-aXY+PGRpdiBzdHlsZT0iZm9udC1zaXplOiAxMXB0OyBsaW5lLWhlaWdodDogMS40MzsgZm9u
-dC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11aSwgJnF1b3Q7UGluZ0ZhbmcgU0Mm
-cXVvdDssICZxdW90O01pY3Jvc29mdCBZYUhlaSZxdW90OzsiPjxiciBzdHlsZT0iIj48L2Rp
-dj48ZGl2PjwvZGl2PjxkaXYgY2xhc3M9Im1haWxwbHVnaW5fcXVvdGUgbWFpbHBsaXVnaW5f
-cXVvdGVfc3BsaXQiIHN0eWxlPSJtYXJnaW46IDBweDsiPgogICAgICAgICAgICAKICAgICAg
-PGRpdiBjbGFzcz0ibWFpbHBsdWdpbl9xdW90ZV9oZWFkZXIiIHN0eWxlPSJmb250LXNpemU6
-IDE0cHg7IGNvbG9yOiByZ2JhKDExLCAxOCwgMjYsIDAuNik7Ij48c3BhbiBzdHlsZT0iIj5H
-YW8gWGlhbmc8L3NwYW4+PHNwYW4gc3R5bGU9IiI+Jmx0O3hpYW5nLmdhb0Bkb2NrZXIuY29t
-Jmd0Ozwvc3Bhbj4mbmJzcDvlnKg8c3BhbiBzdHlsZT0iIj4gMjAyNuW5tDEy5pyIMTHml6Ug
-5ZGo5LqUIDA6MzkgPC9zcGFuPuWGmemBk++8mjwvZGl2PjxkaXYgc3R5bGU9Im1hcmdpbjog
-MTZweCAwcHggMHB4OyBwYWRkaW5nOiAwcHggMHB4IDBweCAxMHB4OyBib3JkZXItbGVmdDog
-MXB4IHNvbGlkIHJnYmEoNywgMTUsIDI2LCAwLjE1KTsiPjxkaXYgc3R5bGU9IiI+PC9kaXY+
-PGRpdiBjbGFzcz0icW1ib3giIHN0eWxlPSIiPkZyb206IENoZW5neXUgWmh1ICZsdDtodWRz
-b256aHVAdGVuY2VudC5jb20mZ3Q7PGJyIHN0eWxlPSIiPjxiciBzdHlsZT0iIj5BbGxvdyBw
-YXNzaW5nIHJlYWRhYmxlIGZpbGUgZGVzY3JpcHRvcnMgZm9yIGV4dHJhIGRldmljZXMgdGhy
-b3VnaDxiciBzdHlsZT0iIj5GU0NPTkZJR19TRVRfRkQuPGJyIHN0eWxlPSIiPjxiciBzdHls
-ZT0iIj5TaWduZWQtb2ZmLWJ5OiBDaGVuZ3l1IFpodSAmbHQ7aHVkc29uemh1QHRlbmNlbnQu
-Y29tJmd0OzxiciBzdHlsZT0iIj5Dby1kZXZlbG9wZWQtYnk6IEdhbyBYaWFuZyAmbHQ7eGlh
-bmcuZ2FvQGRvY2tlci5jb20mZ3Q7PGJyIHN0eWxlPSIiPlNpZ25lZC1vZmYtYnk6IEdhbyBY
-aWFuZyAmbHQ7eGlhbmcuZ2FvQGRvY2tlci5jb20mZ3Q7PGJyIHN0eWxlPSIiPi0tLTxiciBz
-dHlsZT0iIj52MTogaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcvci8yMDI2MTExMjAyNTQzOS42
-MjUxMS0xLWh1ZHNvbkBjeXpodS5jb208YnIgc3R5bGU9IiI+Jm5ic3A7ZnMvZXJvZnMvc3Vw
-ZXIuYyB8IDEwICsrKysrKysrLS08YnIgc3R5bGU9IiI+Jm5ic3A7MSBmaWxlIGNoYW5nZWQs
-IDggaW5zZXJ0aW9ucygrKSwgMiBkZWxldGlvbnMoLSk8YnIgc3R5bGU9IiI+PGJyIHN0eWxl
-PSIiPmRpZmYgLS1naXQgYS9mcy9lcm9mcy9zdXBlci5jIGIvZnMvZXJvZnMvc3VwZXIuYzxi
-ciBzdHlsZT0iIj5pbmRleCAxYjAyZTdjMWNjNGMuLmNiOGZiZGIxZGJkMSAxMDA2NDQ8YnIg
-c3R5bGU9IiI+LS0tIGEvZnMvZXJvZnMvc3VwZXIuYzxiciBzdHlsZT0iIj4rKysgYi9mcy9l
-cm9mcy9zdXBlci5jPGJyIHN0eWxlPSIiPkBAIC00MjAsNyArNDIwLDcgQEAgc3RhdGljIGNv
-bnN0IHN0cnVjdCBmc19wYXJhbWV0ZXJfc3BlYyBlcm9mc19mc19wYXJhbWV0ZXJzW10gPSB7
-PGJyIHN0eWxlPSIiPiZuYnNwOwkJJm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7IGVyb2ZzX3Bh
-cmFtX2NhY2hlX3N0cmF0ZWd5KSw8YnIgc3R5bGU9IiI+Jm5ic3A7CWZzcGFyYW1fZmxhZygi
-ZGF4IiwJCQlPcHRfZGF4KSw8YnIgc3R5bGU9IiI+Jm5ic3A7CWZzcGFyYW1fZW51bSgiZGF4
-IiwJCQlPcHRfZGF4X2VudW0sIGVyb2ZzX2RheF9wYXJhbV9lbnVtcyksPGJyIHN0eWxlPSIi
-Pi0JZnNwYXJhbV9zdHJpbmcoImRldmljZSIsCQlPcHRfZGV2aWNlKSw8YnIgc3R5bGU9IiI+
-Kwlmc3BhcmFtX2ZpbGVfb3Jfc3RyaW5nKCJkZXZpY2UiLAlPcHRfZGV2aWNlKSw8YnIgc3R5
-bGU9IiI+Jm5ic3A7CWZzcGFyYW1fc3RyaW5nKCJkb21haW5faWQiLAkJT3B0X2RvbWFpbl9p
-ZCksPGJyIHN0eWxlPSIiPiZuYnNwOwlmc3BhcmFtX2ZsYWdfbm8oImRpcmVjdGlvIiwJCU9w
-dF9kaXJlY3RpbyksPGJyIHN0eWxlPSIiPiZuYnNwOwlmc3BhcmFtX3U2NCgiZnNvZmZzZXQi
-LAkJCU9wdF9mc29mZnNldCksPGJyIHN0eWxlPSIiPkBAIC01MzIsNyArNTMyLDEzIEBAIHN0
-YXRpYyBpbnQgZXJvZnNfZmNfcGFyc2VfcGFyYW0oc3RydWN0IGZzX2NvbnRleHQgKmZjLDxi
-ciBzdHlsZT0iIj4mbmJzcDsJY2FzZSBPcHRfZGV2aWNlOjxiciBzdHlsZT0iIj4mbmJzcDsJ
-CWlmIChmYy0mZ3Q7cHVycG9zZSA9PSBGU19DT05URVhUX0ZPUl9SRUNPTkZJR1VSRSk8YnIg
-c3R5bGU9IiI+Jm5ic3A7CQkJYnJlYWs7PGJyIHN0eWxlPSIiPi0JCWZpbGUgPSBmaWxwX29w
-ZW4ocGFyYW0tJmd0O3N0cmluZywgT19SRE9OTFkgfCBPX0xBUkdFRklMRSwgMCk7PGJyIHN0
-eWxlPSIiPisJCWlmIChwYXJhbS0mZ3Q7dHlwZSA9PSBmc192YWx1ZV9pc19maWxlKSB7PGJy
-IHN0eWxlPSIiPisJCQlpZiAoIShwYXJhbS0mZ3Q7ZmlsZS0mZ3Q7Zl9tb2RlICZhbXA7IEZN
-T0RFX1JFQUQpKTxiciBzdHlsZT0iIj4rCQkJCXJldHVybiAtRUJBREY7PGJyIHN0eWxlPSIi
-PisJCQlmaWxlID0gbm9fZnJlZV9wdHIocGFyYW0tJmd0O2ZpbGUpOzxiciBzdHlsZT0iIj4r
-CQl9IGVsc2UgezxiciBzdHlsZT0iIj4rCQkJZmlsZSA9IGZpbHBfb3BlbihwYXJhbS0mZ3Q7
-c3RyaW5nLCBPX1JET05MWSB8IE9fTEFSR0VGSUxFLCAwKTs8YnIgc3R5bGU9IiI+KwkJfTxi
-ciBzdHlsZT0iIj4mbmJzcDsJCWlmIChJU19FUlIoZmlsZSkpPGJyIHN0eWxlPSIiPiZuYnNw
-OwkJCXJldHVybiBQVFJfRVJSKGZpbGUpOzxiciBzdHlsZT0iIj4mbmJzcDsJCWRpZiA9IGt6
-YWxsb2Nfb2JqKCpkaWYpOzxiciBzdHlsZT0iIj4tLSA8YnIgc3R5bGU9IiI+Mi41NC4wIChB
-cHBsZSBHaXQtMTU3KTxiciBzdHlsZT0iIj48YnIgc3R5bGU9IiI+PC9kaXY+PC9kaXY+PC9k
-aXY+
+On 10/12/26 23:55, Seikh Imran wrote:
+>
+> Hello EROFS maintainers,
+>
+> I’m working on Issue #38: “Directory Block Spare Space Is Not Zeroed” 
+> in erofs-utils and have prepared a fix.
+>
+> I’ve committed my changes and pushed them to my fork:
+>
+>   * Branch: lib-zero-metadata-spare-space
+>   * Commit: 9f3dcdfa41de5fc98bfbe9991fb4e698fd8e3fbd
+>
+> I tried to open a pull request on GitHub, but the repository says that 
+> the owner has disabled pull-request creation.
+>
+> I noticed that EROFS contributions are handled through the mailing 
+> list, so I wanted to check the preferred process before submitting the 
+> patch. Should I send the complete patch inline as a plain-text email 
+> to this list for review?
+>
+> I’d appreciate your guidance. Thank you for your time.
+>
+> Best regards,
+> Seikh Imran
+>
+--------------98bO2C0Lcn9nYbIwH9HC9idU
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-------=_NextPart_6B1B59BB_DE5BDA60_24255727--
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  </head>
+  <body>
+    <p><span class="line"><span style="color:#0a0a0a">Yes, please send
+          the patch inline as plain text to this mailing list using</span></span>
+      <span class="line"><span style="color:#0a0a0a">`git send-email`.</span></span></p>
+    <div class="moz-cite-prefix"><span class="line"><span
+          style="color:#0a0a0a">You can follow these guides for details:</span></span></div>
+    <div class="moz-cite-prefix"><span class="line"><span
+          style="color:#0a0a0a">- <a class="moz-txt-link-freetext" href="https://git-send-email.io/">https://git-send-email.io/</a></span></span></div>
+    <div class="moz-cite-prefix"><span class="line"><span
+          style="color:#0a0a0a">-
+          <a class="moz-txt-link-freetext" href="https://docs.kernel.org/process/submitting-patches.html">https://docs.kernel.org/process/submitting-patches.html</a></span></span></div>
+    <div class="moz-cite-prefix"><span class="line"><span
+          style="color:#0a0a0a"><br>
+        </span></span></div>
+    <div class="moz-cite-prefix">Thanks,</div>
+    <div class="moz-cite-prefix">Yifan</div>
+    <div class="moz-cite-prefix"><span class="line"><span
+          style="color:#0a0a0a"><br>
+        </span></span></div>
+    <div class="moz-cite-prefix">On 10/12/26 23:55, Seikh Imran wrote:<br>
+    </div>
+    <blockquote type="cite"
+cite="mid:CAK_UmHSgR7sSm4P_9s7RMS+maKWbi7emfSsh4h4m3iefA3dAnw@mail.gmail.com">
+      <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+      <p>Hello EROFS maintainers,</p>
+      <p>I’m working on Issue #38: “Directory Block Spare Space Is Not
+        Zeroed” in erofs-utils and have prepared a fix.</p>
+      <p>I’ve committed my changes and pushed them to my fork:</p>
+      <ul>
+        <li>Branch: lib-zero-metadata-spare-space</li>
+        <li>Commit: 9f3dcdfa41de5fc98bfbe9991fb4e698fd8e3fbd</li>
+      </ul>
+      <p>I tried to open a pull request on GitHub, but the repository
+        says that the owner has disabled pull-request creation.</p>
+      <p>I noticed that EROFS contributions are handled through the
+        mailing list, so I wanted to check the preferred process before
+        submitting the patch. Should I send the complete patch inline as
+        a plain-text email to this list for review?</p>
+      <p>I’d appreciate your guidance. Thank you for your time.</p>
+      <p>Best regards,<br>
+        Seikh Imran</p>
+    </blockquote>
+  </body>
+</html>
 
+--------------98bO2C0Lcn9nYbIwH9HC9idU--
 
