@@ -2,83 +2,87 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F38E4606A31A
-	for <linux-erofs@archiver.kernel.org>; Sat, 12 Dec 2026 11:11:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57BEF606A31A
+	for <linux-erofs@archiver.kernel.org>; Sat, 12 Dec 2026 11:11:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V/t64XpF
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CywCIo2M
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jmkJm5kHJz3c3K;
-	Sat, 12 Dec 2026 22:11:04 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::333"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797073864;
-	cv=none; b=PjsDwIMzkev5G2hKiBLXHvtyeuTpWTjbHkYyP42eFhI2peQjD8wHUfcOr2oGYXG3ThOHcXg5hgeGHGs5ORs3zyTRuNISnAUC17714jTovsv9jvVA2a2zS31yvaj27m60oLtWFwR2ckyreAi30nt6Gtc492Gnq/VDyUFcAvFypnkh1hQD1FIAqWJVziubFL7Zjsoz/B8/TYb70e+G0tbUeCn1Tyi7cXx9JSsc7ExJ+0JWXIlWZd5lGM4cxkcKISJtvm1uc+G84EBte+nW9lXgzXdlvC4f789FTElXhoX1d5DLMJXxYuqnHheTJqpNf9Tz8PiGWxcWwKPh8smLUqxRZg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jmkJn5VTcz3c4d;
+	Sat, 12 Dec 2026 22:11:05 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::32a"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797073865;
+	cv=none; b=PzUQ/JqwQtJjOX5PFNZHfgJzXYprvVlihhwWKIoXGbcVOj6mZE0/ns0bHZVtL3ZHMso1kovPesWFDDt1IG4PulNz67oUf1QWv+Aeslb9oBHYghLs1WesWDxwb9zKWLWP5ozVTH04C26w4ru50PBVUuP/ogWFXIMbVVwFnbNIp4Xge8lSr3VBvO0EUMEJOaq+NLjEufEdpM7ijjYkIFc91Vk2xPObQSr+zzaBHQRl8do97juVu/XpxFN7/aiOW8MOelq5vCIEG6xJZ1USISBr3InWyqtDNwFt3fTAhIc55CunND9tlD8Gu2VHUYrHXHWRCWiikWVpgNE0/t6qFYHlfg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797073864; c=relaxed/relaxed;
-	bh=AOh9WHGurDZWaItHi+Kzi1IZPQbbjK8EwJkqOjQStSo=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version; b=U5HQ12cuw85mRZFd8FfGRpl2pMHFNh4RdCeFp9eoflrAt4YH3AK5Ec4ht4o5sC1ZPQmfuANNrNukSiK1mT1NMKz2VcAsF6NQrxVN5JjgpPU9lMyInXAR8TkHOsy8OQ1WeeiXonJMDIcIAhXlxBpyPmx+eQCts4q621qCBkPBq5Dew0TfmTLmb1FjnkdrDyAFbzpSKSP5QjvxUXUdpiF+gvoXWzeA7dvtMrlm68UkGzmzP9TYjpRG1ksJNXsn2OmNYCo6qqKoc3T+401/BH8MTOtW/h4sOvyIm9dowGX7elHyh9RAiqYv4ghuogaVozm8D3wtKmAHB5WMFpQxjOihhg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V/t64XpF; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::333; helo=mail-wm1-x333.google.com; envelope-from=mike.malyshev@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	t=1797073865; c=relaxed/relaxed;
+	bh=xX57Avv+0jT9n+fZ7cThZLU2Uw6K9JPhuE1B3NlEOEc=;
+	h=From:To:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version; b=G+ZIjLt3J2RQTSfrcRSfcoUR9sHlrLWaf5cpzmxdcpsmiGxxssAFAklh0a758dOBmTErLk2S88R9NBRoJouDxP1Pj/zb0WtwAsZWYvVfii2vakQ1jvrVZ4pwcfYmZ9Nn4nw994X6pDgyiZgEIl9KsDz7DhPVbFeAS/YF6VNK9RN4mD+DceiAg23/MhkRgRqKa3JsacGIxRTVCXvW+QzjFw5iYtWLDOLgInNwtcEdjFM7Wylu4ia3pJPGOd2+jiiCcqtJ9EUZxDgol5XdkmjmdUssrxCO3+n+kqv9iAXlOXDwb2Q2Hj3KMAvQNRIj5AWx9nc3oiQ7cjTNrugUOJpBNg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CywCIo2M; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::32a; helo=mail-wm1-x32a.google.com; envelope-from=mike.malyshev@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V/t64XpF;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CywCIo2M;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::333; helo=mail-wm1-x333.google.com; envelope-from=mike.malyshev@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-wm1-x333.google.com (mail-wm1-x333.google.com [IPv6:2a00:1450:4864:20::333])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::32a; helo=mail-wm1-x32a.google.com; envelope-from=mike.malyshev@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-wm1-x32a.google.com (mail-wm1-x32a.google.com [IPv6:2a00:1450:4864:20::32a])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmkJk3WSKz30WF
-	for <linux-erofs@lists.ozlabs.org>; Sat, 12 Dec 2026 22:11:02 +1100 (AEDT)
-Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4bc3216e517so2807245e9.0
-        for <linux-erofs@lists.ozlabs.org>; Sat, 12 Dec 2026 03:11:01 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmkJl5rkBz3c3W
+	for <linux-erofs@lists.ozlabs.org>; Sat, 12 Dec 2026 22:11:03 +1100 (AEDT)
+Received: by mail-wm1-x32a.google.com with SMTP id 5b1f17b1804b1-4bc28257948so15805835e9.3
+        for <linux-erofs@lists.ozlabs.org>; Sat, 12 Dec 2026 03:11:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797073859; x=1797678659; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AOh9WHGurDZWaItHi+Kzi1IZPQbbjK8EwJkqOjQStSo=;
-        b=V/t64XpFUQQkRBJRlGjZ5esGXKkwHbwPuf6C7x3uZ9C7n25pwc1gxlvvaHtkQQ6xvW
-         LsRDDKdkW0YiM2neM3VXLGPBWLrD8qF2qp2pqnfZOeYG/NMHR1kvjWmVF12LmRkI76jP
-         5CMS2XSwrfwGbMgwaEhK3sf+vLoIZXZL76h4HzjOhS0qjGxgd45v1Akr2FEaNOEyrrw5
-         vfaEnGe28NZ1iksouq2HKVjiIfXbK422Uav8XhOTr1FekiJ4eyeSGM8dFREq664rwIb7
-         OcOnf5LNo9plDTfpkJ6CacKlxdZ3QoVHSPtDaqA5qR4te++7EHYBz0kHQjnd3ZNe9sf/
-         C+zg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797073859; x=1797678659;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=gmail.com; s=20260707; t=1797073860; x=1797678660; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=AOh9WHGurDZWaItHi+Kzi1IZPQbbjK8EwJkqOjQStSo=;
-        b=g9D9fCWaEUspHYO3TpaFUoPuYyaMIhLs2VHJUHqgDlsorekRZZoaYNz2M0Rcp7IMev
-         /rict3fi3S6Z0AvfapHq3i3nCildao/PMsHseZKHmt0GlRvKFiYuJ18rOF8BoQFXa0+e
-         xx5vYUjIVblDKn6fzh3adRG3ob0kVk2eHUkiONdadD+3Jikad5/ZGNS1YGH9DtLJ+lNS
-         3oj1hNwbsvf+snxPj2aBPUe8cufb7+4dNXZJ7NMU89Y2mpKOgENCAm+bjqrKwpdGDpcA
-         opQ7dtOF507yboB2urCLd3aX51ZewdgSnoGvX4uusiMTMUbW9MG+o4vhUvepCEiQvmQ2
-         OPmQ==
-X-Forwarded-Encrypted: i=1; AL+hErH3gcobsmh6i4mLMC2XZa5DleY1jHgfIsSqxVy8DmKt5wSbRc68oZZAyNwkikbb57sSBnxBxKgSqYAFsQ==@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z/jYFkonOK/YGQZXWcEgy00N0Sp9pEWUplNJHcYDIMyMh9v6rx4
-	OV9wYprPtY7r1UcRiaxktrU23j2i3aHVclzxgDNoTC7Xs8T9zf7KPP15hT6UXSOm
-X-Gm-Gg: AZFdTZctdO7eYJPUc9JK0T6xYE/OLqPsqtWybsdEdQ76u0W8jcoChAVwUYGqYVIQuwn
-	OQBuZvJdHjlhmmv3Y6nUNcQGSWwDzolL/O4eoDbOjpysHfDT7RVtWylZynD5Qzd4BYhDWOI9QD8
-	T2ZWsX1/A8o3T6YP4n0iqWzF1P+0z/e6Pog+vCYu9R5uO3NnAyfhmWXPdw5JCyHI64Ewj2x7KVC
-	L/oC3IQ7JbbeducUez++dkEKP785dhPKDSElp4vGBPAYArfQJwrerSvK1SXplkQo1Mdqo5dErSO
-	6fUgW+IDGM61+/+LS3cimgKb5KWyFoaAE5ohF8NDm/DUT1cpC9VptAd0w37OCUhqOFU/9U6V0A2
-	VSnlLqE29iODvHL5uJrujv5iiuaLAjOXiRKJ4ZFDAL27SkeB8XN2YC0NNQzUbkxz61UeAuXJiyD
-	w/c9z5J+HeTlWTWyY9R1CzbcphYyKKvBoNC68l04pFlUbhl6LkyMmjljQu0kKJcn7PuW+QYAeR2
-	qXQEsbRDG95GO+MqEVWO0eScDUzbea3O/lT0XPaoGmCv3a6xtaXsGLRG67gQwhemlqmMjqe46+b
-	ONSLDYgKKGOu2lDEn2MDFOPRppVJ6d/ifxWPabSw+By1N7NXIPFXqmO0NTALj2sbURS9UfqhSjl
-	Giujhr7MWDqU=
-X-Received: by 2002:a05:600c:858f:b0:4bc:1ab0:3d4f with SMTP id 5b1f17b1804b1-4bc3196fe03mr39784385e9.11.1797073858478;
-        Sat, 12 Dec 2026 03:10:58 -0800 (PST)
+        bh=xX57Avv+0jT9n+fZ7cThZLU2Uw6K9JPhuE1B3NlEOEc=;
+        b=CywCIo2M/itBWFFkDvXS6oU2P3QxVgnKFPeEKi0IGhlA3mREk/gwmzbSCLLSDOILfd
+         ReVzzu1CCCktP+0kAhNoGkAD26yeow8le+omnIFTFRQ0lx4fPUU/BMbFogJG6ZdHL1ig
+         lXYB4I9nRkKm1x1Lg6MNuH5N9LL/QJEWoIivBEYc1wLAk09lOFxJplnXgJOz21c13jLq
+         JKKlm7Lo1BiWDrPhGVubnDvvd68Eng8nPwIfyneropN4kMat4oAQ0H8j2ZqW4Z1fgyC0
+         8ahYH/OxLS5+XKL4uZCM7r8HCmlymR3ISH/WNBNIfbFb+OYtHCsTY8bLD7t3V7o+rih5
+         uV2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797073860; x=1797678660;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=xX57Avv+0jT9n+fZ7cThZLU2Uw6K9JPhuE1B3NlEOEc=;
+        b=2nsVJBMm38bCl5CUxoT2akqRc3xy9e/IC7E9BKa5tCwm4N4ynFqHcmXgyaaYCPoDXQ
+         cSw4NnMy3oh8pzVS82BcujzhZr0qfpIFMl5kMRFNt1Mt4RYU9Kc+g+c0dOyUEiEAz45a
+         xEuFanLFYoEWcBO0Rb67TjBd2NWo3xgnueVFqq/WslnVDoEN6QsYF0ARJjQTKbxFY7KT
+         Ic1zUSCvzN2UXjUliUfY2mNrwFRHgtCKOfYtVyE+YhR7IoKYhtnq4mQIvKwgUEbrhCEl
+         GOvWox6YkEdfj0hy8dmMJFmGcDn3+toKPRGX0xdDNM51KPpMjlQ7ffHMY4K4rPF0AoZS
+         AzMA==
+X-Forwarded-Encrypted: i=1; AL+hErHVeqgt8WOvqdABphZkqjhQg47Wv5qcQYY2T5ZZ4skp2lAIaXD3VcOsXtIktiXtbx7PdlvgrBhVT7pfgQ==@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z9+Sbh3OiowY2tgqZWzy1kyZUBRMqfn3DP15RGY7mUOPtxxmKIe
+	PenHlSeOqacySwnhAHO+WxQaPVKdAxRR4W+IADQrLApht0BsY3hsLWzwc3eCEfng
+X-Gm-Gg: AZFdTZdd1G3og8PXmUFFykoNBkBBrIK+tcHDU3Efz2pRKTRP2Nooo6Vjp2qn7e3xw9e
+	+k8UOOtHPlEOOJp2lpGnKT1woad+8fCc8YDnUhHeIWdWQIBvAeDxJaqtvvvGjkVHZh9nvgzN5FA
+	qJa2FFrRy7+6+k3ZQAkAtUDWKDLBKUypGROEeLe1VJWwJ13zjPsyIUlBZKItKvZliFh2EUW6QUk
+	/HLJyNie84a7SS91QDe3Uks8GRwV2oqvxDRZIjdjWKrVSn+ikRnwsULTyKWgmE66hfXcUx/kRB6
+	1SB7vv+tHZD3djWG/ylPsJURBoiypYSooPnat3dGlSCRBQjnK6JZqBYz6MAhbYGpmLy/w7SamIT
+	K/l9/SWLUK/cvG9uZCPTzMAqNOnxBZNgU31Ksj9bNQQcYU29X2k8oOYiPYsxM6VYwlnyF01fLC7
+	+9qxy7ulpGF2p01Cb6rbCjJLJBX2QTOdv8VNUnXMqbpqfdh27HE+B+xYCnWZ5KChfC80Z2G5ttO
+	Lz2ovw0QLZYZPoN5fCc/vvptS6W6k9dvG0hhmtEtchy2NBn0abd7yw+KrJSeWkW/r1TMV8404lW
+	FPHGSlHCSEpMsZAlnw2rkgYeEr5wDyqUwGP+P0/AOVqLobrvg5Cepv4pfC0Wmth0nKBBPXKuEzk
+	x4OHLkGY1caNI7X0EPNHUiDGAwVABbblF
+X-Received: by 2002:a05:600c:4e15:b0:4bb:6814:738c with SMTP id 5b1f17b1804b1-4bc34d7c2a7mr20327665e9.22.1797073860080;
+        Sat, 12 Dec 2026 03:11:00 -0800 (PST)
 Received: from build-server.colo.zededa.net ([80.81.249.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e33f5f9545sm11061025f8f.6.2026.12.12.03.10.56
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e33f5f9545sm11061025f8f.6.2026.12.12.03.10.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 03:10:57 -0800 (PST)
+        Sat, 12 Dec 2026 03:10:59 -0800 (PST)
 From: Mikhail Malyshev <mike.malyshev@gmail.com>
 To: Gao Xiang <xiang@kernel.org>,
 	linux-erofs@lists.ozlabs.org
-Subject: [PATCH v2 00/10] erofs-utils: lib: tar: parser and input reading fixes
-Date: Sat, 12 Dec 2026 11:10:46 +0000
-Message-ID: <20261212111056.2192924-1-mike.malyshev@gmail.com>
+Subject: [PATCH v2 02/10] erofs-utils: lib: tar: treat typeflags 1-6 as header-only
+Date: Sat, 12 Dec 2026 11:10:48 +0000
+Message-ID: <20261212111056.2192924-3-mike.malyshev@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261212111056.2192924-1-mike.malyshev@gmail.com>
+References: <20261212111056.2192924-1-mike.malyshev@gmail.com>
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -91,136 +95,139 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+POSIX stores no data blocks for hard links, symlinks, character and
+block devices, directories and FIFOs (typeflags '1' to '6'), whatever
+their size field says: "No data logical records are stored for types
+1, 2, or 5", and for 3, 4 and 6 none "shall be stored on the medium".
+Older writers put 4096 in directory sizes, and some put a symlink's
+target length or a hard link target's size there.  GNU tar, busybox,
+Python's tarfile and Go's archive/tar (isHeaderOnlyType) read no data
+for these entries; libarchive reads none either, except for a hard
+link (see below).
 
-These fix how mkfs.erofs reads tars: a skip past the end of the input
-passed for success (1), sized header-only entries misaligned the parser
-(2), whiteouts kept their data (3), a tar cut inside a header or a pax
-header was imported up to the cut (4, 5), a read error ended a
-headerball import as a success (6), plain, xz and gzip tars from a
-held-open pipe waited for the writer (7, 8, 10), --unxz failed on almost
-any .tar.xz (8), the end of an xz stream went unchecked (9), and
---ungzip failed on a tar without end-of-archive blocks (10).  All are on
-dev (5f61b0f); the patches apply to it in order, and each builds.
+tarerofs_parse_tar() added the size of every entry to tar->offset,
+and then:
 
-Changes since v1
-----------------
+ - for hard links, symlinks and directories it read nothing, so the
+   stream stayed at the next header while tar->offset ran ahead.  A
+   size that is not a multiple of 512, such as a symlink's target
+   length, made the block alignment skip into the next header: mkfs
+   failed with "invalid chksum", or, when the misaligned blocks began
+   with zeros, took them for the end of the archive and exited 0
+   without the remaining entries.  In index mode (--tar=i), each
+   file's data offset comes from tar->offset, so after a directory of
+   size 4096 every later file pointed 4096 bytes past its data: the
+   image passed fsck.erofs and read the wrong bytes;
+ - for character and block devices and FIFOs it read the size as file
+   data, taking that many bytes of the next header.
 
-v1: https://lore.kernel.org/all/20261204083207.1068016-1-mike.malyshev@gmail.com/
+For example, a symlink whose size field holds its target's length:
 
-Gao Xiang forwarded a review of v1's 3/5: v1 decoded until its 32 KiB
-buffer was full, so mkfs.erofs waited on a held-open pipe for input it
-did not need.  Thanks.  It also showed that the code v1's xz fix was
-modelled on is broken the same way: dev reads a plain tar with
-erofs_io_read() and --ungzip with gzread(), both fill the whole buffer,
-and both wait on such a pipe too.  So v2 reads all three as a buffered
-reader refills: at least what is asked for, at most what the buffer
-holds.  For gzip that took a rework: gzread() cannot be asked for less,
-so 10 decodes with inflate() itself.
+  python3 -c 'if 1:
+      import io, tarfile
+      t = tarfile.open("sl.tar", "w", format=tarfile.USTAR_FORMAT)
+      s = tarfile.TarInfo("sl"); s.type = tarfile.SYMTYPE
+      s.linkname = "target"; s.size = len(s.linkname); t.addfile(s)
+      f = tarfile.TarInfo("f"); f.size = 6
+      t.addfile(f, io.BytesIO(b"hello\n")); t.close()'
+  mkfs.erofs --tar=f sl.erofs sl.tar
 
-  1 lskip() return value          v1's 1, with a reproducer
-  2 typeflags 1-6                 v1's 2
-  3 aufs whiteouts                v1's 5
-  4 tar header cut short          new
-  5 pax header cut short          new
-  6 headerball read errors        new
-  7 plain tar, held-open pipe     new: erofs_io_read_atleast()
-  8 xz short reads                v1's 3, with the suggested loop
-  9 end of the xz stream          new, split out of 8
- 10 gzip                          v1's 4, now with inflate()
+exits 0 with an image that has no "f" ("Filesystem total inodes: 2").
 
-8 grew from v1's 41 added lines to 137: one xz stream at a time, one
-format per input, and liblzma's errors reported.  gzread() fills its
-own 8 KiB input buffer before it returns, and takes anything after a
-member but another member for the end of the input; 10 does neither.
+Zero the size of these entries, so that nothing reads or counts it.
 
-The end of the archive
-----------------------
+The pax format allows data blocks for hard links ("pax -o linkdata").
+As GNU tar does, take a pax size record on a hard link as the size of
+that data, and skip it: the link shares its target's content.  Never
+trust the ustar size field of a hard link, which old writers set to
+the target's size; a pax archive without extended headers cannot be
+told apart from ustar.  (libarchive obeys the ustar size of a hard
+link once it has seen a pax header; Go, Python and busybox never read
+hard link data.)
 
-Reading only what the parser asks for skips the checks after the data
-(gzip's CRC and length, xz's block check and index): a draft of v2
-without 10's final step built a wrong image with exit 0 in 48 of 243
-runs that read a damaged .tar.gz in short pieces.  So at the end of the
-archive, 9 and 10 decode the rest of its member or stream, and read
-nothing after it.
+A regular file named .wh..wh..opq may carry data as well, which
+nothing reads (with --aufs it only marks its directory opaque), and
+which was not read either: skip it.
 
-That relaxes one thing: data after that member or stream is never read.
-dev rejected a .tar.xz followed by other data, and a .tar.gz followed by
-a damaged member, if its read-ahead got that far; both are now imported.
-xz --single-stream reads such input the same way; xz -d, gzip -d, GNU
-tar and bsdtar reject both.  The only stricter rule that does not depend
-on timing is to read to the end of the input, which brings the wait
-back; I can add it, always or for files only.
+Fixes: 95d315fd7958 ("erofs-utils: introduce tarerofs")
+Signed-off-by: Mikhail Malyshev <mike.malyshev@gmail.com>
+---
+ lib/tar.c | 33 +++++++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
 
-The other changes in behaviour are stricter; each patch's message
-names its own (4, 5, 6, 9 and 10).
---gzinfo is left as it is and still waits on a held-open pipe; I plan
-follow-up patches for it and for dump-file write errors.
-
-Testing
--------
-
-On x86-64 with gcc 13, against dev and an unsent draft of v2:
-
- - Every patch builds with and without multi-threading, zlib and
-   liblzma, with no warning.
- - Images are byte-identical to dev's for 38 inputs and 38 option sets,
-   apart from 2's five tars and two inputs that fail on both.  Of 80
-   --ungzip and --unxz inputs, read from a file, a pipe and in short
-   reads, the 22 that fail on dev now build, the 18 broken ones still
-   fail, and the other 40 images are identical.  Import times from a
-   file are within run-to-run noise of dev's (of the draft's for xz,
-   which dev cannot read).
- - From pipes kept open after their last byte, mkfs.erofs exits within
-   0.05 s of it; dev waited in 16 of 24 inputs.
- - Bytes inverted in one- and two-member .tar.gz and .tar.xz (1721
-   runs), and truncated tars (4312 runs), from files and in short
-   reads, partly under ASan and UBSan: no wrong image, and no sanitizer
-   report but one that dev has too, in erofs_setxattr().
- - Each new check fails on dev, or on the tip with its fix taken out,
-   and passes at every commit from its fix on.
-
-How this was made
------------------
-
-This series was developed with Claude Code (Anthropic, Claude Opus 5.5),
-as v1 was: it found the bugs, wrote the patches, their messages and the
-tests, ran them, and reviewed the v2 drafts.  I have reviewed the
-patches and the test results.
-
-Thanks,
-Mikhail
-
-Mikhail Malyshev (10):
-  erofs-utils: lib: tar: return 0 or -errno from erofs_iostream_lskip()
-  erofs-utils: lib: tar: treat typeflags 1-6 as header-only
-  erofs-utils: lib: tar: skip the data of aufs whiteouts
-  erofs-utils: lib: tar: fail on a tar header cut by the end of the
-    input
-  erofs-utils: lib: tar: fail on a pax header cut by the end of the
-    input
-  erofs-utils: lib: tar: fail on a header read error in headerball mode
-  erofs-utils: lib: tar: do not wait for unneeded input of a plain tar
-  erofs-utils: lib: tar: fix xz decoding of short reads
-  erofs-utils: lib: tar: verify the xz stream that an archive ends in
-  erofs-utils: lib: tar: decode gzip input with inflate()
-
- include/erofs/io.h  |   2 +
- include/erofs/tar.h |   6 +
- lib/io.c            |  57 ++++--
- lib/tar.c           | 482 +++++++++++++++++++++++++++++++++++++-------
- 4 files changed, 461 insertions(+), 86 deletions(-)
-
-
-base-commit: 5f61b0fd301c7e7cf7db11b9ddf800a4b1810565
+diff --git a/lib/tar.c b/lib/tar.c
+index dd59646..cabdf01 100644
+--- a/lib/tar.c
++++ b/lib/tar.c
+@@ -784,6 +784,22 @@ static int tarerofs_write_file_data(struct erofs_inode *inode,
+ 	return nread < 0 ? nread : 0;
+ }
+ 
++/* skip the data of an entry that nothing reads */
++static int tarerofs_skip_data(struct erofs_tarfile *tar, u64 size,
++			      const char *path)
++{
++	int ret;
++
++	/* header-only and ddtaridx streams contain no data blocks to skip */
++	if (!size || tar->headeronly_mode || tar->ddtaridx_mode)
++		return 0;
++	ret = erofs_iostream_lskip(&tar->ios, size);
++	if (ret)
++		erofs_err("failed to skip %llu bytes of data of %s: %s",
++			  (unsigned long long)size, path, erofs_strerror(ret));
++	return ret;
++}
++
+ int tarerofs_parse_tar(struct erofs_importer *im, struct erofs_tarfile *tar)
+ {
+ 	struct erofs_pax_header eh = tar->global;
+@@ -905,6 +921,15 @@ out_eot:
+ 		goto out;
+ 	}
+ 
++	/*
++	 * POSIX stores no data blocks for typeflags '1'-'6', whatever the
++	 * size field says.  Only pax lets a hard link carry data: trust a pax
++	 * size record there (as GNU tar does), never the ustar size field.
++	 */
++	if (th->typeflag >= '1' && th->typeflag <= '6' &&
++	    (th->typeflag != '1' || !eh.use_size))
++		st.st_size = 0;
++
+ 	if (th->typeflag <= '7' && !eh.path) {
+ 		eh.path = path;
+ 		j = 0;
+@@ -1092,6 +1117,10 @@ out_eot:
+ 	} else if (opq) {
+ 		DBG_BUGON(d->type == EROFS_FT_UNKNOWN);
+ 		DBG_BUGON(!d->inode);
++		/* an opaque marker only sets an xattr: skip any data it has */
++		ret = tarerofs_skip_data(tar, st.st_size, eh.path);
++		if (ret)
++			goto out;
+ 		/*
+ 		 * needed if the tar tree is used soon, thus we have no chance
+ 		 * to generate it from xattrs.  No impact to mergefs.
+@@ -1102,6 +1131,10 @@ out_eot:
+ 		struct erofs_dentry *d2;
+ 		bool dumb;
+ 
++		/* the link shares its target's data: skip any data it has */
++		ret = tarerofs_skip_data(tar, st.st_size, eh.path);
++		if (ret)
++			goto out;
+ 		if (S_ISDIR(st.st_mode)) {
+ 			ret = -EISDIR;
+ 			goto out;
 -- 
 2.43.0
 
