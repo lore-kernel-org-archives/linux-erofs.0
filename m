@@ -1,88 +1,54 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDE7D606A31A
-	for <linux-erofs@archiver.kernel.org>; Sat, 12 Dec 2026 11:11:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 171DC606A31A
+	for <linux-erofs@archiver.kernel.org>; Sat, 12 Dec 2026 11:59:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ELBU6/5x
+	dkim=pass (1024-bit key, unprotected) header.d=tencent.com header.i=@tencent.com header.a=rsa-sha256 header.s=s201512 header.b=VOFyLiF1
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jmkJy5V41z3c5q;
-	Sat, 12 Dec 2026 22:11:14 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=209.85.221.43
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797073874;
-	cv=none; b=QwKP1VpxxdRtaCzmGZIU4zwBhcWhk9VsSnwAmvRwJZirWMG1UaXKnXJ/tkWoD92ZHmAUxxBN7z3isUJpniTUArLrtfnw7uhZkaq4tgPwHvDeAkLpur7VRjZnxhcMniYBLW/B0TDGONZ8uL527HzcbDwTW1cpNOmIt0hWAIEcmagt/tZxs/LVZL/x0srMtYp7slFJsBSofquH0tW8Zqy96rCdX34wiKejYO1cOWx/JDBlLRte5OWHN00jkPqjRETFhUEckE4CgGZsLZ1kPokfll6y1N7xS+P1Te+qenslRS6Mju1H4PCB0x/UUCW+KVBOj7AGuQ0qumzu5gtYgRL5Lw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jmlP31zg6z2y22;
+	Sat, 12 Dec 2026 22:59:51 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=114.132.62.65
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797076791;
+	cv=none; b=JRFm5A+0hsxbwZTpFDeTtQ+5ksmA73Ojj+jkJ4F/pd3PGM3EDyZV0Q7eDUQykJG26ic51Lx46a9dI4q5q+dqmJuXLZLcKPo+0St4F582T27BHWR2Oc3qMxJjoqiy/p26bDkeEY7fKWGjkseD3HaFS9zXd1uzEKQ4VbH5bKEb8yi8COaWe0Hu9BIcHwg6ZQ7CiirhRhapTgWT0r4x++on37xt6OIqWskPJR8lYRFPJe/zCN8OxLkeZ4eWuY2JSEzZAMtsN7s+ccq85r59L3x9WesiLvLE9LztyBzD7/4Vm+Ds8d5Nx6/K0A85Ld5FbKjmrVeXPx4FvtcyidtffjQoGA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797073874; c=relaxed/relaxed;
-	bh=7lAY2BLnlz221zY6oVW+8vdBhr0tYG/x+ras6x8WLzA=;
-	h=From:To:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=duzY7YikoYPLttukJkQrDgqS+nS1vEuWLXrVSyjqA3LwANZWgI2MpuRCn4ALkZGlVMEhNtdkwUUxWT4B+VHWpKyeei+7HD68EsTxyiWKddVA7dqdq0nbdcmft+f4K8vM5fMxrARr5vDvtJOzM2Fcr+pgdqcJyuEAjnftZ70iTGkITrfSGU/LlbY0v7gxHMfYzVbXHf3kRJ8Vks3y1HrSJYQp77/vCr24Bgeco56gDaRelwTf+MbtbHRy0n01Zim0KLgqvMjvxgMfi4C4mg20aUndh7IthCdrlPZeDkSQV4wEoUsrx3mUwmEOciXn7NJQ4SW36Kpxd3eIrRQnhDIcTg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ELBU6/5x; dkim-atps=neutral; spf=pass (client-ip=209.85.221.43; helo=mail-wr1-f43.google.com; envelope-from=mike.malyshev@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1797076791; c=relaxed/relaxed;
+	bh=UkZskUHV2x8GkPZC/l3UVbq7KIpR5LXM7v9kDI5KLJk=;
+	h=From:To:Cc:Subject:Mime-Version:Content-Type:Date:Message-ID; b=jQEp0AzIZOGmcTIoud1ZS7q9077D+Ut2xixQc2iUBMwB7rKuA31ZuvcBhV7mxivPNtymtSH5dUhnO124wgIARuNmk/JvijZd/cV4Or+JxJXezXyiHoRqWqvCUu0lLGu5T9SOr3Bzy1pkFQzGCVLW7CzsFp29+2egCeGMAgQ9iQg/smHg/cxlIt4Qh/caO6gl3qwGetznwS6Kqwu6Bqm9r/b6HxIdETSZDkJGsVLRIQJ4mh2jj32nykFRS0az94rhfHwBV0BNM1rvEX5RwuFmnmY5o2xs++Zx0AxOsCfbFlF1kyQ41yp4J8uveeCSMlnqVVFkp86v7r7Xd6am/0fxNw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=tencent.com; dkim=pass (1024-bit key; unprotected) header.d=tencent.com header.i=@tencent.com header.a=rsa-sha256 header.s=s201512 header.b=VOFyLiF1; dkim-atps=neutral; spf=pass (client-ip=114.132.62.65; helo=bg1.exmail.qq.com; envelope-from=hudsonzhu@tencent.com; receiver=lists.ozlabs.org) smtp.mailfrom=tencent.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=tencent.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ELBU6/5x;
+	dkim=pass (1024-bit key; unprotected) header.d=tencent.com header.i=@tencent.com header.a=rsa-sha256 header.s=s201512 header.b=VOFyLiF1;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=209.85.221.43; helo=mail-wr1-f43.google.com; envelope-from=mike.malyshev@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=tencent.com (client-ip=114.132.62.65; helo=bg1.exmail.qq.com; envelope-from=hudsonzhu@tencent.com; receiver=lists.ozlabs.org)
+X-Greylist: delayed 349 seconds by postgrey-1.37 at boromir; Sat, 12 Dec 2026 22:59:43 AEDT
+Received: from bg1.exmail.qq.com (bg1.exmail.qq.com [114.132.62.65])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmkJx3pykz3c5f
-	for <linux-erofs@lists.ozlabs.org>; Sat, 12 Dec 2026 22:11:13 +1100 (AEDT)
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so1461014f8f.1
-        for <linux-erofs@lists.ozlabs.org>; Sat, 12 Dec 2026 03:11:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797073870; x=1797678670; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=7lAY2BLnlz221zY6oVW+8vdBhr0tYG/x+ras6x8WLzA=;
-        b=ELBU6/5xAJ8iycyCZ0HK+nfHQQa7lI3YdrulUyZTXvHBIwLRLAteAhiSaw+/93vbZ6
-         nERxBvUEhAJj9uywBrJBemITu3Vmn35J83f63KGFAQj5ZDoxi3LMw2jM+lDgh/czyTTA
-         6gBX5GpvdHxnMfrf3XQKG7Y9o7knE/A8P9sY991n1tK3T4+Q58TYpC3G9xZw8gzIP5za
-         NvThEarXD8bFcvZvyiHK3HSEvXb4PZ+bfTRv9dIE/1oPSLEfcupd7YICPHID4XcTvolY
-         m2z5xA7yjwk+D/sJ/Ebu90EnslpVZavDqmPTAn4Yec2z2vAwUiDselRCth8c1MgCEkCw
-         uDlQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797073870; x=1797678670;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=7lAY2BLnlz221zY6oVW+8vdBhr0tYG/x+ras6x8WLzA=;
-        b=ZZOyoJLEBjuJEqCrxqstZ0LnzYYNbYvVPQd/sC16/vwcemz7yRnAIemiBRJATeSKSf
-         IZlR9aJCGsnYA4n3EGZwFqgjEZPbIyCj5a830nvONhHBFwA/R55FJvBFdtPxeJL3PeFp
-         rv+QcBsHqtMIsKk4tcC9b+pefBCNaB4Y1ApP/IwK2SfcuRGr+/5Y842uwkCW34LqBah/
-         BzihBQBpoVlpwg+IkwHy0k5BUIugg+cSE4xoBIikc4NVrUnP9yTd45gGa9g3uqaB1S0F
-         4w8Ofq7EazJ5u0GWowiwweO9aRhk7xHJlFmO7A5+CMxNe0rafSM1jbV4gtgnwMYlpLsj
-         2/FQ==
-X-Forwarded-Encrypted: i=1; AL+hErEZw2i9GHGwZlETQavvGYexAxmJKmEUHr5I7funhC+abVWKoeuW6tzZN0gQo16t8CqT9NKN9EQdWLI6wQ==@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uG39+ko8Id2qSOg6B6f/QO8HDcpaLeMPTqlyLJRKS6EDvU9d94W
-	JM8sJVPZsu0PrgLl4Nqsnyyvhz+VzyWQDmJOid1PLjJqLguB1o8T9Tn8S8KvgGmH
-X-Gm-Gg: AZFdTZc1BbsOoMVpvcZpDSjJ3nYRk4BQPiucquxcUadP8Rp7Jet1jWiCIKWtusMw07M
-	092W3+c9LSgFIA48R/BFEgdbmzT4gG4tV3l+qewMV4dcvIhy4O93mDDJch9KHIeBz00gu2WCV5D
-	fKNUtL9Spj+Gj0pq8zB8ibOtyX04YE/F1RwlPkKQW9OjquuHzmV9YxueeLYDgsd4olrXZHwNlAG
-	9QX2cTioQMtih5ZgVCm6aiUYrDTu5A4najguCspr9zvgda4qHfkZBilQydjiK+tPOGy/3ha3i40
-	HpXbZR4VoHhzsRBTcplR5OmjFt/iqgrwrnhnxNxhEyPlerNwu8epxTXLZPf/27HlaCnMz6kUzoh
-	1WmoVXlSD5k8svWq00u3PQrq17X+Cv876S2Q+0wrEIww4ABK+tueicSav6nAEznHjwfYlNLmYTF
-	4rW8JQjvXCZwGtmDBwjibWe8Ej5S7D1Jv7X0s4z2WnXitS/+1a/+EU8Y8zoAXPaQ+zJoYskJV+N
-	mciUl+Z4npby/n+weTk2nFQrj7O8s6O9A0F5AqRwMAiv8D52gWMeSlnykDn2WYG7jf1QGX9crm1
-	olxQ6A1n0nnpHcemmoUxIPOGsCclU2qqnjhFDo1hqns2x9+ySLTYvh2kuLxZ5OOQ+sDnLnEXnkn
-	+DzvVRBekJtg=
-X-Received: by 2002:adf:e00c:0:20b0:4b7:66fb:b092 with SMTP id ffacd0b85a97d-4e55aca4df8mr928801f8f.48.1797073869441;
-        Sat, 12 Dec 2026 03:11:09 -0800 (PST)
-Received: from build-server.colo.zededa.net ([80.81.249.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e33f5f9545sm11061025f8f.6.2026.12.12.03.11.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 03:11:09 -0800 (PST)
-From: Mikhail Malyshev <mike.malyshev@gmail.com>
-To: Gao Xiang <xiang@kernel.org>,
-	linux-erofs@lists.ozlabs.org
-Subject: [PATCH v2 10/10] erofs-utils: lib: tar: decode gzip input with inflate()
-Date: Sat, 12 Dec 2026 11:10:56 +0000
-Message-ID: <20261212111056.2192924-11-mike.malyshev@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212111056.2192924-1-mike.malyshev@gmail.com>
-References: <20261212111056.2192924-1-mike.malyshev@gmail.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmlNv0dgpz2y1F
+	for <linux-erofs@lists.ozlabs.org>; Sat, 12 Dec 2026 22:59:41 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tencent.com;
+	s=s201512; t=1797076747;
+	bh=UkZskUHV2x8GkPZC/l3UVbq7KIpR5LXM7v9kDI5KLJk=;
+	h=From:To:Subject:Mime-Version:Date:Message-ID;
+	b=VOFyLiF17TP3ybUltzgbu3xalnmLY4KL0xtbbdaOWgF6DamIpAmI4IlyS60dkEINi
+	 D70c0Et2c0L/4FQ10XsmSCT8ESBJ3AkbwDthU5A7EEOyhn7BJSAtGvChP0S6u/Dt1f
+	 iqQmaHxh+ddN0BzjMoEVYHfA0S0063rNomTJSVrs=
+EX-QQ-RecipientCnt: 3
+X-QQ-GoodBg: 2
+X-QQ-SSF: 00400000000000F0
+X-QQ-FEAT: D4aqtcRDiqSN3tuOffohNHddJMApYfk9T+2nnYTswnw=
+X-QQ-BUSINESS-ORIGIN: 2
+X-QQ-Originating-IP: Mnb1zMHC6EJqsPxNd25BvaQMJCwl9zF81LoTV4xK1iY=
+X-QQ-STYLE: 
+X-QQ-mid: lv5gz7b-3t1797076384tb7ed9182
+From: "=?utf-8?B?aHVkc29uemh1KOacseaJv+Wuhyk=?=" <hudsonzhu@tencent.com>
+To: "=?utf-8?B?TWVuZ2RpZSBZYW4=?=" <yanmengdie24@mails.ucas.ac.cn>, "=?utf-8?B?bGludXgtZXJvZnM=?=" <linux-erofs@lists.ozlabs.org>
+Cc: "=?utf-8?B?TWVuZ2RpZSBZYW4=?=" <yanmengdie24@mails.ucas.ac.cn>, "=?utf-8?B?R2FvIFhpYW5n?=" <xiang@kernel.org>
+Subject: =?utf-8?B?5Zue5aSN77yaW0ludGVybmV0XVtQQVRDSF0gZXJv?=
+ =?utf-8?B?ZnMtdXRpbHM6IHRlc3RzOiBjaGVjayBob3QgZmls?=
+ =?utf-8?B?ZSBwbGFjZW1lbnQgb2YgLS1ob3QtZmlsZS1saXN0?=
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -93,335 +59,344 @@ List-Subscribe: <mailto:linux-erofs+subscribe@lists.ozlabs.org>,
   <mailto:linux-erofs+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Mime-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="----=_NextPart_6B1D35A0_DF0FF2C0_21B2AE4E"
+Content-Transfer-Encoding: 8Bit
+Date: Sat, 12 Dec 2026 19:53:04 +0800
+X-Priority: 3
+Message-ID: <tencent_69C3451C337940AA5FEB6BFE@qq.com>
+X-QQ-MIME: TCMime 1.0 by Tencent
+X-Mailer: QQMail 2.x
+X-QQ-Mailer: QQMail 2.x
+X-QQ-ReplyHash: 2711571469
+X-BIZMAIL-ID: 9420524007738983372
+X-Address-Ticket:version=;type=;ticket_id=;id_list=;display_name=;session_id=;
+X-QQ-SENDSIZE: 520
+Received: from qq.com (unknown [127.0.0.1])
+	by smtp.qq.com (ESMTP) with SMTP
+	id ; Sat, 12 Dec 2026 19:53:05 +0800 (CST)
+Feedback-ID: lv:tencent.com:qybglogicsvrgz:qybglogicsvrgz5b-0
+X-QQ-XMAILINFO: N/BaP5J2bFjvbAf7AUDzKHo5XMDIjqgoKXsuq338dKERfYzcEsmhGD+C
+	YIsofhnhYtPTRq2CLTPmkZoj1kcpGxuhuIGFf9G+zsqX36Jku3xj1oX1Bb93/bh2ODbefgg
+	bqm7WgtzjLLHSUwY8ZIyo3B8XSKmHuUbfAcDwXW5Q6VM5ShQmOhtJvncSS86Of9QXQrKmIf
+	i96mGddsVUzY+5HwlaKsl5gVs6Q/EJfRdsZ8riVL0JVgxJGhU0jfX8JeHj7A4ZPR/vLM3aS
+	n3eFaN/Doonzoi2w5Q+pz4GIEODs3uhocNcCuZslDcEr9sVTX+YfUwryP3LhxA0W89oCpmF
+	tymiuxx3cAYBaqE4/1PhFdMm4935I+M+pNwlR+5Ea50CShLXrciGbuPgvhjFIiAbqOs1V4c
+	kN4CxOLtdcbKb/+PzXjF1EthAJ9uZVCpKeUvQ4S24i1CF0gMeC2TQ6LhMs36+iQLU6kuamV
+	N81ea6P9QynUg/x+Rxtg+WDdbnVGK1QKrB/nl/6mX7682Z41ZSk7/7qBjtvBh860yga3Ws4
+	7RNsukYaF8MHLMNjfB6fWpGOzT8Rn0v9Mv5derr1eK0u5Ffu+H32HNXPQSJm6ITxkBZ3sAf
+	KmmAhrgLbWDIw5wjMVlhtkfZ6SuN5twGakgkjvAbwB31NPhv5zHT9JXTUBl5JjfZQFOZDWa
+	dWs9FFdHmgI8byT6d7E/cLMHgR9FrDQJ/hsbWFCaJtmkVujEO9cw/1P1VeobZGAUWGtmPJR
+	rR/mwklqtiXBSmJQbVRQZMHWN+oUCzl8wllxh1vNqS78yqE3kkiLzzMppKFVdDv7biECLp0
+	plrLTFqChHu3jJhMa7p/zhk/q1qgxNjala5j6Ugs+duEw2VzAnzcBIoSAPlvLzrFAzqPz9l
+	XFpEJGUtgeq1vXnd13QFiHtiMpdfG7L6MzqSfzWZpsV7PS3PXCJbkYivSQxFjODsQ2TkuA5
+	Y+8VLnOahX3hO6hTJ3GPHfSk0utaD9onNzmj8Fq0u7K4uW2uYsp4nhj1V80RDA7JOrXl9Mj
+	8J7ppEbY+lZ1pipWXbQomOMVrFX4srQWpSK8NzoP0bN534NTvnSETvrmlqDy0UE5dT/5LE/
+	z0h/SeRRvwHQZWz+R8SJHrY9hs7DyVYVFtxsxW028oF
+X-QQ-XMRINFO: OWPUhxQsoeAVZDIHzF7AcBhhJR6PwsfySA==
+X-QQ-RECHKSPAM: 0
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MSGID_FROM_MTA_HEADER,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-erofs_iostream_read() reads gzip input with gzread(), which goes wrong
-in two ways here.
+This is a multi-part message in MIME format.
 
-At the end of the input, gzread() returns 0 and gzerror() reports Z_OK,
-or Z_BUF_ERROR if the input ended in the middle of a gzip stream (see
-zlib.h on gzread).  erofs_iostream_read() expects Z_STREAM_END, which
-only zlib's old gzio.c (before 1.2.4) reported there, so with any
-current zlib it takes every end of a .tar.gz input for an error:
-"failed to gzread: " and an I/O error.  Well-formed archives do not get
-there, because the parser stops at their end-of-archive blocks, but a
-tar without them, which the parser accepts with a warning ("may be
-non-standard tar without end of archive zeros"), fails once gzipped:
+------=_NextPart_6B1D35A0_DF0FF2C0_21B2AE4E
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
 
-  mkdir dir && echo hello >dir/file
-  tar -b1 -cf dir.tar dir
-  head -c $(($(stat -c %s dir.tar) - 1024)) dir.tar | gzip >dir.tar.gz
-  mkfs.erofs --tar=f --ungzip dir.erofs dir.tar.gz
+VGhlIG92ZXJhbGwgbG9va3MgZ29vZCB0byBtZS4NClJldmlld2VkLWJ5OiBDaGVuZ3l1IFpo
+dSA8aHVkc29uemh1QHRlbmNlbnQuY29tJmd0Ow0KDQoNClRoYW5rcywNCkNoZW5neXUNCg0K
+DQoNCg0KICAgICAgICAgICAgICAgICAgICBNZW5nZGllIFlhbjx5YW5tZW5nZGllMjRAbWFp
+bHMudWNhcy5hYy5jbiZndDsmbmJzcDvlnKggMjAyNuW5tDEx5pyIMjLml6Ug5ZGo5pelIDEx
+OjA0IOWGmemBk++8mg0KDQpDaGVjayB0aGF0IGhvdCByZWd1bGFyIGZpbGVzIGFyZSBwbGFj
+ZWQgaW4gbGlzdCBvcmRlciBiZWZvcmUgY29sZA0KZmlsZXMsIGJvdGggdW5jb21wcmVzc2Vk
+IGFuZCB3aXRoIGNvbXByZXNzZWQgZnJhZ21lbnRzLCBhbmQgdGhhdCB0aGVpcg0KY29udGVu
+dHMgc3Vydml2ZSBhIHJvdW5kIHRyaXAgdGhyb3VnaCBmc2NrLmVyb2ZzLg0KDQpBbHNvIGNv
+dmVyIHN0YWxlIGxpc3QgZW50cmllcyAobWlzc2luZyBwYXRocywgc3ltbGluayBsb29wcyBh
+bmQNCnN5bWxpbmtzIGNsaW1iaW5nIGFib3ZlIHRoZSBpbWFnZSByb290KSwgd2hpY2ggbXVz
+dCBub3QgZmFpbCB0aGUNCmJ1aWxkLCBhbmQgY2hlY2sgdGhhdCBhbiB1bmxpc3RlZCBzeW1s
+aW5rIHRvIGEgaG90IGZpbGUgc3RheXMgY29sZC4NCg0KQSBjb21wcmVzc2libGUgZmlsZSB3
+aXRoIGFuIGluY29tcHJlc3NpYmxlIHRhaWwgaXMgaW5jbHVkZWQgc2luY2UgaXRzDQp0YWls
+IGdldHMgaW5saW5lZCBhcyBhIHJhdyBwY2x1c3RlciB3aGVuIGZyYWdtZW50cyBhcmUgZW5h
+YmxlZC4NCg0KU2lnbmVkLW9mZi1ieTogTWVuZ2RpZSBZYW4gPHlhbm1lbmdkaWUyNEBtYWls
+cy51Y2FzLmFjLmNuJmd0Ow0KLS0tDQpCYXNlZCBvbiBleHBlcmltZW50YWwtdGVzdHMgKGFh
+YTJlZTkpLiZuYnNwOyBJdCBuZWVkcyB0aGUgc2VyaWVzICJbUEFUQ0ggMC80XQ0KZXJvZnMt
+dXRpbHM6IG1rZnM6IGFkZCAtLWhvdC1maWxlLWxpc3QgZm9yIGNvbGQtc3RhcnQgbG9jYWxp
+dHkiIGFuZCBpcw0Kc2tpcHBlZCB3aGVuIG1rZnMuZXJvZnMgbGFja3MgLS1ob3QtZmlsZS1s
+aXN0Lg0KDQowMzMgYW5kIDAzNCBhcmUgYWxyZWFkeSB1c2VkIGJ5IG90aGVyIHBlbmRpbmcg
+dGVzdHMgb24gdGhlIGxpc3QsIHNvDQp0aGlzIG9uZSB0YWtlcyAwMzU7IHBsZWFzZSByZW51
+bWJlciBhcyBuZWVkZWQuDQombmJzcDt0ZXN0cy9NYWtlZmlsZS5hbSZuYnNwOyZuYnNwOyB8
+Jm5ic3A7Jm5ic3A7IDMgKysNCiZuYnNwO3Rlc3RzL2Vyb2ZzLzAzNSZuYnNwOyZuYnNwOyZu
+YnNwOyZuYnNwOyB8IDExOSArKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysr
+KysrKysrKw0KJm5ic3A7dGVzdHMvZXJvZnMvMDM1Lm91dCB8Jm5ic3A7Jm5ic3A7IDIgKw0K
+Jm5ic3A7MyBmaWxlcyBjaGFuZ2VkLCAxMjQgaW5zZXJ0aW9ucygrKQ0KJm5ic3A7Y3JlYXRl
+IG1vZGUgMTAwNzU1IHRlc3RzL2Vyb2ZzLzAzNQ0KJm5ic3A7Y3JlYXRlIG1vZGUgMTAwNjQ0
+IHRlc3RzL2Vyb2ZzLzAzNS5vdXQNCg0KZGlmZiAtLWdpdCBhL3Rlc3RzL01ha2VmaWxlLmFt
+IGIvdGVzdHMvTWFrZWZpbGUuYW0NCmluZGV4IDM2M2I5M2QuLjNjMTA5NmEgMTAwNjQ0DQot
+LS0gYS90ZXN0cy9NYWtlZmlsZS5hbQ0KKysrIGIvdGVzdHMvTWFrZWZpbGUuYW0NCkBAIC0x
+MzUsNiArMTM1LDkgQEAgVEVTVFMgKz0gZXJvZnMvMDMxDQombmJzcDsjIDAzMiAtIGNoZWNr
+IHRoYXQgdGhlIHhhdHRyIGxheW91dCBkb2VzIG5vdCBkZXBlbmQgb24gbGlzdHhhdHRyKDIp
+IG9yZGVyDQombmJzcDtURVNUUyArPSBlcm9mcy8wMzINCiZuYnNwOw0KKyMgMDM1IC0gY2hl
+Y2sgaG90IGZpbGUgcGxhY2VtZW50IG9mIC0taG90LWZpbGUtbGlzdA0KK1RFU1RTICs9IGVy
+b2ZzLzAzNQ0KKw0KJm5ic3A7IyBORVcgVEVTVCBDQVNFIEhFUkUNCiZuYnNwOyMgVEVTVFMg
+Kz0gZXJvZnMvOTk5DQombmJzcDsNCmRpZmYgLS1naXQgYS90ZXN0cy9lcm9mcy8wMzUgYi90
+ZXN0cy9lcm9mcy8wMzUNCm5ldyBmaWxlIG1vZGUgMTAwNzU1DQppbmRleCAwMDAwMDAwLi40
+YWM1ZGQ3DQotLS0gL2Rldi9udWxsDQorKysgYi90ZXN0cy9lcm9mcy8wMzUNCkBAIC0wLDAg
+KzEsMTE5IEBADQorIyEvYmluL3NoDQorIyBTUERYLUxpY2Vuc2UtSWRlbnRpZmllcjogR1BM
+LTIuMCsNCisjDQorIyBDaGVjayB0aGF0IC0taG90LWZpbGUtbGlzdCBwbGFjZXMgaG90IHJl
+Z3VsYXIgZmlsZXMgaW4gbGlzdCBvcmRlciBiZWZvcmUNCisjIGNvbGQgb25lcywgdG9sZXJh
+dGVzIHN0YWxlIGVudHJpZXMgKG1pc3NpbmcgcGF0aHMsIHN5bWxpbmsgbG9vcHMsIHN5bWxp
+bmtzDQorIyBjbGltYmluZyBhYm92ZSB0aGUgaW1hZ2Ugcm9vdCkgYW5kIGtlZXBzIGZpbGUg
+Y29udGVudHMgaW50YWN0Lg0KKyMNCitzZXE9YGJhc2VuYW1lICQwYA0KK3NlcXJlcz0kUkVT
+VUxUX0RJUi8kKGVjaG8gJDAgfCBhd2sgJ3twcmludCAkKChORi0xKSkiLyIkTkZ9JyBGUz0i
+LyIpDQorDQorIyBnZXQgc3RhbmRhcmQgZW52aXJvbm1lbnQsIGZpbHRlcnMgYW5kIGNoZWNr
+cw0KKy4gIiR7c3JjZGlyfS9jb21tb24vcmMiDQorDQorY2xlYW51cCgpDQorew0KKwljZCAv
+DQorCXJtIC1yZiAkdG1wLioNCit9DQorDQorJE1LRlNfRVJPRlNfUFJPRyAtLWhlbHAgMiZn
+dDsmYW1wOzEgfCBncmVwIC1xIC0tICctLWhvdC1maWxlLWxpc3QnIHx8DQorCV9ub3RydW4g
+Ii0taG90LWZpbGUtbGlzdCBpcyBub3Qgc3VwcG9ydGVkLCBza2lwcGVkLiINCitbIC16ICIk
+RFVNUF9FUk9GU19QUk9HIiBdICZhbXA7JmFtcDsgX25vdHJ1biAiZHVtcC5lcm9mcyBpcyBu
+b3QgYXZhaWxhYmxlLCBza2lwcGVkLiINCitfcmVxdWlyZV9mc3N1bQ0KKw0KKyMgcmVtb3Zl
+IHByZXZpb3VzICRzZXFyZXMuZnVsbCBiZWZvcmUgdGVzdA0KK3JtIC1mICRzZXFyZXMuZnVs
+bA0KKw0KKyMgcmVhbCBRQSB0ZXN0IHN0YXJ0cyBoZXJlDQorZWNobyAiUUEgb3V0cHV0IGNy
+ZWF0ZWQgYnkgJHNlcSINCisNCitsb2NhbGRpcj0kdG1wLyRzZXENCitzcmM9JGxvY2FsZGly
+L3NyYw0KK3JtIC1yZiAkbG9jYWxkaXINCitta2RpciAtcCAkc3JjL2NvbGQgJHNyYy91c3Iv
+bGliICRzcmMvbGliICRzcmMvZGF0YS9zdWINCisNCitmb3IgaSBpbiAxIDIgMyA0OyBkbw0K
+KwlkZCBpZj0vZGV2L3VyYW5kb20gb2Y9JHNyYy9jb2xkL2MkaSBicz0xMDAwIGNvdW50PSQo
+KGkgKiA3KSkgMiZndDsvZGV2L251bGwNCitkb25lDQorZGQgaWY9L2Rldi91cmFuZG9tIG9m
+PSRzcmMvZGF0YS9zdWIvYmlnIGJzPTEwMDAgY291bnQ9NTAgMiZndDsvZGV2L251bGwNCitk
+ZCBpZj0vZGV2L3VyYW5kb20gb2Y9JHNyYy9saWIvbGliZm9vLnNvLjEgYnM9MTAwMCBjb3Vu
+dD0xMyAyJmd0Oy9kZXYvbnVsbA0KK2RkIGlmPS9kZXYvdXJhbmRvbSBvZj0kc3JjL2RhdGEv
+aDEgYnM9MTAwMCBjb3VudD04IDImZ3Q7L2Rldi9udWxsDQorZGQgaWY9L2Rldi91cmFuZG9t
+IG9mPSRzcmMvZGF0YS9zbWFsbCBicz0zMDAgY291bnQ9MSAyJmd0Oy9kZXYvbnVsbA0KKyMg
+Y29tcHJlc3NpYmxlIGhlYWQgd2l0aCBhbiBpbmNvbXByZXNzaWJsZSBpbmxpbmUgdGFpbA0K
+K2F3ayAnQkVHSU4geyBmb3IgKGkgPSAxOyBpIDw9IDIwMDA7IGkrKykgcHJpbnQgaSB9JyAm
+Z3Q7ICRzcmMvZGF0YS9taXhlZA0KK2RkIGlmPS9kZXYvdXJhbmRvbSBicz0xNTAwIGNvdW50
+PTEgMiZndDsvZGV2L251bGwgJmd0OyZndDsgJHNyYy9kYXRhL21peGVkDQorbG4gJHNyYy9k
+YXRhL2gxICRzcmMvY29sZC9oMS1hbGlhcw0KKyMgIi4uIiBiZXlvbmQgdGhlIGltYWdlIHJv
+b3Qgc3RheXMgYXQgdGhlIHJvb3QNCitsbiAtcyAuLi8uLi8uLi8uLi9saWIvbGliZm9vLnNv
+LjEgJHNyYy91c3IvbGliL2xpYmZvby5zbw0KK2xuIC1zIGxvb3AgJHNyYy9sb29wDQorbG4g
+LXMgZGF0YS9oMSAkc3JjL2FsaWFzDQorDQorY2F0ICZndDsgJGxvY2FsZGlyL2xpc3QgPDxF
+T0wNCisjIGhvdCBmaWxlcyBpbiBsaXN0IG9yZGVyDQorZGF0YS9zdWIvYmlnDQordXNyL2xp
+Yi9saWJmb28uc28NCitkYXRhL3NtYWxsDQorZGF0YS9taXhlZA0KKy9kYXRhL2gxDQorLi4v
+ZXNjYXBlDQorbG9vcC94DQorbWlzc2luZy9maWxlDQorRU9MDQorDQorRlNTVU1fT1BUUz0i
+LU1BQyINCisNCisjIHByaW50IHRoZSBmaXJzdCBwaHlzaWNhbCBieXRlIG9mIGEgZmlsZSwg
+c2tpcCBpbmxpbmUtb25seSBkYXRhDQorcHN0YXJ0KCkNCit7DQorCSREVU1QX0VST0ZTX1BS
+T0cgLWUgLS1wYXRoPSIkMiIgJDEgMiZndDsvZGV2L251bGwgfA0KKwkJYXdrICcvXiAqMDov
+IHsgZ3N1YigvXC5cLi8sICIgIik7IGlmICgkNyAlIDQwOTYgPT0gMCkgcHJpbnQgJDc7IGV4
+aXQgfScNCit9DQorDQorY2hlY2soKQ0KK3sNCisJaW1nPSRsb2NhbGRpci8kMS5lcm9mcw0K
+KwlzaGlmdA0KKwkkTUtGU19FUk9GU19QUk9HICIkQCIgLS1ob3QtZmlsZS1saXN0PSRsb2Nh
+bGRpci9saXN0ICRpbWcgJHNyYyBcDQorCQkmZ3Q7Jmd0OyAkc2VxcmVzLmZ1bGwgMiZndDsm
+YW1wOzEgfHwgX2ZhaWwgImZhaWxlZCB0byBta2ZzIHdpdGggJCoiDQorDQorCXJtIC1yZiAk
+bG9jYWxkaXIvb3V0DQorCSRGU0NLX0VST0ZTX1BST0cgLS1leHRyYWN0PSRsb2NhbGRpci9v
+dXQgJGltZyAmZ3Q7Jmd0OyAkc2VxcmVzLmZ1bGwgMiZndDsmYW1wOzEgfHwNCisJCV9mYWls
+ICJmc2NrIGZhaWxlZCB3aXRoICQqIg0KKwlbICJgJEZTU1VNX1BST0cgJEZTU1VNX09QVFMg
+JHNyY2AiID0gXA0KKwkmbmJzcDsgImAkRlNTVU1fUFJPRyAkRlNTVU1fT1BUUyAkbG9jYWxk
+aXIvb3V0YCIgXSB8fA0KKwkJX2ZhaWwgImNvbnRlbnRzIGRpZmZlciB3aXRoICQqIg0KKw0K
+KwlwcmV2PS0xDQorCWZvciBmIGluIC9kYXRhL3N1Yi9iaWcgL2xpYi9saWJmb28uc28uMSAv
+ZGF0YS9oMTsgZG8NCisJCXA9YHBzdGFydCAkaW1nICRmYA0KKwkJWyAtbiAiJHAiIF0gJmFt
+cDsmYW1wOyBbICRwIC1ndCAkcHJldiBdIHx8DQorCQkJX2ZhaWwgImhvdCBmaWxlICRmIGlz
+IG91dCBvZiBvcmRlciB3aXRoICQqIg0KKwkJcHJldj0kcA0KKwlkb25lDQorCWZvciBmIGlu
+IC9jb2xkL2MxIC9jb2xkL2MyIC9jb2xkL2MzIC9jb2xkL2M0OyBkbw0KKwkJcD1gcHN0YXJ0
+ICRpbWcgJGZgDQorCQlbIC1uICIkcCIgXSAmYW1wOyZhbXA7IFsgJHAgLWd0ICRwcmV2IF0g
+fHwNCisJCQlfZmFpbCAiY29sZCBmaWxlICRmIHByZWNlZGVzIGhvdCBmaWxlcyB3aXRoICQq
+Ig0KKwlkb25lDQorfQ0KKw0KK2NoZWNrIHBsYWluDQoraWYgWyAtbiAiJGx6NGhjX29uIiBd
+OyB0aGVuDQorCWNoZWNrIGZyYWcgLXpsejRoYyAtRXp0YWlscGFja2luZyxmcmFnbWVudHMN
+CisJJE1LRlNfRVJPRlNfUFJPRyAtLWhlbHAgMiZndDsmYW1wOzEgfCBncmVwIC1xIC0tICct
+LXdvcmtlcnMnICZhbXA7JmFtcDsNCisJCWNoZWNrIG10IC16bHo0aGMgLUV6dGFpbHBhY2tp
+bmcsZnJhZ21lbnRzIC0td29ya2Vycz00DQorZmkNCisNCisjIGFuIHVubGlzdGVkIHN5bWxp
+bmsgdG8gYSBob3QgZmlsZSBzdGF5cyBjb2xkDQorJE1LRlNfRVJPRlNfUFJPRyAtZDkgLS1o
+b3QtZmlsZS1saXN0PSRsb2NhbGRpci9saXN0ICRsb2NhbGRpci9hbGlhcy5lcm9mcyBcDQor
+CSRzcmMgJmd0OyAkbG9jYWxkaXIvYWxpYXMubG9nIDImZ3Q7JmFtcDsxIHx8IF9mYWlsICJm
+YWlsZWQgdG8gbWtmcyINCitvcmRlcj1gYXdrICcvIGZpbGUgLiogZHVtcGVkLyB7IHByaW50
+ZiAiJXMgIiwgJDQgfScgJGxvY2FsZGlyL2FsaWFzLmxvZ2ANCitjYXNlICIkb3JkZXIiIGlu
+DQorKiJkYXRhL2gxICIqImFsaWFzICIqKSA7Ow0KKyopIF9mYWlsICJ1bmxpc3RlZCBzeW1s
+aW5rIHdhcyBzY2hlZHVsZWQgYXMgaG90OiAkb3JkZXIiIDs7DQorZXNhYw0KKw0KK2VjaG8g
+U2lsZW5jZSBpcyBnb2xkZW4NCitzdGF0dXM9MA0KK2V4aXQgMA0KZGlmZiAtLWdpdCBhL3Rl
+c3RzL2Vyb2ZzLzAzNS5vdXQgYi90ZXN0cy9lcm9mcy8wMzUub3V0DQpuZXcgZmlsZSBtb2Rl
+IDEwMDY0NA0KaW5kZXggMDAwMDAwMC4uNWM4ZjYzYw0KLS0tIC9kZXYvbnVsbA0KKysrIGIv
+dGVzdHMvZXJvZnMvMDM1Lm91dA0KQEAgLTAsMCArMSwyIEBADQorUUEgb3V0cHV0IGNyZWF0
+ZWQgYnkgMDM1DQorU2lsZW5jZSBpcyBnb2xkZW4NCg0KYmFzZS1jb21taXQ6IGFhYTJlZTk3
+MGI1OWIxZjk1NTMzZjU1ODAzN2NjNWI0YmU2NmQwMWMNCi0tIA0KMi41MC4xIChBcHBsZSBH
+aXQtMTU1KQ==
 
-And gzread() returns only once it has every byte asked for, or at the
-end of the input, and asking it for less does not help: zlib reads
-until its own 8 KiB input buffer is full (gz_load()), and decodes until
-its own 16 KiB output buffer is (gz_decomp()).  From a pipe, that waits
-for input that nothing has asked for yet, so a complete .tar.gz is not
-imported until its writer closes the pipe:
+------=_NextPart_6B1D35A0_DF0FF2C0_21B2AE4E
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
 
-  tar czf dir.tar.gz dir
-  { cat dir.tar.gz; sleep 10; } |
-  { time mkfs.erofs --tar=f --ungzip dir.erofs; }
+PGRpdiBzdHlsZT0iZm9udC1zaXplOiAxNC42NjY3cHg7IGZvbnQtZmFtaWx5OiAtYXBwbGUt
+c3lzdGVtLCBzeXN0ZW0tdWksICZxdW90O1BpbmdGYW5nIFNDJnF1b3Q7LCAmcXVvdDtNaWNy
+b3NvZnQgWWFIZWkmcXVvdDs7Ij48ZGl2IHN0eWxlPSIiPlRoZSBvdmVyYWxsIGxvb2tzIGdv
+b2QgdG8gbWUuPC9kaXY+PGRpdiBzdHlsZT0iIj5SZXZpZXdlZC1ieTogQ2hlbmd5dSBaaHUg
+Jmx0O2h1ZHNvbnpodUB0ZW5jZW50LmNvbSZndDs8L2Rpdj48ZGl2IHN0eWxlPSIiPjxiciBz
+dHlsZT0iIj48L2Rpdj48ZGl2IHN0eWxlPSIiPlRoYW5rcyw8L2Rpdj48ZGl2IHN0eWxlPSIi
+PkNoZW5neXU8L2Rpdj48L2Rpdj48ZGl2IHN0eWxlPSJmb250LXNpemU6IDE0LjY2NjdweDsg
+Zm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11aSwgJnF1b3Q7UGluZ0Zhbmcg
+U0MmcXVvdDssICZxdW90O01pY3Jvc29mdCBZYUhlaSZxdW90OzsiPjxiciBzdHlsZT0iIj48
+L2Rpdj48ZGl2PjwvZGl2PjxkaXYgY2xhc3M9Im1haWxwbHVnaW5fcXVvdGUgbWFpbHBsaXVn
+aW5fcXVvdGVfc3BsaXQiIHN0eWxlPSJtYXJnaW46IDBweDsiPgogICAgICAgICAgICAKICAg
+ICAgPGRpdiBjbGFzcz0ibWFpbHBsdWdpbl9xdW90ZV9oZWFkZXIiIHN0eWxlPSJmb250LXNp
+emU6IDE0cHg7IGNvbG9yOiByZ2JhKDExLCAxOCwgMjYsIDAuNik7Ij48c3BhbiBzdHlsZT0i
+Ij5NZW5nZGllIFlhbjwvc3Bhbj48c3BhbiBzdHlsZT0iIj4mbHQ7eWFubWVuZ2RpZTI0QG1h
+aWxzLnVjYXMuYWMuY24mZ3Q7PC9zcGFuPiZuYnNwO+WcqDxzcGFuIHN0eWxlPSIiPiAyMDI2
+5bm0MTHmnIgyMuaXpSDlkajml6UgMTE6MDQgPC9zcGFuPuWGmemBk++8mjwvZGl2PjxkaXYg
+c3R5bGU9Im1hcmdpbjogMTZweCAwcHggMHB4OyBwYWRkaW5nOiAwcHggMHB4IDBweCAxMHB4
+OyBib3JkZXItbGVmdDogMXB4IHNvbGlkIHJnYmEoNywgMTUsIDI2LCAwLjE1KTsiPjxkaXYg
+c3R5bGU9IiI+PC9kaXY+PGRpdiBjbGFzcz0icW1ib3giIHN0eWxlPSIiPkNoZWNrIHRoYXQg
+aG90IHJlZ3VsYXIgZmlsZXMgYXJlIHBsYWNlZCBpbiBsaXN0IG9yZGVyIGJlZm9yZSBjb2xk
+PGJyIHN0eWxlPSIiPmZpbGVzLCBib3RoIHVuY29tcHJlc3NlZCBhbmQgd2l0aCBjb21wcmVz
+c2VkIGZyYWdtZW50cywgYW5kIHRoYXQgdGhlaXI8YnIgc3R5bGU9IiI+Y29udGVudHMgc3Vy
+dml2ZSBhIHJvdW5kIHRyaXAgdGhyb3VnaCBmc2NrLmVyb2ZzLjxiciBzdHlsZT0iIj48YnIg
+c3R5bGU9IiI+QWxzbyBjb3ZlciBzdGFsZSBsaXN0IGVudHJpZXMgKG1pc3NpbmcgcGF0aHMs
+IHN5bWxpbmsgbG9vcHMgYW5kPGJyIHN0eWxlPSIiPnN5bWxpbmtzIGNsaW1iaW5nIGFib3Zl
+IHRoZSBpbWFnZSByb290KSwgd2hpY2ggbXVzdCBub3QgZmFpbCB0aGU8YnIgc3R5bGU9IiI+
+YnVpbGQsIGFuZCBjaGVjayB0aGF0IGFuIHVubGlzdGVkIHN5bWxpbmsgdG8gYSBob3QgZmls
+ZSBzdGF5cyBjb2xkLjxiciBzdHlsZT0iIj48YnIgc3R5bGU9IiI+QSBjb21wcmVzc2libGUg
+ZmlsZSB3aXRoIGFuIGluY29tcHJlc3NpYmxlIHRhaWwgaXMgaW5jbHVkZWQgc2luY2UgaXRz
+PGJyIHN0eWxlPSIiPnRhaWwgZ2V0cyBpbmxpbmVkIGFzIGEgcmF3IHBjbHVzdGVyIHdoZW4g
+ZnJhZ21lbnRzIGFyZSBlbmFibGVkLjxiciBzdHlsZT0iIj48YnIgc3R5bGU9IiI+U2lnbmVk
+LW9mZi1ieTogTWVuZ2RpZSBZYW4gJmx0O3lhbm1lbmdkaWUyNEBtYWlscy51Y2FzLmFjLmNu
+Jmd0OzxiciBzdHlsZT0iIj4tLS08YnIgc3R5bGU9IiI+QmFzZWQgb24gZXhwZXJpbWVudGFs
+LXRlc3RzIChhYWEyZWU5KS4mbmJzcDsgSXQgbmVlZHMgdGhlIHNlcmllcyAiW1BBVENIIDAv
+NF08YnIgc3R5bGU9IiI+ZXJvZnMtdXRpbHM6IG1rZnM6IGFkZCAtLWhvdC1maWxlLWxpc3Qg
+Zm9yIGNvbGQtc3RhcnQgbG9jYWxpdHkiIGFuZCBpczxiciBzdHlsZT0iIj5za2lwcGVkIHdo
+ZW4gbWtmcy5lcm9mcyBsYWNrcyAtLWhvdC1maWxlLWxpc3QuPGJyIHN0eWxlPSIiPjxiciBz
+dHlsZT0iIj4wMzMgYW5kIDAzNCBhcmUgYWxyZWFkeSB1c2VkIGJ5IG90aGVyIHBlbmRpbmcg
+dGVzdHMgb24gdGhlIGxpc3QsIHNvPGJyIHN0eWxlPSIiPnRoaXMgb25lIHRha2VzIDAzNTsg
+cGxlYXNlIHJlbnVtYmVyIGFzIG5lZWRlZC48YnIgc3R5bGU9IiI+Jm5ic3A7dGVzdHMvTWFr
+ZWZpbGUuYW0mbmJzcDsmbmJzcDsgfCZuYnNwOyZuYnNwOyAzICsrPGJyIHN0eWxlPSIiPiZu
+YnNwO3Rlc3RzL2Vyb2ZzLzAzNSZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyB8IDExOSArKysr
+KysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKzxiciBzdHlsZT0iIj4m
+bmJzcDt0ZXN0cy9lcm9mcy8wMzUub3V0IHwmbmJzcDsmbmJzcDsgMiArPGJyIHN0eWxlPSIi
+PiZuYnNwOzMgZmlsZXMgY2hhbmdlZCwgMTI0IGluc2VydGlvbnMoKyk8YnIgc3R5bGU9IiI+
+Jm5ic3A7Y3JlYXRlIG1vZGUgMTAwNzU1IHRlc3RzL2Vyb2ZzLzAzNTxiciBzdHlsZT0iIj4m
+bmJzcDtjcmVhdGUgbW9kZSAxMDA2NDQgdGVzdHMvZXJvZnMvMDM1Lm91dDxiciBzdHlsZT0i
+Ij48YnIgc3R5bGU9IiI+ZGlmZiAtLWdpdCBhL3Rlc3RzL01ha2VmaWxlLmFtIGIvdGVzdHMv
+TWFrZWZpbGUuYW08YnIgc3R5bGU9IiI+aW5kZXggMzYzYjkzZC4uM2MxMDk2YSAxMDA2NDQ8
+YnIgc3R5bGU9IiI+LS0tIGEvdGVzdHMvTWFrZWZpbGUuYW08YnIgc3R5bGU9IiI+KysrIGIv
+dGVzdHMvTWFrZWZpbGUuYW08YnIgc3R5bGU9IiI+QEAgLTEzNSw2ICsxMzUsOSBAQCBURVNU
+UyArPSBlcm9mcy8wMzE8YnIgc3R5bGU9IiI+Jm5ic3A7IyAwMzIgLSBjaGVjayB0aGF0IHRo
+ZSB4YXR0ciBsYXlvdXQgZG9lcyBub3QgZGVwZW5kIG9uIGxpc3R4YXR0cigyKSBvcmRlcjxi
+ciBzdHlsZT0iIj4mbmJzcDtURVNUUyArPSBlcm9mcy8wMzI8YnIgc3R5bGU9IiI+Jm5ic3A7
+PGJyIHN0eWxlPSIiPisjIDAzNSAtIGNoZWNrIGhvdCBmaWxlIHBsYWNlbWVudCBvZiAtLWhv
+dC1maWxlLWxpc3Q8YnIgc3R5bGU9IiI+K1RFU1RTICs9IGVyb2ZzLzAzNTxiciBzdHlsZT0i
+Ij4rPGJyIHN0eWxlPSIiPiZuYnNwOyMgTkVXIFRFU1QgQ0FTRSBIRVJFPGJyIHN0eWxlPSIi
+PiZuYnNwOyMgVEVTVFMgKz0gZXJvZnMvOTk5PGJyIHN0eWxlPSIiPiZuYnNwOzxiciBzdHls
+ZT0iIj5kaWZmIC0tZ2l0IGEvdGVzdHMvZXJvZnMvMDM1IGIvdGVzdHMvZXJvZnMvMDM1PGJy
+IHN0eWxlPSIiPm5ldyBmaWxlIG1vZGUgMTAwNzU1PGJyIHN0eWxlPSIiPmluZGV4IDAwMDAw
+MDAuLjRhYzVkZDc8YnIgc3R5bGU9IiI+LS0tIC9kZXYvbnVsbDxiciBzdHlsZT0iIj4rKysg
+Yi90ZXN0cy9lcm9mcy8wMzU8YnIgc3R5bGU9IiI+QEAgLTAsMCArMSwxMTkgQEA8YnIgc3R5
+bGU9IiI+KyMhL2Jpbi9zaDxiciBzdHlsZT0iIj4rIyBTUERYLUxpY2Vuc2UtSWRlbnRpZmll
+cjogR1BMLTIuMCs8YnIgc3R5bGU9IiI+KyM8YnIgc3R5bGU9IiI+KyMgQ2hlY2sgdGhhdCAt
+LWhvdC1maWxlLWxpc3QgcGxhY2VzIGhvdCByZWd1bGFyIGZpbGVzIGluIGxpc3Qgb3JkZXIg
+YmVmb3JlPGJyIHN0eWxlPSIiPisjIGNvbGQgb25lcywgdG9sZXJhdGVzIHN0YWxlIGVudHJp
+ZXMgKG1pc3NpbmcgcGF0aHMsIHN5bWxpbmsgbG9vcHMsIHN5bWxpbmtzPGJyIHN0eWxlPSIi
+PisjIGNsaW1iaW5nIGFib3ZlIHRoZSBpbWFnZSByb290KSBhbmQga2VlcHMgZmlsZSBjb250
+ZW50cyBpbnRhY3QuPGJyIHN0eWxlPSIiPisjPGJyIHN0eWxlPSIiPitzZXE9YGJhc2VuYW1l
+ICQwYDxiciBzdHlsZT0iIj4rc2VxcmVzPSRSRVNVTFRfRElSLyQoZWNobyAkMCB8IGF3ayAn
+e3ByaW50ICQoKE5GLTEpKSIvIiRORn0nIEZTPSIvIik8YnIgc3R5bGU9IiI+KzxiciBzdHls
+ZT0iIj4rIyBnZXQgc3RhbmRhcmQgZW52aXJvbm1lbnQsIGZpbHRlcnMgYW5kIGNoZWNrczxi
+ciBzdHlsZT0iIj4rLiAiJHtzcmNkaXJ9L2NvbW1vbi9yYyI8YnIgc3R5bGU9IiI+KzxiciBz
+dHlsZT0iIj4rY2xlYW51cCgpPGJyIHN0eWxlPSIiPit7PGJyIHN0eWxlPSIiPisJY2QgLzxi
+ciBzdHlsZT0iIj4rCXJtIC1yZiAkdG1wLio8YnIgc3R5bGU9IiI+K308YnIgc3R5bGU9IiI+
+KzxiciBzdHlsZT0iIj4rJE1LRlNfRVJPRlNfUFJPRyAtLWhlbHAgMiZndDsmYW1wOzEgfCBn
+cmVwIC1xIC0tICctLWhvdC1maWxlLWxpc3QnIHx8PGJyIHN0eWxlPSIiPisJX25vdHJ1biAi
+LS1ob3QtZmlsZS1saXN0IGlzIG5vdCBzdXBwb3J0ZWQsIHNraXBwZWQuIjxiciBzdHlsZT0i
+Ij4rWyAteiAiJERVTVBfRVJPRlNfUFJPRyIgXSAmYW1wOyZhbXA7IF9ub3RydW4gImR1bXAu
+ZXJvZnMgaXMgbm90IGF2YWlsYWJsZSwgc2tpcHBlZC4iPGJyIHN0eWxlPSIiPitfcmVxdWly
+ZV9mc3N1bTxiciBzdHlsZT0iIj4rPGJyIHN0eWxlPSIiPisjIHJlbW92ZSBwcmV2aW91cyAk
+c2VxcmVzLmZ1bGwgYmVmb3JlIHRlc3Q8YnIgc3R5bGU9IiI+K3JtIC1mICRzZXFyZXMuZnVs
+bDxiciBzdHlsZT0iIj4rPGJyIHN0eWxlPSIiPisjIHJlYWwgUUEgdGVzdCBzdGFydHMgaGVy
+ZTxiciBzdHlsZT0iIj4rZWNobyAiUUEgb3V0cHV0IGNyZWF0ZWQgYnkgJHNlcSI8YnIgc3R5
+bGU9IiI+KzxiciBzdHlsZT0iIj4rbG9jYWxkaXI9JHRtcC8kc2VxPGJyIHN0eWxlPSIiPitz
+cmM9JGxvY2FsZGlyL3NyYzxiciBzdHlsZT0iIj4rcm0gLXJmICRsb2NhbGRpcjxiciBzdHls
+ZT0iIj4rbWtkaXIgLXAgJHNyYy9jb2xkICRzcmMvdXNyL2xpYiAkc3JjL2xpYiAkc3JjL2Rh
+dGEvc3ViPGJyIHN0eWxlPSIiPis8YnIgc3R5bGU9IiI+K2ZvciBpIGluIDEgMiAzIDQ7IGRv
+PGJyIHN0eWxlPSIiPisJZGQgaWY9L2Rldi91cmFuZG9tIG9mPSRzcmMvY29sZC9jJGkgYnM9
+MTAwMCBjb3VudD0kKChpICogNykpIDImZ3Q7L2Rldi9udWxsPGJyIHN0eWxlPSIiPitkb25l
+PGJyIHN0eWxlPSIiPitkZCBpZj0vZGV2L3VyYW5kb20gb2Y9JHNyYy9kYXRhL3N1Yi9iaWcg
+YnM9MTAwMCBjb3VudD01MCAyJmd0Oy9kZXYvbnVsbDxiciBzdHlsZT0iIj4rZGQgaWY9L2Rl
+di91cmFuZG9tIG9mPSRzcmMvbGliL2xpYmZvby5zby4xIGJzPTEwMDAgY291bnQ9MTMgMiZn
+dDsvZGV2L251bGw8YnIgc3R5bGU9IiI+K2RkIGlmPS9kZXYvdXJhbmRvbSBvZj0kc3JjL2Rh
+dGEvaDEgYnM9MTAwMCBjb3VudD04IDImZ3Q7L2Rldi9udWxsPGJyIHN0eWxlPSIiPitkZCBp
+Zj0vZGV2L3VyYW5kb20gb2Y9JHNyYy9kYXRhL3NtYWxsIGJzPTMwMCBjb3VudD0xIDImZ3Q7
+L2Rldi9udWxsPGJyIHN0eWxlPSIiPisjIGNvbXByZXNzaWJsZSBoZWFkIHdpdGggYW4gaW5j
+b21wcmVzc2libGUgaW5saW5lIHRhaWw8YnIgc3R5bGU9IiI+K2F3ayAnQkVHSU4geyBmb3Ig
+KGkgPSAxOyBpICZsdDs9IDIwMDA7IGkrKykgcHJpbnQgaSB9JyAmZ3Q7ICRzcmMvZGF0YS9t
+aXhlZDxiciBzdHlsZT0iIj4rZGQgaWY9L2Rldi91cmFuZG9tIGJzPTE1MDAgY291bnQ9MSAy
+Jmd0Oy9kZXYvbnVsbCAmZ3Q7Jmd0OyAkc3JjL2RhdGEvbWl4ZWQ8YnIgc3R5bGU9IiI+K2xu
+ICRzcmMvZGF0YS9oMSAkc3JjL2NvbGQvaDEtYWxpYXM8YnIgc3R5bGU9IiI+KyMgIi4uIiBi
+ZXlvbmQgdGhlIGltYWdlIHJvb3Qgc3RheXMgYXQgdGhlIHJvb3Q8YnIgc3R5bGU9IiI+K2xu
+IC1zIC4uLy4uLy4uLy4uL2xpYi9saWJmb28uc28uMSAkc3JjL3Vzci9saWIvbGliZm9vLnNv
+PGJyIHN0eWxlPSIiPitsbiAtcyBsb29wICRzcmMvbG9vcDxiciBzdHlsZT0iIj4rbG4gLXMg
+ZGF0YS9oMSAkc3JjL2FsaWFzPGJyIHN0eWxlPSIiPis8YnIgc3R5bGU9IiI+K2NhdCAmZ3Q7
+ICRsb2NhbGRpci9saXN0ICZsdDsmbHQ7RU9MPGJyIHN0eWxlPSIiPisjIGhvdCBmaWxlcyBp
+biBsaXN0IG9yZGVyPGJyIHN0eWxlPSIiPitkYXRhL3N1Yi9iaWc8YnIgc3R5bGU9IiI+K3Vz
+ci9saWIvbGliZm9vLnNvPGJyIHN0eWxlPSIiPitkYXRhL3NtYWxsPGJyIHN0eWxlPSIiPitk
+YXRhL21peGVkPGJyIHN0eWxlPSIiPisvZGF0YS9oMTxiciBzdHlsZT0iIj4rLi4vZXNjYXBl
+PGJyIHN0eWxlPSIiPitsb29wL3g8YnIgc3R5bGU9IiI+K21pc3NpbmcvZmlsZTxiciBzdHls
+ZT0iIj4rRU9MPGJyIHN0eWxlPSIiPis8YnIgc3R5bGU9IiI+K0ZTU1VNX09QVFM9Ii1NQUMi
+PGJyIHN0eWxlPSIiPis8YnIgc3R5bGU9IiI+KyMgcHJpbnQgdGhlIGZpcnN0IHBoeXNpY2Fs
+IGJ5dGUgb2YgYSBmaWxlLCBza2lwIGlubGluZS1vbmx5IGRhdGE8YnIgc3R5bGU9IiI+K3Bz
+dGFydCgpPGJyIHN0eWxlPSIiPit7PGJyIHN0eWxlPSIiPisJJERVTVBfRVJPRlNfUFJPRyAt
+ZSAtLXBhdGg9IiQyIiAkMSAyJmd0Oy9kZXYvbnVsbCB8PGJyIHN0eWxlPSIiPisJCWF3ayAn
+L14gKjA6LyB7IGdzdWIoL1wuXC4vLCAiICIpOyBpZiAoJDcgJSA0MDk2ID09IDApIHByaW50
+ICQ3OyBleGl0IH0nPGJyIHN0eWxlPSIiPit9PGJyIHN0eWxlPSIiPis8YnIgc3R5bGU9IiI+
+K2NoZWNrKCk8YnIgc3R5bGU9IiI+K3s8YnIgc3R5bGU9IiI+KwlpbWc9JGxvY2FsZGlyLyQx
+LmVyb2ZzPGJyIHN0eWxlPSIiPisJc2hpZnQ8YnIgc3R5bGU9IiI+KwkkTUtGU19FUk9GU19Q
+Uk9HICIkQCIgLS1ob3QtZmlsZS1saXN0PSRsb2NhbGRpci9saXN0ICRpbWcgJHNyYyBcPGJy
+IHN0eWxlPSIiPisJCSZndDsmZ3Q7ICRzZXFyZXMuZnVsbCAyJmd0OyZhbXA7MSB8fCBfZmFp
+bCAiZmFpbGVkIHRvIG1rZnMgd2l0aCAkKiI8YnIgc3R5bGU9IiI+KzxiciBzdHlsZT0iIj4r
+CXJtIC1yZiAkbG9jYWxkaXIvb3V0PGJyIHN0eWxlPSIiPisJJEZTQ0tfRVJPRlNfUFJPRyAt
+LWV4dHJhY3Q9JGxvY2FsZGlyL291dCAkaW1nICZndDsmZ3Q7ICRzZXFyZXMuZnVsbCAyJmd0
+OyZhbXA7MSB8fDxiciBzdHlsZT0iIj4rCQlfZmFpbCAiZnNjayBmYWlsZWQgd2l0aCAkKiI8
+YnIgc3R5bGU9IiI+KwlbICJgJEZTU1VNX1BST0cgJEZTU1VNX09QVFMgJHNyY2AiID0gXDxi
+ciBzdHlsZT0iIj4rCSZuYnNwOyAiYCRGU1NVTV9QUk9HICRGU1NVTV9PUFRTICRsb2NhbGRp
+ci9vdXRgIiBdIHx8PGJyIHN0eWxlPSIiPisJCV9mYWlsICJjb250ZW50cyBkaWZmZXIgd2l0
+aCAkKiI8YnIgc3R5bGU9IiI+KzxiciBzdHlsZT0iIj4rCXByZXY9LTE8YnIgc3R5bGU9IiI+
+Kwlmb3IgZiBpbiAvZGF0YS9zdWIvYmlnIC9saWIvbGliZm9vLnNvLjEgL2RhdGEvaDE7IGRv
+PGJyIHN0eWxlPSIiPisJCXA9YHBzdGFydCAkaW1nICRmYDxiciBzdHlsZT0iIj4rCQlbIC1u
+ICIkcCIgXSAmYW1wOyZhbXA7IFsgJHAgLWd0ICRwcmV2IF0gfHw8YnIgc3R5bGU9IiI+KwkJ
+CV9mYWlsICJob3QgZmlsZSAkZiBpcyBvdXQgb2Ygb3JkZXIgd2l0aCAkKiI8YnIgc3R5bGU9
+IiI+KwkJcHJldj0kcDxiciBzdHlsZT0iIj4rCWRvbmU8YnIgc3R5bGU9IiI+Kwlmb3IgZiBp
+biAvY29sZC9jMSAvY29sZC9jMiAvY29sZC9jMyAvY29sZC9jNDsgZG88YnIgc3R5bGU9IiI+
+KwkJcD1gcHN0YXJ0ICRpbWcgJGZgPGJyIHN0eWxlPSIiPisJCVsgLW4gIiRwIiBdICZhbXA7
+JmFtcDsgWyAkcCAtZ3QgJHByZXYgXSB8fDxiciBzdHlsZT0iIj4rCQkJX2ZhaWwgImNvbGQg
+ZmlsZSAkZiBwcmVjZWRlcyBob3QgZmlsZXMgd2l0aCAkKiI8YnIgc3R5bGU9IiI+Kwlkb25l
+PGJyIHN0eWxlPSIiPit9PGJyIHN0eWxlPSIiPis8YnIgc3R5bGU9IiI+K2NoZWNrIHBsYWlu
+PGJyIHN0eWxlPSIiPitpZiBbIC1uICIkbHo0aGNfb24iIF07IHRoZW48YnIgc3R5bGU9IiI+
+KwljaGVjayBmcmFnIC16bHo0aGMgLUV6dGFpbHBhY2tpbmcsZnJhZ21lbnRzPGJyIHN0eWxl
+PSIiPisJJE1LRlNfRVJPRlNfUFJPRyAtLWhlbHAgMiZndDsmYW1wOzEgfCBncmVwIC1xIC0t
+ICctLXdvcmtlcnMnICZhbXA7JmFtcDs8YnIgc3R5bGU9IiI+KwkJY2hlY2sgbXQgLXpsejRo
+YyAtRXp0YWlscGFja2luZyxmcmFnbWVudHMgLS13b3JrZXJzPTQ8YnIgc3R5bGU9IiI+K2Zp
+PGJyIHN0eWxlPSIiPis8YnIgc3R5bGU9IiI+KyMgYW4gdW5saXN0ZWQgc3ltbGluayB0byBh
+IGhvdCBmaWxlIHN0YXlzIGNvbGQ8YnIgc3R5bGU9IiI+KyRNS0ZTX0VST0ZTX1BST0cgLWQ5
+IC0taG90LWZpbGUtbGlzdD0kbG9jYWxkaXIvbGlzdCAkbG9jYWxkaXIvYWxpYXMuZXJvZnMg
+XDxiciBzdHlsZT0iIj4rCSRzcmMgJmd0OyAkbG9jYWxkaXIvYWxpYXMubG9nIDImZ3Q7JmFt
+cDsxIHx8IF9mYWlsICJmYWlsZWQgdG8gbWtmcyI8YnIgc3R5bGU9IiI+K29yZGVyPWBhd2sg
+Jy8gZmlsZSAuKiBkdW1wZWQvIHsgcHJpbnRmICIlcyAiLCAkNCB9JyAkbG9jYWxkaXIvYWxp
+YXMubG9nYDxiciBzdHlsZT0iIj4rY2FzZSAiJG9yZGVyIiBpbjxiciBzdHlsZT0iIj4rKiJk
+YXRhL2gxICIqImFsaWFzICIqKSA7OzxiciBzdHlsZT0iIj4rKikgX2ZhaWwgInVubGlzdGVk
+IHN5bWxpbmsgd2FzIHNjaGVkdWxlZCBhcyBob3Q6ICRvcmRlciIgOzs8YnIgc3R5bGU9IiI+
+K2VzYWM8YnIgc3R5bGU9IiI+KzxiciBzdHlsZT0iIj4rZWNobyBTaWxlbmNlIGlzIGdvbGRl
+bjxiciBzdHlsZT0iIj4rc3RhdHVzPTA8YnIgc3R5bGU9IiI+K2V4aXQgMDxiciBzdHlsZT0i
+Ij5kaWZmIC0tZ2l0IGEvdGVzdHMvZXJvZnMvMDM1Lm91dCBiL3Rlc3RzL2Vyb2ZzLzAzNS5v
+dXQ8YnIgc3R5bGU9IiI+bmV3IGZpbGUgbW9kZSAxMDA2NDQ8YnIgc3R5bGU9IiI+aW5kZXgg
+MDAwMDAwMC4uNWM4ZjYzYzxiciBzdHlsZT0iIj4tLS0gL2Rldi9udWxsPGJyIHN0eWxlPSIi
+PisrKyBiL3Rlc3RzL2Vyb2ZzLzAzNS5vdXQ8YnIgc3R5bGU9IiI+QEAgLTAsMCArMSwyIEBA
+PGJyIHN0eWxlPSIiPitRQSBvdXRwdXQgY3JlYXRlZCBieSAwMzU8YnIgc3R5bGU9IiI+K1Np
+bGVuY2UgaXMgZ29sZGVuPGJyIHN0eWxlPSIiPjxiciBzdHlsZT0iIj5iYXNlLWNvbW1pdDog
+YWFhMmVlOTcwYjU5YjFmOTU1MzNmNTU4MDM3Y2M1YjRiZTY2ZDAxYzxiciBzdHlsZT0iIj4t
+LSA8YnIgc3R5bGU9IiI+Mi41MC4xIChBcHBsZSBHaXQtMTU1KTxiciBzdHlsZT0iIj48YnIg
+c3R5bGU9IiI+PC9kaXY+PC9kaXY+PC9kaXY+
 
-takes 10 seconds, as it has since gzip input was first supported.
-Taking gzread()'s Z_OK for the end would not help with this, and would
-let in a damaged member: gzread() takes anything after a member that is
-not another member for the end of the input, so a .tar.gz of several
-members, one of which starts between two entries with a damaged byte,
-would be imported up to that member, with the warning above.
-
-Decode with inflate() instead, as lib/gzran.c does for --gzinfo, and
-refill as for a plain tar and xz: call inflate() until the buffer holds
-the bytes asked for or the input ends, and read more input with
-erofs_io_read_atleast() only when inflate() can give no more without
-it.  At the end of the archive, decode the rest of the gzip member it
-ends in, which verifies the member's CRC and length over all that was
-imported, as for xz, and read nothing after that member.
-
-As gzread() does, a member may follow another, and input that does not
-start with a gzip header is read as it is.  Otherwise:
-
- - Where a member ends and the tar goes on, the input must end there or
-   go on with another member; anything else is an error ("unexpected
-   data after a gzip member").  That includes zeros, which gzip -d, GNU
-   tar and bsdtar accept after a tar without end-of-archive blocks, so
-   this is stricter than they are; dev rejected that input too, as it
-   failed at every end of a gzip stream.
-
- - Nothing after the member that the archive ends in is read: data
-   there is ignored, a damaged member included, which dev rejected when
-   its read-ahead got that far.
-
- - A .tar.gz cut in the trailer of that member is rejected: its CRC and
-   length are now verified.  dev accepted it once the archive had ended.
-
- - An empty input is an error ("unexpected end of file"), as it is for
-   gzip -d and was for dev.
-
- - Errors read "failed to decompress gzip input: " and zlib's message,
-   or "unexpected end of file" for a member cut short, where they read
-   "failed to gzread: ".
-
---gzinfo decodes through lib/gzran.c, which still fills its buffers:
-a checkpoint copies the 32 KiB before it from the window that each
-call fills, so returning early there is a change of its own, and it is
-left as it is.
-
-Fixes: e3dfe4b8db26 ("erofs-utils: mkfs: support tgz streams for tarerofs")
-Signed-off-by: Mikhail Malyshev <mike.malyshev@gmail.com>
----
- lib/tar.c | 194 +++++++++++++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 171 insertions(+), 23 deletions(-)
-
-diff --git a/lib/tar.c b/lib/tar.c
-index f6a7e52..d3dc1e3 100644
---- a/lib/tar.c
-+++ b/lib/tar.c
-@@ -153,12 +153,153 @@ static int erofs_iostream_lzma_next(struct erofs_iostream_liblzma *lzma)
- }
- #endif
- 
-+#if defined(HAVE_ZLIB)
-+/*
-+ * --ungzip: decode with inflate(), so that a refill can return as soon as
-+ * the bytes asked for are there (gzread() reads until its own buffers are
-+ * full)
-+ */
-+struct erofs_iostream_zlib {
-+	u8 inbuf[32768];
-+	z_stream strm;
-+	struct erofs_vfile vf;
-+	enum {
-+		EROFS_GZ_START,		/* nothing decoded yet */
-+		EROFS_GZ_MEMBER,	/* inside a gzip member */
-+		EROFS_GZ_END,		/* a member ended: another may follow */
-+		EROFS_GZ_RAW,		/* not gzip: the input is the tar */
-+	} state;
-+	bool inend;	/* the input hit EOF */
-+	bool last;	/* the archive ended: decode no member after this one */
-+};
-+
-+/*
-+ * Add at least @min bytes of input to what inflate() left, unless the input
-+ * ends first (inend is then set, and stays set): 0 or -errno.
-+ */
-+static int erofs_iostream_zlib_input(struct erofs_iostream_zlib *gz,
-+				     unsigned int min)
-+{
-+	z_stream *strm = &gz->strm;
-+	ssize_t ret;
-+
-+	if (gz->inend)
-+		return 0;
-+	if (strm->avail_in)
-+		memmove(gz->inbuf, strm->next_in, strm->avail_in);
-+	ret = erofs_io_read_atleast(&gz->vf, gz->inbuf + strm->avail_in, min,
-+				    sizeof(gz->inbuf) - strm->avail_in);
-+	if (ret < 0)
-+		return ret;
-+	strm->next_in = gz->inbuf;
-+	strm->avail_in += ret;
-+	gz->inend = ret < min;
-+	return 0;
-+}
-+
-+/*
-+ * Decode until the buffer holds @want bytes or the input ends: 0 or -errno.
-+ * More input is read only when no more output can be made without it.  As
-+ * gzread() does, a member may follow another, and input that does not
-+ * start with one is read as it is.  Where a member ends and more is
-+ * needed, the input must end or go on with another member; and once the
-+ * archive has ended (last), nothing after its member is read.
-+ */
-+static int erofs_iostream_gunzip(struct erofs_iostream *ios,
-+				 unsigned int want)
-+{
-+	struct erofs_iostream_zlib *gz = ios->handler;
-+	z_stream *strm = &gz->strm;
-+	unsigned int n;
-+	int ret;
-+
-+	while (ios->tail < want) {
-+		if (gz->state == EROFS_GZ_MEMBER) {
-+			strm->next_out = (u8 *)ios->buffer + ios->tail;
-+			strm->avail_out = ios->bufsize - ios->tail;
-+			ret = inflate(strm, Z_NO_FLUSH);
-+			ios->tail = ios->bufsize - strm->avail_out;
-+			if (ret == Z_STREAM_END) {
-+				gz->state = EROFS_GZ_END;
-+			} else if (ret == Z_BUF_ERROR && !gz->inend) {
-+				/* no progress: inflate() needs more input */
-+				ret = erofs_iostream_zlib_input(gz, 1);
-+				if (ret)
-+					return ret;
-+			} else if (ret == Z_BUF_ERROR) {
-+				/* the input ends inside a member */
-+				goto eof;
-+			} else if (ret != Z_OK) {
-+				erofs_err("failed to decompress gzip input: %s",
-+					  strm->msg ?: zError(ret));
-+				return ret == Z_MEM_ERROR ? -ENOMEM : -EIO;
-+			}
-+			continue;
-+		}
-+		if (gz->last) {
-+			ios->feof = true;
-+			break;
-+		}
-+		if (gz->state != EROFS_GZ_RAW) {
-+			/* the start of the input or the end of a member */
-+			if (strm->avail_in < 2) {
-+				ret = erofs_iostream_zlib_input(gz,
-+						2 - strm->avail_in);
-+				if (ret)
-+					return ret;
-+			}
-+			if (strm->avail_in >= 2 && strm->next_in[0] == 0x1f &&
-+			    strm->next_in[1] == 0x8b) {
-+				inflateReset(strm);
-+				gz->state = EROFS_GZ_MEMBER;
-+				continue;
-+			}
-+			if (gz->state == EROFS_GZ_END && strm->avail_in) {
-+				erofs_err("unexpected data after a gzip member");
-+				return -EIO;
-+			}
-+			if (gz->state == EROFS_GZ_END) {
-+				ios->feof = true;
-+				break;
-+			}
-+			/* an empty input, which gzip -d rejects too */
-+			if (!strm->avail_in)
-+				goto eof;
-+			gz->state = EROFS_GZ_RAW;
-+		}
-+		if (!strm->avail_in) {
-+			ret = erofs_iostream_zlib_input(gz, 1);
-+			if (ret)
-+				return ret;
-+			if (!strm->avail_in) {
-+				ios->feof = true;
-+				break;
-+			}
-+		}
-+		n = min_t(unsigned int, strm->avail_in,
-+			  ios->bufsize - ios->tail);
-+		memcpy(ios->buffer + ios->tail, strm->next_in, n);
-+		strm->next_in += n;
-+		strm->avail_in -= n;
-+		ios->tail += n;
-+	}
-+	return 0;
-+eof:
-+	erofs_err("failed to decompress gzip input: unexpected end of file");
-+	return -EIO;
-+}
-+#endif
-+
- void erofs_iostream_close(struct erofs_iostream *ios)
- {
- 	free(ios->buffer);
- 	if (ios->decoder == EROFS_IOS_DECODER_GZIP) {
- #if defined(HAVE_ZLIB)
--		gzclose(ios->handler);
-+		struct erofs_iostream_zlib *gz = ios->handler;
-+
-+		inflateEnd(&gz->strm);
-+		erofs_io_close(&gz->vf);
-+		free(gz);
- #endif
- 		return;
- 	} else if (ios->decoder == EROFS_IOS_DECODER_LIBLZMA) {
-@@ -185,9 +326,20 @@ int erofs_iostream_open(struct erofs_iostream *ios, int fd, int decoder)
- 	ios->dumpfd = -1;
- 	if (decoder == EROFS_IOS_DECODER_GZIP) {
- #if defined(HAVE_ZLIB)
--		ios->handler = gzdopen(fd, "r");
--		if (!ios->handler)
-+		struct erofs_iostream_zlib *gz;
-+		int ret;
-+
-+		gz = calloc(1, sizeof(*gz));
-+		if (!gz)
- 			return -ENOMEM;
-+		gz->vf = (struct erofs_vfile){ .fd = fd };
-+		/* gzip only, as gzread() */
-+		ret = inflateInit2(&gz->strm, 15 + 16);
-+		if (ret != Z_OK) {
-+			free(gz);
-+			return ret == Z_MEM_ERROR ? -ENOMEM : -EFAULT;
-+		}
-+		ios->handler = gz;
- 		ios->sz = fsz = 0;
- 		ios->bufsize = 32768;
- #else
-@@ -272,21 +424,11 @@ int erofs_iostream_read(struct erofs_iostream *ios, void **buf, u64 bytes)
- 	if (!ios->feof) {
- 		if (ios->decoder == EROFS_IOS_DECODER_GZIP) {
- #if defined(HAVE_ZLIB)
--			ret = gzread(ios->handler, ios->buffer + rabytes,
--				     ios->bufsize - rabytes);
--			if (ret <= 0) {
--				const char *errstr;
--				int errnum;
--
--				errstr = gzerror(ios->handler, &errnum);
--				if (!ret && errnum == Z_STREAM_END) {
--					ios->feof = true;
--				} else {
--					erofs_err("failed to gzread: %s", errstr);
--					return -EIO;
--				}
--			}
--			ios->tail += ret;
-+			ret = erofs_iostream_gunzip(ios,
-+					min_t(u64, bytes, ios->bufsize));
-+			if (ret)
-+				return ret;
-+			ret = ios->tail - rabytes;
- #else
- 			return -EOPNOTSUPP;
- #endif
-@@ -422,18 +564,24 @@ int erofs_iostream_lskip(struct erofs_iostream *ios, u64 sz)
- }
- 
- /*
-- * At the end of the archive, decode the rest of the compressed stream that
-- * it ends in, so that the stream's integrity check covers all that was
-+ * At the end of the archive, decode the rest of the gzip member or xz
-+ * stream that it ends in, so that its integrity check covers all that was
-  * imported (and a dump file gets the rest of it), but read nothing after
-- * that stream: the writer of a pipe may keep it open.  No more bytes come
-- * after this (feof), however often it is called: 0 or -errno.
-+ * it: the writer of a pipe may keep it open.  No more bytes come after
-+ * this (feof), however often it is called: 0 or -errno.
-  */
- static int erofs_iostream_finish(struct erofs_iostream *ios)
- {
- 	void *buf;
- 	int ret;
- 
--	if (ios->decoder == EROFS_IOS_DECODER_LIBLZMA) {
-+	if (ios->decoder == EROFS_IOS_DECODER_GZIP) {
-+#if defined(HAVE_ZLIB)
-+		struct erofs_iostream_zlib *gz = ios->handler;
-+
-+		gz->last = true;
-+#endif
-+	} else if (ios->decoder == EROFS_IOS_DECODER_LIBLZMA) {
- #ifdef HAVE_LIBLZMA
- 		ios->lzma->last = true;
- #endif
--- 
-2.43.0
+------=_NextPart_6B1D35A0_DF0FF2C0_21B2AE4E--
 
 
