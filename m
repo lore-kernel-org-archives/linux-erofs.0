@@ -1,64 +1,61 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 199F8606A322
-	for <linux-erofs@archiver.kernel.org>; Mon, 14 Dec 2026 18:01:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7882E606A324
+	for <linux-erofs@archiver.kernel.org>; Mon, 14 Dec 2026 18:21:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lflMJfyH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qt8wZ5uU
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jp7KR40Wyz2yjn;
-	Tue, 15 Dec 2026 05:01:31 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jp7m14xcKz30C9;
+	Tue, 15 Dec 2026 05:21:05 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797271291;
-	cv=none; b=Ul0v/i+ZeVP0JzhUzsskVGqjQZiB9jTYitzg/IU2+ae3AeyIcMi0HsFGf5ID9kV19qXvUk7qiPquIjmSEcmJsK7dkOwHq+4f3wC0MUWk7LjEUpz5Vz8HCvSeG5RtiSctnlmgnNgpqREIrxH1vwcKb+4nvlcGT3WzUTDsfjSra2XEIxcCqsrYinUHicVXNuwlJxp70BzNuQqX9DFjJppnHylX6wT5z+evCe+QIRYWHADICBxMtVctBp18lJJy3k50jkVn5fAt/Yl4/9Yv2HlUCkyLJ7pG8I5VzaN6NzOgKbN2dEmRdjZeHEYJ3a+kremJocqjgyhxPT/kxtCesDDA2w==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797272465;
+	cv=none; b=HT3K0NLHmoLqkBukGa0WVvER0W3ZO6ysSuZQXgeOxWmPRVAo7PPRxn39fBddEKVCNOGb+kP9CknnjZWUCxNvx3L9yt/Zv0U/aTGHFZeH3oKYxY1gkvgadzsdXpD+7IbQQPRh5TSifEll/ycr3x0bQ6Dmt0Wu0n8jrVYKfZrDuY4oD+tQZ/5We+2IQdICBlhHFQIDbArcXah2HZ91u8Tfvyk886V8OUKQFqU7FYGp9E+RYddh+0Iadw1lZOQ1FR4pjWE90+oiXJfrD/Z1vlKmWP1Kg5wzqt6x6ES08cwwpa7Qtvx6AVT6M/01ON0HTPw81UgjpCy1RWkUKKx3SJ+nwQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797271291; c=relaxed/relaxed;
-	bh=NCoxf/M+cjqbpVaM7lSnr51rtirY/c/gg8a+/6YIUHo=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=DyN5/9lI5N4KQpKxF2ZpEgfUe+egGGkdOHiplVCqFn+vEG8e8FeYQ52SFTnPPvgunI5VEIOua7t1ucN++UqUZNediENnqM4uZLKRj9LJEn5kVKMFMlBsdBFeL6vHnTW+5HsVgl5rCMFmNM1jKAiuxZ5Z08276L0cgKYXpc0Krdm4Tw9tzA2xxyDnIaccjU4pDhuzSsjfmciF89DHr8WVvITR/vKZgHKuZ6oXbLKhJWsa/NNoBZ4sNS+ouf8eAT12xV1rLn41DtYzpRalX2OIwCcgt3wZp8qgXnXJ+MmMMLDxA5lmL/iJvrufXFNFs081n/uM67puIUGAXWCBvEn3zA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lflMJfyH; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1797272465; c=relaxed/relaxed;
+	bh=BBb30As+/eoV7B2dp9eIXC4ZEOJ9TEcoZWtDVLiB6FM=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=WRHPymBP5rGFEo2IiOL2RbA8BNk3vBTKC1d20KkoZeqpMC2uRdviQUas9VD7wPReUkFPdstC86HZTMaVypvNI49CNCkhaEcms5ZyiqpOsVkub8ogE9ghID6aTJB8JWR8cGQRcTxp6jITLJhLZ82RUraNHQpY16bR+rmdLq3yMW7km+jkpg36DKkxEOZaDcWAYq5c0E+RVQVv1BjXE5/E1mNbXQQIFfCgXLECCF6Qp6Uk3inoGb9t/x3PRiBhM+5zK5dKEQG6IvzKUrYAjF621/NA0RASMJjoMzOEKRwn7DBFG0/WFJqMGqLfWV6vo8W8RQAKQqD7lkqObdnzZHGUeQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qt8wZ5uU; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=broonie@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lflMJfyH;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qt8wZ5uU;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org)
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=broonie@kernel.org; receiver=lists.ozlabs.org)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jp7KQ5PGMz2yMK
-	for <linux-erofs@lists.ozlabs.org>; Tue, 15 Dec 2026 05:01:30 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jp7m04qyTz2yjn
+	for <linux-erofs@lists.ozlabs.org>; Tue, 15 Dec 2026 05:21:04 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1C13541FE3;
-	Mon, 14 Dec 2026 18:01:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 214D81F00936;
-	Mon, 14 Dec 2026 18:01:28 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8BE8441750;
+	Mon, 14 Dec 2026 18:21:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E46EE1F00936;
+	Mon, 14 Dec 2026 18:21:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797271289;
-	bh=NCoxf/M+cjqbpVaM7lSnr51rtirY/c/gg8a+/6YIUHo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lflMJfyHIxmQ0g98gWvO9LLMKkmfDnEwsD8k10DzDc5I3hkc4TrXLJ05tk7Zx/Bi1
-	 AnE+6CBStdBhAqBqTXy5YlH3qvlNXb+VhJBAkyri3qf3EIw4QH73a8r0ZRhtiddxgu
-	 tOKsWIwfr+YVliSylA7WObTY1tOSRWPxEODt8+G8j20YTFxZr5B1Go1CYS6F1q5fYE
-	 A18oGPPuFM6wiM6x4l3+NoeJyVFkclm1IektZDw7ZYZmJm8zr+Wiw8QNpE6qPltTXu
-	 6JQYvqYXXZXAGWGvxdF0TPxlMwU51dZD9PLAnIyllXRFQmHqarb2GtxhOesnNryBqe
-	 8cN5eiAx7z6Uw==
-From: Sasha Levin <sashal@kernel.org>
-To: Mark Brown <broonie@kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Gao Xiang <xiang.gao@docker.com>,
-	Gao Xiang <xiang@kernel.org>,
-	linux-erofs@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
+	s=k20260515; t=1797272462;
+	bh=BBb30As+/eoV7B2dp9eIXC4ZEOJ9TEcoZWtDVLiB6FM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Qt8wZ5uU4Z8scdyhi9EedYo8JI0qxUXsoO0BxyF85ksNHpz9HjgXYntDD+CF6Jmga
+	 cx+48auLtfNSl5B7etCI+q22H0mCwIden0WUkaKlJBnuMYfGLKk/ZmFRjydBPHbsN4
+	 haPmILCPhDdQPFpkVhygTB8ETP2JnGHE0qR5J8Xxqc4HTbLScy2dIFcmX5lsWkOIYP
+	 gCrePJfP/gAdobe4FqFbquXJS7CDfUDeNfhWbacGrLuFvNDWhtgbo3MKZxLrQ2juA/
+	 Qq5J3HKNnStc3ETGzEwg4zlRXBlNSLLQnXdPBH3TAh9dEUFadKl7syBsF05F5dl11C
+	 GN2foJXyQJVxg==
+Date: Mon, 14 Dec 2026 18:20:57 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Gao Xiang <xiang.gao@docker.com>, Gao Xiang <xiang@kernel.org>,
+	linux-erofs@lists.ozlabs.org, linux-kernel@vger.kernel.org,
 	linux-next@vger.kernel.org
-Subject: Re: linux-next: manual merge of the vfs-brauner tree with the erofs tree
-Date: Mon, 14 Dec 2026 13:01:27 -0500
-Message-ID: <20261214180127.1845910-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <ax_xuQWM6Wetgrqw@sirena.org.uk>
+Subject: Re: linux-next: manual merge of the vfs-brauner tree with the erofs
+ tree
+Message-ID: <a9dc978c-7a45-463e-91da-02ec42ad7b62@sirena.org.uk>
 References: <ax_xuQWM6Wetgrqw@sirena.org.uk>
+ <20261214180127.1845910-1-sashal@kernel.org>
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -70,66 +67,56 @@ List-Subscribe: <mailto:linux-erofs+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="Xh+ZKFZU3LVLA4lE"
+Content-Disposition: inline
+In-Reply-To: <20261214180127.1845910-1-sashal@kernel.org>
+X-Cookie: You buttered your bread, now lie in it.
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 01:41:20PM +0000, Mark Brown wrote:
-> - 		} else if (!S_ISREG(file_inode(file)->i_mode)) {
-> + 		} else if (file_check_backing(file, FMODE_READ, 0)) {
-> + 			fput(file);
->   			return -EINVAL;
 
-The fput() should not be there. 69c0ecb8d3d9 ("erofs: open extra devices when
-parsing mount options") dropped it from this branch: the file now stays in the
-erofs_device_info and erofs_release_device_info() puts it. 8a424a87b31f
-("erofs: refuse files on pseudo filesystems as backing files") only changes the
-condition there, the fput() is context in that patch.
+--Xh+ZKFZU3LVLA4lE
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-With it, a file-backed mount whose extra device is refused by
-file_check_backing() puts that file twice. Seen in qemu on a merge of the two
-trees with the hunk as above, with an image that has one extra device in its
-device table:
+On Mon, Dec 14, 2026 at 01:01:27PM -0500, Sasha Levin wrote:
+> On Mon, Dec 14, 2026 at 01:41:20PM +0000, Mark Brown wrote:
+> > - 		} else if (!S_ISREG(file_inode(file)->i_mode)) {
+> > + 		} else if (file_check_backing(file, FMODE_READ, 0)) {
+> > + 			fput(file);
+> >   			return -EINVAL;
+>=20
+> The fput() should not be there. 69c0ecb8d3d9 ("erofs: open extra devices =
+when
+> parsing mount options") dropped it from this branch: the file now stays i=
+n the
+> erofs_device_info and erofs_release_device_info() puts it. 8a424a87b31f
+> ("erofs: refuse files on pseudo filesystems as backing files") only chang=
+es the
+> condition there, the fput() is context in that patch.
 
-  mount("img", "/mnt", "erofs", MS_RDONLY, "device=/dev/null")
+Huh, I could've sworn I remember deleting that.
 
-  imbalanced put on file reference count
-  WARNING: fs/file.c:36 at __file_ref_put_badval+0x60/0x80, CPU#1: mnt/74
-  Call Trace:
-   __file_ref_put+0x76/0x80
-   fput+0x47/0x80
-   erofs_release_device_info+0xb8/0x100
-   idr_for_each+0x11a/0x1a0
-   erofs_sb_free+0x4b/0xe0
-   erofs_kill_sb+0x125/0x150
-   deactivate_locked_super+0x9c/0x140
-   get_tree_nodev+0xb5/0x120
-   vfs_get_tree+0x84/0x250
-   do_new_mount+0x1ef/0x580
+--Xh+ZKFZU3LVLA4lE
+Content-Type: application/pgp-signature; name="signature.asc"
 
-With the fput() removed the mount fails with EINVAL and the warning is gone.
+-----BEGIN PGP SIGNATURE-----
 
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsgM4kACgkQJNaLcl1U
+h9AuVAf9HxiwDl1AjiYXFE0gYLIl+4h1UXPtSUcLcBHXFqPrdJhdjZPqyND7tpp8
+WJX4UMr0KmoIITMFv5sZBrxHEINP/vO+jZGuBW8pxil24Io1VgvcoPnNbLWfwBu1
+H8143I52gAsA8PiKFvA5RD/xKllpkS/UwzJgpzWR5+1Or4o1qLpvAo2n7cyzZ1Nm
+ZOOWCQ7dqXWH6Edq2h3l2MqCX555BidCTXJsqq3j+SYVgET4BnPttil17d4M6Sfk
+pbFAqypMMNmO6YiEBnzXtPnfriVI7VOBXY2Mn9TpfSqhWYPd73vjV5CuLOpY1XZx
+rWr1IeC8Ga2nsFvJ5SiRjtnY32N+ng==
+=dZ6Z
+-----END PGP SIGNATURE-----
 
-diff --git a/fs/erofs/super.c b/fs/erofs/super.c
-index 7592676ff3859..66f77aa90a98f 100644
---- a/fs/erofs/super.c
-+++ b/fs/erofs/super.c
-@@ -165,7 +165,6 @@ static int erofs_init_device(struct erofs_buf *buf, struct super_block *sb,
- 			dif->dax_dev = fs_dax_get_by_bdev(bdev,
- 					&dif->dax_part_off, NULL, NULL);
- 		} else if (file_check_backing(file, FMODE_READ, 0)) {
--			fput(file);
- 			return -EINVAL;
- 		} else if (erofs_is_stacked_file(file)) {
- 			erofs_err(sb, "%pD: file-backed devices cannot be on stacked fses",
-
--- 
-Thanks,
-Sasha
+--Xh+ZKFZU3LVLA4lE--
 
