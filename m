@@ -1,50 +1,51 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E63FD606A31D
-	for <linux-erofs@archiver.kernel.org>; Mon, 14 Dec 2026 09:55:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2084E606A31D
+	for <linux-erofs@archiver.kernel.org>; Mon, 14 Dec 2026 11:47:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=vrPXEWEm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mckr1opk
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jnwXC2z1Pz2xnQ;
-	Mon, 14 Dec 2026 20:55:07 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=115.124.30.99
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797242107;
-	cv=none; b=WYLzGMyRtF+z+y28J5wQNsA1ZVmlNIwoXi9UV47ZFhXaPrFRsCKbSzHF3ScAjYFZM1JgMnNMdUG1pAHujzzHsmW/QyLdAWinzsvcZDbsfmf5YPBsKfUeu0ShAwtEnxuH7VtNsxsNLm/B8PTy2bqj10+k8HvMpaNSMG0NoiJ5g+3WfnYa9YByxjQh3G1MSkwziKpWpUuQB6v5NSNckbiSUCqSqyTfTOQ86lh83EF/V7wyNOdqyCLSTuX9d6QeMv4N8HeHph+OsySC7ezDbW5WP8zY+n1SZrR44kBvaIBAXGGIxDsu+7Ye32LP0ga8UgW4oOQ8Fkla5uZRi57rX7e+zw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jnz1T5CYqz2xqL;
+	Mon, 14 Dec 2026 22:47:09 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797248829;
+	cv=none; b=YkUFn1jFPEr6SeX8dAbuJ3AWeWOqb8qP8PaV9nJrcopmUWnxADXQh9WN08+XBk0T9cUHJCvf6ntdwfc2wQYrRFgu2z3Lob0EbFQ8JmZE0egrxh1lfoheiRJCrGHcg5yECJeMnYfq+XMdIRiDuUqY+ODRICtpCaxnazLeLUBNAzUTXZAmrUQEhIIBEKocn6UfKXdFx/hmHfnZBknCVu1QYMFtCTFmK/S8uhOKZgerxSr5CE99VphU3KBXQQ04Im8SNbz38s4F03ZG6ufsxmtM2mfwik5R7VaeksIz5SNfpXI0ua8FX9og0ydV27NIorEX6TD8YoOLElKpvPoIp92P0g==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797242107; c=relaxed/relaxed;
-	bh=D0O20dvwhO/XfTwcU7kwlj+UVTmxGY0snGpu3HoUPAs=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=mZwJWsWrTWQLVh3YlQQ59gV8+CiB7FHdgud1MgXbdTIicRPwEY/KEfAjwP/QHayvdAbKloe7AXRoqlf5sJfgn2ehoxG+Y3Gw2gdwVwGFEOVuH/ZjLhiR3PpTVY09RRmXv7nPF5KUmIkxh3XQG5Dr4Oz2iCB+teZZnjHLwTI63byADZPLE2h/mN8khXISll2M7r6Y7e7gsABrFRESiC65LlwsmBcFWYavVHvaD7FjCVyL54s930USCoDw+souiiViFJVbl2LnvCFP1yYQX0n+cvFZxs4OFJoc0FQ8oPYiom/69u2s2ERfIjKj7sTFe8FoOEHNvL7FP53it7R8qJpx4w==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com; dkim=pass (1024-bit key; unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=vrPXEWEm; dkim-atps=neutral; spf=pass (client-ip=115.124.30.99; helo=out30-99.freemail.mail.aliyun.com; envelope-from=lanbingying.lby@linux.alibaba.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.alibaba.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+	t=1797248829; c=relaxed/relaxed;
+	bh=tPCKh1f1BB2fovxJYBF1RgaphgDkrZz5HsEjIXhkOOg=;
+	h=Message-ID:Date:MIME-Version:Cc:Subject:To:References:From:
+	 In-Reply-To:Content-Type; b=nRIKSo3essOj4lXjcdBRvHoKhvA9oWllKG0zoPfmripMeNwjT5SJZIfE7m/ChHRkzZ11jy+x0WMyeffAkxqU/6IMXztyLjCMl1D96h2NrrwXqTwP0aRf0wi+wkp+W+aKFp1ZIOx7t1slDuDg7ZyJGuD1n/XMTJRE7E5iyFQJWasn5rajZro1t1+rNL3vII1vqrencafNseRMo3IM4FSTze+kIFeQHLDuCIlMhTdW8YqmpLMTqfDU5gAXHoHz2GjgWxsrjzBmBv1vO1JXp51BJxvJ3S4aF48aj/a2Aft6MolsK9yNpHTbetHw2AdFlfZC3oS2G6gJ5/5vtjgIeBLfVQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mckr1opk; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=chao@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=vrPXEWEm;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mckr1opk;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.alibaba.com (client-ip=115.124.30.99; helo=out30-99.freemail.mail.aliyun.com; envelope-from=lanbingying.lby@linux.alibaba.com; receiver=lists.ozlabs.org)
-Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=chao@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnwX86vhwz2xmk
-	for <linux-erofs@lists.ozlabs.org>; Mon, 14 Dec 2026 20:55:03 +1100 (AEDT)
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797242098; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=D0O20dvwhO/XfTwcU7kwlj+UVTmxGY0snGpu3HoUPAs=;
-	b=vrPXEWEmJfjetJ8UeYnZY6ur52uYdKrlPDVuG560+hoG6gWrHU2wrwt+zDm/g+X8xGQwl0y8hrN64+yZHz7HMeyFcE0bx2j+03YgFLM+IkKxrb2YGJOkXBMnIV1rY5uHk0RxHw867++b1cYoEY0tVnNUIqFW5PHvBIvEbocQVds=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R961e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=lanbingying.lby@linux.alibaba.com;NM=1;PH=DS;RN=3;SR=0;TI=SMTPD_---0XHA6yNm_1797242080;
-Received: from x31i01179.sqa.na131.tbsite.net(mailfrom:lanbingying.lby@linux.alibaba.com fp:SMTPD_---0XHA6yNm_1797242080 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 14 Dec 2026 17:54:56 +0800
-From: bingying lan <lanbingying.lby@linux.alibaba.com>
-To: linux-erofs@lists.ozlabs.org
-Cc: Gao Xiang <xiang@kernel.org>,
-	Joseph Qi <joseph.qi@linux.alibaba.com>
-Subject: [PATCH] erofs-utils: mkfs: support -E nodiscard
-Date: Mon, 14 Dec 2026 17:54:37 +0800
-Message-ID: <20261214095437.1478642-1-lanbingying.lby@linux.alibaba.com>
-X-Mailer: git-send-email 2.53.0.apsara
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnz1T0q2xz2xpt
+	for <linux-erofs@lists.ozlabs.org>; Mon, 14 Dec 2026 22:47:08 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 8C1ED43C41;
+	Mon, 14 Dec 2026 11:47:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D2701F00936;
+	Mon, 14 Dec 2026 11:47:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797248826;
+	bh=tPCKh1f1BB2fovxJYBF1RgaphgDkrZz5HsEjIXhkOOg=;
+	h=Date:Cc:Subject:To:References:From:In-Reply-To;
+	b=Mckr1opkgDVxuYykjxVDYdyOARzRDfSXFVe65lGvi9MeSy+tt3zx0NTHFfpdoePHs
+	 qruwBghA/juXGvPlKyvucG8q50WH3JBe5o+9WSTDn4vFW8QlEUVD2F58Ls8FyJT4L9
+	 pMJjBdcXb2QUZcfTbEqGQOMH15qVIh/SsGaLilT+WETloj+Nghz0nLmuodXQG64yCJ
+	 MthEpvIaykS3TB75UjrKDyHt4p1T4Fo3njDHJxsB9PfcMPWeKQRSHdGZ15L+AiqbPN
+	 GxAx/IFUUgWOislNVAlNCe3ResZYR6stdjCA+f82f2LbHkVMmiM/KOzVnqVmSgioNs
+	 j4WtkaxbT2WtQ==
+Message-ID: <d873d66f-702d-4f3a-bc46-db3cacb6bfe5@kernel.org>
+Date: Mon, 14 Dec 2026 19:47:03 +0800
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -56,93 +57,32 @@ List-Subscribe: <mailto:linux-erofs+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
-	autolearn=ham autolearn_force=no version=4.0.1
+User-Agent: Mozilla Thunderbird
+Cc: chao@kernel.org, LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] erofs: update module description and authorship
+To: Gao Xiang <xiang.gao@docker.com>, linux-erofs@lists.ozlabs.org
+References: <20261213152030.11475-1-xiang.gao@docker.com>
+Content-Language: en-US
+From: Chao Yu <chao@kernel.org>
+In-Reply-To: <20261213152030.11475-1-xiang.gao@docker.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When creating a filesystem on a block device, mkfs.erofs first issues
-BLKDISCARD for the entire device.  Some thin-provisioned storage
-backends translate discard into a zero-range operation that allocates
-space for holes.  This can exhaust the backing store even when the
-EROFS image is small.
+On 12/13/26 23:20, Gao Xiang wrote:
+> Use the formal filesystem name in the module description. Credit
+> the EROFS Development Team to reflect that the global open source
+> community now leads EROFS development.
+> 
+> Cc: Chao Yu <chao@kernel.org>
+> Signed-off-by: Gao Xiang <xiang.gao@docker.com>
 
-Add -E nodiscard to skip the initial discard.  Keep the default
-behavior unchanged.  Regular files and incremental builds are
-unaffected.
+Reviewed-by: Chao Yu <chao@kernel.org>
 
-Signed-off-by: bingying lan <lanbingying.lby@linux.alibaba.com>
----
- include/erofs/config.h | 1 +
- lib/io.c               | 2 ++
- man/mkfs.erofs.1       | 6 ++++++
- mkfs/main.c            | 4 ++++
- 4 files changed, 13 insertions(+)
-
-diff --git a/include/erofs/config.h b/include/erofs/config.h
-index c796c95..03e75eb 100644
---- a/include/erofs/config.h
-+++ b/include/erofs/config.h
-@@ -48,6 +48,7 @@ struct erofs_configure {
- 	char *c_compress_hints_file;
- 	char c_force_chunkformat;
- 	u8 c_mkfs_metabox_algid;
-+	bool c_nodiscard;
- 	const char *mount_point;
- 	u32 c_root_xattr_isize;
- #ifdef EROFS_MT_ENABLED
-diff --git a/lib/io.c b/lib/io.c
-index 53a452c..bfa1760 100644
---- a/lib/io.c
-+++ b/lib/io.c
-@@ -327,6 +327,8 @@ repeat:
- 			return ret;
- 		}
- 		sbi->devsz = round_down(sbi->devsz, erofs_blksiz(sbi));
-+		if (cfg.c_nodiscard)
-+			break;
- 		ret = erofs_bdev_discard(fd, 0, sbi->devsz);
- 		if (ret)
- 			erofs_err("failed to erase block device(%s): %s",
-diff --git a/man/mkfs.erofs.1 b/man/mkfs.erofs.1
-index a66025c..de86991 100644
---- a/man/mkfs.erofs.1
-+++ b/man/mkfs.erofs.1
-@@ -135,6 +135,12 @@ for those images, however, there could be other use cases too.
- .B legacy-compress " (obsolete; should not be used in daily use)"
- Disable "compacted indexes" on-disk layout.
- .TP
-+.BI nodiscard
-+Skip the initial discard of the target block device.  By default,
-+.B mkfs.erofs
-+attempts to discard the entire device before building a new filesystem.
-+This option has no effect on regular files or incremental builds.
-+.TP
- .BI nosbcrc
- Disable filesystem superblock checksum explicitly.
- .TP
-diff --git a/mkfs/main.c b/mkfs/main.c
-index df696ec..f3205c4 100644
---- a/mkfs/main.c
-+++ b/mkfs/main.c
-@@ -554,6 +554,10 @@ static int parse_extended_opts(struct erofs_importer_params *params,
- 			if (vallen)
- 				return -EINVAL;
- 			erofs_sb_clear_sb_chksum(&g_sbi);
-+		} else if (MATCH_EXTENTED_OPT("nodiscard", token, keylen)) {
-+			if (vallen)
-+				return -EINVAL;
-+			cfg.c_nodiscard = !clear;
- 		} else if (MATCH_EXTENTED_OPT("noinline_data", token, keylen)) {
- 			if (vallen)
- 				return -EINVAL;
-
-base-commit: 4bb0b90767f36fbc826a786214ba018bc14d35ae
--- 
-2.53.0.apsara
-
+Thanks,
 
