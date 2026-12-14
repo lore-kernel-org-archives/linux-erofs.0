@@ -1,86 +1,64 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FC7C606A32C
-	for <linux-erofs@archiver.kernel.org>; Mon, 14 Dec 2026 17:03:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 199F8606A322
+	for <linux-erofs@archiver.kernel.org>; Mon, 14 Dec 2026 18:01:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jqISi9s2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lflMJfyH
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jp62C1wngz2yDc;
-	Tue, 15 Dec 2026 04:03:15 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::a36"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797267795;
-	cv=none; b=MXKOmPnET3NdwG0uxEDwoihVpcLIiZmYRgHzxbVNclrM6MdmNRJxBJsEs1s5jElbCUMSQvfeeRjlnudKAwxluB6OYVDaw+xTot6nM2/DNZ9JUDmgVjh2nVyel4QRkFnZYZDA5G8oGMqdujIyla4BD6Y6wE3n5Z16uc9Up3shP6NHt/nRIpGZGKynlGRitl5CLvQvW79BZmOU3MooyCBVeqD3nuQj4DZ6t2xCo5ogauPMywRYSCuR6L2B6w8JW4iNJgazhcWLT4tglPtnE9wSLZwf0oqdmBh3dMoIMYdEUg+KtFE84cmo0fAXu/hEHfzWyZwvYIQho3Duev7dVnPnYQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jp7KR40Wyz2yjn;
+	Tue, 15 Dec 2026 05:01:31 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797271291;
+	cv=none; b=Ul0v/i+ZeVP0JzhUzsskVGqjQZiB9jTYitzg/IU2+ae3AeyIcMi0HsFGf5ID9kV19qXvUk7qiPquIjmSEcmJsK7dkOwHq+4f3wC0MUWk7LjEUpz5Vz8HCvSeG5RtiSctnlmgnNgpqREIrxH1vwcKb+4nvlcGT3WzUTDsfjSra2XEIxcCqsrYinUHicVXNuwlJxp70BzNuQqX9DFjJppnHylX6wT5z+evCe+QIRYWHADICBxMtVctBp18lJJy3k50jkVn5fAt/Yl4/9Yv2HlUCkyLJ7pG8I5VzaN6NzOgKbN2dEmRdjZeHEYJ3a+kremJocqjgyhxPT/kxtCesDDA2w==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797267795; c=relaxed/relaxed;
-	bh=eVVIMi1OP7TrA9VP04Fu0obU3zh4RybT7HOo/ovzYHk=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type; b=hrk6OADSm71On6wQ7ccW/sAAsmLbDTT8nAP/SW0cYy6ofR+/nzh8gCpIwfae4Fs2xfFChCvpKlgY//KBv7p3d8oQvT6ZKw89p80bg6oodACG037ZGYmMGcJoBMWb69i4XSzJnQVtaKJLZ09A6Ufw7ZFNDbGZCsz5v2Soz2Fia2u+tH9ywgJAcO0nDF9EVE9H3qHOUhvkbemKP4wioCLzEy9DoK4Gj3IqyX03iN03EGdJob4Hc2CR8ZCC+VeYvDs8unjXCPMpzL3S2VeYvbHQFj9sbNfEm2cTphaeZRu3dmKBxRHHCySQ+vKagE4XfOlKPHbDjoGEheXrhDKqhJQYdQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jqISi9s2; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::a36; helo=mail-vk1-xa36.google.com; envelope-from=petegeeg@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1797271291; c=relaxed/relaxed;
+	bh=NCoxf/M+cjqbpVaM7lSnr51rtirY/c/gg8a+/6YIUHo=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type; b=DyN5/9lI5N4KQpKxF2ZpEgfUe+egGGkdOHiplVCqFn+vEG8e8FeYQ52SFTnPPvgunI5VEIOua7t1ucN++UqUZNediENnqM4uZLKRj9LJEn5kVKMFMlBsdBFeL6vHnTW+5HsVgl5rCMFmNM1jKAiuxZ5Z08276L0cgKYXpc0Krdm4Tw9tzA2xxyDnIaccjU4pDhuzSsjfmciF89DHr8WVvITR/vKZgHKuZ6oXbLKhJWsa/NNoBZ4sNS+ouf8eAT12xV1rLn41DtYzpRalX2OIwCcgt3wZp8qgXnXJ+MmMMLDxA5lmL/iJvrufXFNFs081n/uM67puIUGAXWCBvEn3zA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lflMJfyH; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jqISi9s2;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lflMJfyH;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::a36; helo=mail-vk1-xa36.google.com; envelope-from=petegeeg@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-vk1-xa36.google.com (mail-vk1-xa36.google.com [IPv6:2607:f8b0:4864:20::a36])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=sashal@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jp6294Pfzz2xqt
-	for <linux-erofs@lists.ozlabs.org>; Tue, 15 Dec 2026 04:03:13 +1100 (AEDT)
-Received: by mail-vk1-xa36.google.com with SMTP id 71dfb90a1353d-5f19b8bba8fso155944e0c.1
-        for <linux-erofs@lists.ozlabs.org>; Mon, 14 Dec 2026 09:03:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797267790; x=1797872590; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eVVIMi1OP7TrA9VP04Fu0obU3zh4RybT7HOo/ovzYHk=;
-        b=jqISi9s2IcmXZYGSzW636V1O3kpjHjB0bM7M4gPQxX3mwJfTQxOqSMM5Fju5LfD19G
-         5MC4+mGBpEhvxfuyaWt2pPvaensybIUGDcfLFLjhkmhELJs1sFaAGmAdYeMyjch+nwBJ
-         /boPNG4Depyvi/VKeBefg7lu2JEdrtPE01qmXp3JTuL6NNSaFEaDjgXkjlyJiHFXg0p2
-         +/DqRLrJqZ866JLJtB0CBnBpoLrFCaIPJ3tfPwIj1kBUj6UZCmlfBeP2VhVPX9CepUZu
-         HQXtNNOh1jje3IFHGSqp7bRocedqJIHc+KDaFSkgp0Esuv8J1nLswWtcm5M8GpW100LB
-         hgNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797267790; x=1797872590;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=eVVIMi1OP7TrA9VP04Fu0obU3zh4RybT7HOo/ovzYHk=;
-        b=pBTnHEpZJhcGKIjdOLCMu3nPfZ6MPmPlor7yjKiSO8st4CrCDGs1sNXITmEvIoEJfW
-         lsZzyyDNm1JVvTlhpA/wZYwV7lRJagscW4lKag3XIQv/U2vgSaZAKUgMwZQ+wlzEN04h
-         vB72R9pEmjN2119UzsoYWQqJC7EqA0EOV51dVUa5eG2MNkwDCeSK66sLVMm+d6umU+ZZ
-         KP62t3lxUKdRTD30X9TorQ4Lb0jPuMeS/wZpGwpxQFhz5XxaRpVs+bMkIw5LJBeqHcUD
-         xmbewbthyNHMR52kwWa4OtxXncJrfCuMlbhwtZdP8k7Ax0uDvN9sMzQdSYz5aVdK3wt6
-         VWXg==
-X-Forwarded-Encrypted: i=1; AL+hErE8rZjO1ghYHPRcj7ToxqrLiFp6B6ZFTHVC8AvZ/ujs5I5WZaLUGWPtvgiCdtzWw8zb1cP8VdJwB4FC8A==@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uHyoxoTIcMuQDv3JmeFiJAWqsrmRC6+//i44qMxql3JSzd1rczF
-	FNnegW+Ub6hdY+Cw/B+XBlKMym9m9W1+ZTwY0ZVQkvlmFDubyQ2+jIEI
-X-Gm-Gg: AZFdTZczNbv2IR9cjyxp6J2wb3kmZDBOOj0ezqYQDcwcwNYqftVhK5KP0IkQn1Kv4Ax
-	9IRWaQWlpWwL/AsLjtvGRnSkZe0IB4GFGDg9tB8V/GlYjqbVDup4XRaygvMVXiovK0DAmEpTamA
-	FR/Hxj9qDoesYcax3921Xir/7wRxFHdyiM8JCQj7Peg2f3sFKtfmuHVh+ojz6uTrh7WjrvyRAY9
-	sC+WpaUWz+KwZUfubBv7OU2hCls6Q8hEGrsj/Xu4nxmMnhlOJB234bI+r/w6sTCpz/jgRKYwL1b
-	EaQMoE0/pX8yB3dduz25hEWb9xNBLF+daUaif/+ovecLEUaHhayZ5ZHyBBYmpG1zRfWCLFzaJXf
-	RfSqzVLSbnpdY50APuz49q1g2HXUX1Hdo63l0wLM4tqDE7VCOlFSu/hognudZAS//0ki8kXzL+Z
-	j4GkN0KwTScQA9FEOJiT8it1fkU4NZoOGXzOJ/gsc7HhdNmuhsIywPTyDlo3teym6UgyvkYHpQo
-	a+w3DJDl1UO2pJb95NgdsmC/PZtmQ6sICRkUHWq1uig/2k5/2mcnxrnnKlcDRvC7O4YC7Q1/wuq
-	pG5ase5N3TqBt1czMTq04A4zO86w4AVEpqQ=
-X-Received: by 2002:a05:6122:630d:20b0:5f0:42dd:c464 with SMTP id 71dfb90a1353d-5f19ee60b7emr227753e0c.2.1797267789075;
-        Mon, 14 Dec 2026 09:03:09 -0800 (PST)
-Received: from localhost ([70.8.223.26])
-        by smtp.gmail.com with UTF8SMTPSA id a1e0cc1a2514c-9a147993861sm2264120241.4.2026.12.14.09.03.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 09:03:08 -0800 (PST)
-From: <petegeeg@gmail.com>
-To: "Gao Xiang" <xiang@kernel.org>, "Chao Yu" <chao@kernel.org>
-Cc: "Yue Hu" <zbestahu@gmail.com>, "Jingbo Xu" <jefflexu@163.com>,
- "Sandeep Dhavale" <dhavale@google.com>, "Hongbo Li" <hongbohbli@tencent.com>,
- "Chunhai Guo" <guochunhai@vivo.com>, <linux-erofs@lists.ozlabs.org>,
- <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: [PATCH] erofs: keep the current DAX mode on remount
-Date: Mon, 14 Dec 2026 10:48:20 -0500
-Message-ID: <20261214154820.44712be10df586d7@gmail.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jp7KQ5PGMz2yMK
+	for <linux-erofs@lists.ozlabs.org>; Tue, 15 Dec 2026 05:01:30 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 1C13541FE3;
+	Mon, 14 Dec 2026 18:01:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 214D81F00936;
+	Mon, 14 Dec 2026 18:01:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797271289;
+	bh=NCoxf/M+cjqbpVaM7lSnr51rtirY/c/gg8a+/6YIUHo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=lflMJfyHIxmQ0g98gWvO9LLMKkmfDnEwsD8k10DzDc5I3hkc4TrXLJ05tk7Zx/Bi1
+	 AnE+6CBStdBhAqBqTXy5YlH3qvlNXb+VhJBAkyri3qf3EIw4QH73a8r0ZRhtiddxgu
+	 tOKsWIwfr+YVliSylA7WObTY1tOSRWPxEODt8+G8j20YTFxZr5B1Go1CYS6F1q5fYE
+	 A18oGPPuFM6wiM6x4l3+NoeJyVFkclm1IektZDw7ZYZmJm8zr+Wiw8QNpE6qPltTXu
+	 6JQYvqYXXZXAGWGvxdF0TPxlMwU51dZD9PLAnIyllXRFQmHqarb2GtxhOesnNryBqe
+	 8cN5eiAx7z6Uw==
+From: Sasha Levin <sashal@kernel.org>
+To: Mark Brown <broonie@kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>,
+	Christian Brauner <brauner@kernel.org>,
+	Gao Xiang <xiang.gao@docker.com>,
+	Gao Xiang <xiang@kernel.org>,
+	linux-erofs@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	linux-next@vger.kernel.org
+Subject: Re: linux-next: manual merge of the vfs-brauner tree with the erofs tree
+Date: Mon, 14 Dec 2026 13:01:27 -0500
+Message-ID: <20261214180127.1845910-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <ax_xuQWM6Wetgrqw@sirena.org.uk>
+References: <ax_xuQWM6Wetgrqw@sirena.org.uk>
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -94,59 +72,64 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Remounting an EROFS filesystem with dax=always on a device without DAX
-support makes reads of uncompressed, non-inline regular files that were
-not yet cached fail with -EOPNOTSUPP, and their mmap faults raise SIGBUS.
-mount(8) does this when it reapplies dax=always from /etc/fstab after the
-initial mount turned DAX off. erofs_fc_reconfigure() copies new_sbi->opt
-into sbi->opt without the mount-time DAX checks (a DAX-capable device, a
-block size equal to PAGE_SIZE and no inode_share), so DAX_ALWAYS is set
-even when sbi->dif0.dax_dev is NULL. Keep the mounted DAX mode on remount
-and log an info message when a remount asks to change it, as is already
-done for domain_id.
+On Mon, Dec 14, 2026 at 01:41:20PM +0000, Mark Brown wrote:
+> - 		} else if (!S_ISREG(file_inode(file)->i_mode)) {
+> + 		} else if (file_check_backing(file, FMODE_READ, 0)) {
+> + 			fput(file);
+>   			return -EINVAL;
 
-Fixes: 06252e9ce05b ("erofs: dax support for non-tailpacking regular file")
-Cc: stable@vger.kernel.org
-Assisted-by: Gemini:gemini-4-neon
-Signed-off-by: Peter Graham <petegeeg@gmail.com>
----
-Tested on v7.4-rc7 in arm64 QEMU with an fstab dax=always remount
-through mount(8), remount,dax=always, remount,dax=never, remount,ro,
-nouser_xattr and a file-backed mount. Applies to erofs/dev and linux-next.
-A minimal reproducer is available privately to maintainers on request.
- fs/erofs/super.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+The fput() should not be there. 69c0ecb8d3d9 ("erofs: open extra devices when
+parsing mount options") dropped it from this branch: the file now stays in the
+erofs_device_info and erofs_release_device_info() puts it. 8a424a87b31f
+("erofs: refuse files on pseudo filesystems as backing files") only changes the
+condition there, the fput() is context in that patch.
+
+With it, a file-backed mount whose extra device is refused by
+file_check_backing() puts that file twice. Seen in qemu on a merge of the two
+trees with the hunk as above, with an image that has one extra device in its
+device table:
+
+  mount("img", "/mnt", "erofs", MS_RDONLY, "device=/dev/null")
+
+  imbalanced put on file reference count
+  WARNING: fs/file.c:36 at __file_ref_put_badval+0x60/0x80, CPU#1: mnt/74
+  Call Trace:
+   __file_ref_put+0x76/0x80
+   fput+0x47/0x80
+   erofs_release_device_info+0xb8/0x100
+   idr_for_each+0x11a/0x1a0
+   erofs_sb_free+0x4b/0xe0
+   erofs_kill_sb+0x125/0x150
+   deactivate_locked_super+0x9c/0x140
+   get_tree_nodev+0xb5/0x120
+   vfs_get_tree+0x84/0x250
+   do_new_mount+0x1ef/0x580
+
+With the fput() removed the mount fails with EINVAL and the warning is gone.
+
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 diff --git a/fs/erofs/super.c b/fs/erofs/super.c
-index e550d00bc..178a608ba 100644
+index 7592676ff3859..66f77aa90a98f 100644
 --- a/fs/erofs/super.c
 +++ b/fs/erofs/super.c
-@@ -917,6 +917,16 @@ static int erofs_fc_reconfigure(struct fs_context *fc)
- 	if (new_sbi->domain_id)
- 		erofs_info(sb, "ignoring reconfiguration for domain_id.");
- 
-+	/* The DAX mode is decided when the filesystem is mounted. */
-+	if ((new_sbi->opt.mount_opt ^ sbi->opt.mount_opt) &
-+	    (EROFS_MOUNT_DAX_ALWAYS | EROFS_MOUNT_DAX_NEVER)) {
-+		erofs_info(sb, "ignoring reconfiguration for dax.");
-+		new_sbi->opt.mount_opt &= ~(EROFS_MOUNT_DAX_ALWAYS |
-+					    EROFS_MOUNT_DAX_NEVER);
-+		new_sbi->opt.mount_opt |= sbi->opt.mount_opt &
-+			(EROFS_MOUNT_DAX_ALWAYS | EROFS_MOUNT_DAX_NEVER);
-+	}
-+
- 	if (test_opt(&new_sbi->opt, POSIX_ACL))
- 		fc->sb_flags |= SB_POSIXACL;
- 	else
--- 
-2.53.0
+@@ -165,7 +165,6 @@ static int erofs_init_device(struct erofs_buf *buf, struct super_block *sb,
+ 			dif->dax_dev = fs_dax_get_by_bdev(bdev,
+ 					&dif->dax_part_off, NULL, NULL);
+ 		} else if (file_check_backing(file, FMODE_READ, 0)) {
+-			fput(file);
+ 			return -EINVAL;
+ 		} else if (erofs_is_stacked_file(file)) {
+ 			erofs_err(sb, "%pD: file-backed devices cannot be on stacked fses",
 
+-- 
+Thanks,
+Sasha
 
