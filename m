@@ -1,67 +1,67 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1D9E606A31D
-	for <linux-erofs@archiver.kernel.org>; Tue, 15 Dec 2026 20:35:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49755606A31D
+	for <linux-erofs@archiver.kernel.org>; Tue, 15 Dec 2026 20:35:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=sMvDBWMt
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YrlQONxW
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jpphX5kZ6z3c2h;
-	Wed, 16 Dec 2026 07:35:24 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c101::7" arc.chain=microsoft.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jpphY08PRz3c01;
+	Wed, 16 Dec 2026 07:35:25 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c110::1" arc.chain=microsoft.com
 ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797366924;
-	cv=pass; b=Ae19YpM+y3Wx2TP8PXlmU+jOzLR7XjRnmiVfVejXUoCrCElK264b/OL/xCAzPEXViHrIbgLwB7HOYCo+1UAT7plbWxjVfMMjBIjgePf5c6fwn+ke5Q/COU+86Jo49tONlpB6edp3p2G3UQX6C3UE5yK4dH/c7LwXvTFIK+hd86YbUwfwBQcwZsXfK+i+OkUn1Qg/oOq0a/MJOQ9XDrfRpCQujer6ebkial2pjcfuWAyi2f7IKjQHhGyqrauEHk99GnKxWD3yS+152Mcz/h+uUNmS1Ka8+7ndAh9/iuSb4ktFu9s0Ph+A3Qj4eTzwgr/+j7mqRiGcb6xlsdGbprSYsA==
+	cv=pass; b=F5R+RftTkm+zBGM6P4f0o/uwDpbcTCzxl6cWPOAkSPIV9oSSK+/QRY4sx/GEhG0Jf2ALOzWtiEhDM/sRyrZYsDFDE0sq2fRoZHxos4ClwDhLWFB2Q5eWmNleLfP2OV1dFURDmi77wAYjUSwIpFoJfPXwO6N+nRZxL+Ihg6CUd2YfR6ocYwZ5tD+Z5Falu17p9kSsz3JO2hlcPGPFnBeNuUNSCMlE543OBTYqCTEekFhhNh/BWppE2QF4B3C9OKjTbTwpR/SfNHC36c/Y+VwmjEhh4K6CBCDjtJpPoa7h+kyC9hkjdL+gEsjNWkQ5bdKRkRdntNaJdvt79UDLnflrxg==
 ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
 	t=1797366924; c=relaxed/relaxed;
-	bh=3S8EOGCI3j8f1bQNHRW1MIqgBblmDzjT8HkhN5sle7A=;
+	bh=hOYyibkyVy8M8uX1Ts+Wc/N08EKT1DchdVeXdZDwdm0=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:MIME-Version; b=GVI0DFxrtp/zZZnv5k05KSjNApsOSYNoCmYgxltGCxFwtlhj/ny98rrQ/NeGvhPVvhGwRWRKfXrZ7L77W1kKGvjWbbwQZLx5ENZVvmgg8EizbrQYWnitfISfG5WBRAn2qoF/WvltPr7kUKIgbW1LQwe2KtmJ++pbu8p27aCoeXEOHfRZSkkvoCSJoAHemvBkswTH20rUkl7gSnrhFVUYnI9/CUDHvJZYgPBvbX0KbLvgPWdtqdeNsODRvl4h7cn2ouDLiylFz7ewLVIGaeXbLsRobMgzEs6yWOPXYfjZYk+QRZ7s7SToqFiwJ107f7CIQJ1RT16IJtlaNoZp/z9nRA==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com; dkim=pass (2048-bit key; unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=sMvDBWMt; dkim-atps=neutral; spf=pass (client-ip=2a01:111:f403:c101::7; helo=bl0pr03cu003.outbound.protection.outlook.com; envelope-from=lkarpinski@nvidia.com; receiver=lists.ozlabs.org) smtp.mailfrom=nvidia.com
+	 Content-Type:MIME-Version; b=g4W+zDJsh+xQ0e+09glDpxT8U3xwNRX43MPU8LTgAQWs5RMIEEcxABUcaPwev17f6oL/1yDgVaie0sIdTA2uv0wXQpcG/Wsnc3P3V2QONu2oLJNXc3mm7VUxJ+pPjx4kikJ4HbI2Eg2EPc7J7qXU9W+fAVuDm9olOGyokkMfkW4ANGcP2AurG/QjU4gJStiJ5bby4JZ1wzjymWWSPooDqVkUb8w8v3ZQwUk7YuHU37/+WYL59VXHqo/H6g8ySslUYDQ6FvG8O51aHfobTH/4/6HsrAGceyo45XqoSiVSlnxth7Pdm6N76BRalWu3mg3p8DHKONspMQ5k3egc761AXw==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com; dkim=pass (2048-bit key; unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YrlQONxW; dkim-atps=neutral; spf=pass (client-ip=2a01:111:f403:c110::1; helo=bn1pr04cu002.outbound.protection.outlook.com; envelope-from=lkarpinski@nvidia.com; receiver=lists.ozlabs.org) smtp.mailfrom=nvidia.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=sMvDBWMt;
+	dkim=pass (2048-bit key; unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YrlQONxW;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=nvidia.com (client-ip=2a01:111:f403:c101::7; helo=bl0pr03cu003.outbound.protection.outlook.com; envelope-from=lkarpinski@nvidia.com; receiver=lists.ozlabs.org)
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazlp170120007.outbound.protection.outlook.com [IPv6:2a01:111:f403:c101::7])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=nvidia.com (client-ip=2a01:111:f403:c110::1; helo=bn1pr04cu002.outbound.protection.outlook.com; envelope-from=lkarpinski@nvidia.com; receiver=lists.ozlabs.org)
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azlp170100001.outbound.protection.outlook.com [IPv6:2a01:111:f403:c110::1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpphV75Rxz3c01
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpphV3c5dz30VQ
 	for <linux-erofs@lists.ozlabs.org>; Wed, 16 Dec 2026 07:35:22 +1100 (AEDT)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=inR5lxDgNwMGafOWAVwZs21lWZRC7C5fIE4fauyP499wVw8OxV3B8WP6MYk3vtdeaoqUhwTZ4tG483s0B2YmcmjAjnjjcGp1CxOq63PBM+hQaaoMt+9tifYeYHSd6DboWHKVA9jovbOEm0U/fs8LEFwECYN9SlRB7mZAXs5yTPJYyeOgQG40bQFnKmTnHProQ0VR9NIZh5+Ze3cp7FIKj4T7Nn0eDODeQ/3753u7XnpZAT0Kn2VHUx+F78uopBsPSpSiiEUo6WDOFL4gwidESWbmLpsDcSdbOF4/9SLlwUcv0APBy3OsLIgiAR+fuPEM1J5wKld4MSZXNtI2J+R79g==
+ b=k2MUvDI3Hu1VhHBIj+2Zm6CBo3+56qYv7OCKJIkhAJbUDnqfRbD1GAatxOwjrkHnhBd6n6FxUZJUlvySr+ab/ygAPbEaxcezRsX7OzagYoUWNUJ2tRfgmHDzKn2GPFoYTytPrV4XKBI5htaZMJNju1ihwdIez6+CleMtSZLPJ0OysSCKl6ujemBswUla17KQXrJw40qD+LGGKArSPNrmROQe7kGGRWx0fR8+lcjxctDjzI/S8KuRtUQIJDucJHyH4+OhjCCrp2O3DiQEJVUH20YyCpl6cfXzvQh4bdzRZcCSby5tr3bz8bG9uDS+SLY0TdWrNTTjF7W3DuU1ckcSSQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3S8EOGCI3j8f1bQNHRW1MIqgBblmDzjT8HkhN5sle7A=;
- b=fm5EsDuf9Ibf+L28cSVzTQibc0fKezNoHzRO82Uh9oRT2wJZdYeL6RF5d83Cn0ASWx3Er4UgSyTj1Cqvm0Nf28QdRPtiBOAIuMIBnpJMh+rMwm4M4Umn12vTKycqvzESZP6NsHSN0aEr++7cHbIjN8vg07m+QNJfvJq3x7A1H02qbgbTGWT3gXkoDknx2Ii1y9Os3+G6g0i7lbqZ86j9pmvdyqmf7WzJkQ52v8BRY+xukxnabc9xYxGSK33xidzu6zRpwhNnLxh6wUYe5/Zc1bXSWOgrCcyp8WPFOTEsU8FyLA0Q7IG/Cn6Qme20dHpkh7c10PA6VKvyFust3hgLHA==
+ bh=hOYyibkyVy8M8uX1Ts+Wc/N08EKT1DchdVeXdZDwdm0=;
+ b=UELwA6K0ePC1YNkA0OalD6+gUYPWyT8kOpDVSejYveSKTuPZXcqCKKoE8QzNWddvSS1AmhrGZ01Kbh8zVY3jCD0+7fC2R0Qbl3f3bUkj6CiVFOdOJMRVbD2DFb3j7md4DN+w0fO2Cq9hN+PMxLA2bqFIAa1kFRBRwLAftcuq8MIEzbZPJSMBaJ6dcGoMnTUL2lvM0ogXA7JSsZugQBcauxY4Ma5tGamSwi7xOllfIKb/SKgQXuoCQtzlS5yCfXUQ7XbKroNeBN0r6tYAyPoAS2G6BRHcdS7aX8ufYWk4LKuvaoXGzc6LvF6VKjp1+FmFzPdhVmhqtb/4eSZ9PsUt5Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3S8EOGCI3j8f1bQNHRW1MIqgBblmDzjT8HkhN5sle7A=;
- b=sMvDBWMti41xHM1RwINW78fbdKu/rBw3lSl37SD27kwc+RJZQG/DBuPUHN2SDV5EpafR9G2HfsOiT7+7TmEqwBOVD5lj+MDLEqfvpHZpJz5adhyS3noiIwMMNiqE01K7qZJheEvbTu/kVpP6SirXOBTv/7MPV6MqCz/dMKSI9iyvJR9YBNoFv3tBMnmH5F7FvFB8G+1FNB33LMEXDe+lOJzyH4LfzHv6q2Y4QsCRtiDIoliKXe3YWz+IAWEQrrXRn3TOp6lBov7NKK/56g7TmzJAbd059o7voNzg+kMWl0rfQKzRntyNmgYUPz+E9LTnzUPEp3KgTMjZaEcQrKMhBQ==
+ bh=hOYyibkyVy8M8uX1Ts+Wc/N08EKT1DchdVeXdZDwdm0=;
+ b=YrlQONxW9rIJeUScA8Iv4eC889tJT9BcvU/3PRGBUNCfw6xRS6OkZ9iuAjSFpYsfnXlAhP9a8AqJ5TTRzQldk+XT6FZY3NXyPKBzNSwo+574zGS6WPnGtKMyeyoA7h/O3G6St9o9Najszy4Co7+Oztbougo2WTo0SvvGv6up5wkFVaoVWVuD3mPYfkbdowFdU24IbMWimIYZDOF2U+64cKfkRM9cSdUxW734CymPKZkW175j2ltIG5nGLk/lrPxcFD7yEIXwCsn2KowmqrsiSrnkDbvJt2XMi15WtLH7wF6XdbWEdhMMemR/iRpTX0B9a9QnJSDvkrbiVDGy5gv2yA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from PH0PR12MB999112.namprd12.prod.outlook.com
- (2603:10b6:510:38c::12) by CH2PR12MB4167.namprd12.prod.outlook.com
- (2603:10b6:610:7a::7) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Tue, 15 Dec
- 2026 20:35:00 +0000
+ (2603:10b6:510:38c::12) by CH0PR12MB8462.namprd12.prod.outlook.com
+ (2603:10b6:610:190::20) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Tue, 15 Dec
+ 2026 20:35:01 +0000
 Received: from PH0PR12MB999112.namprd12.prod.outlook.com
  ([fe80::3c97:f642:2ba7:1a5f]) by PH0PR12MB999112.namprd12.prod.outlook.com
  ([fe80::3c97:f642:2ba7:1a5f%5]) with mapi id 15.21.0731.005; Tue, 15 Dec 2026
- 20:35:00 +0000
+ 20:35:01 +0000
 From: Lucas Karpinski <lkarpinski@nvidia.com>
 To: linux-erofs@lists.ozlabs.org
 Cc: jcalmels@nvidia.com,
 	Lucas Karpinski <lkarpinski@nvidia.com>
-Subject: [PATCH v3 1/3] erofs-utils: rebuild: check LZMA and Zstandard decoder limits
-Date: Tue, 15 Dec 2026 15:34:28 -0500
-Message-ID: <20261215-compressed_inodes-v3-1-5c161302ad6f@nvidia.com>
+Subject: [PATCH v3 3/3] erofs-utils: rebuild: copy compressed file data in full-data mode
+Date: Tue, 15 Dec 2026 15:34:30 -0500
+Message-ID: <20261215-compressed_inodes-v3-3-5c161302ad6f@nvidia.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261215-compressed_inodes-v3-0-5c161302ad6f@nvidia.com>
 References: <20261215-compressed_inodes-v3-0-5c161302ad6f@nvidia.com>
@@ -82,68 +82,68 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH0PR12MB999112:EE_|CH2PR12MB4167:EE_
-X-MS-Office365-Filtering-Correlation-Id: ad86dabc-eb64-4fbf-ef95-08df5aeae3d8
+X-MS-TrafficTypeDiagnostic: PH0PR12MB999112:EE_|CH0PR12MB8462:EE_
+X-MS-Office365-Filtering-Correlation-Id: e4a71d26-69cf-461c-0f6c-08df5aeae4c1
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|23010399003|366016|10067099003|3023799007|6133799003|261022075727099003|261102123227099003|261021123027099003|261022105027099003|261028144727099003|261022115727099003|261021121427099003|261026140227099003|261009223027099003|261026121527099003|11063799006|56012099006|22082099003|18002099003;
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|22082099003|18002099003|10067099003|261022115727099003|261022105027099003|261022113327099003|261022075727099003|261021121427099003|261021135927099003|261021133027099003|261021123027099003|261026121527099003|261026130827099003|261026135527099003|261026140227099003|261021130227099003|261009223027099003|261028144727099003|261102123227099003|5023799004|11063799006|56012099006|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	2LtaUNmMfUNK14tVMWNf7j5O6066gRV8I1z9TzUhAd9CpKBtxoXhb+3RT0Y4BrcLuAn1rsqfOCNzC52dMYMEeToSl0MvUF7bSRwSfMzc5iKp98UtpfswsWUJm659wxiM0byJB3xfbo0fayzzHWichn3V9KRBr13t21SulnjC9geDEWOvKCTkbwpLucjMEjgLe0xi89Q8BHrA+8YrbpmWfHZqRYCt2+CI/+yKtnV18gxe6JOJyJFngUGC5hcM8NGCwyYzQej2J8n0g2fJY2evnqxwhLqCD40FrT+kFX7VxELacIEHzBIJOhXgFKQpuX0HRQ29cftltEro1BAedJg3XD0k3H30zizccZfHB6A6B8dpIc7brfuwcMFzvQ0Qh7cQfUscItc5IMbWeTu/iHxDxmJuNthFQPWlZNLPR2RlTd51v/gRHPLGLjfpNS7HmvbO4RI6X3Hfzicx739U5gzKdK0yPkBJSN62M286eCwWVH/axIdf/YYZ6HZ48J/ZLK0lirGPFvq5/rMak0i2P9csxM9SB1TUdVMyqNi++9tByFKcL8g6cmmxDq6KQ4HlCl+RGrtUtXK4H03bm5ZC2q+WmpE/Sa2yy+/cN/y2vyh3HnUPN4sXp3jM+s/CRNqyqXSSszkQFVbI/+Inae6cU+0EG8Yl/eidY5lOIzAyMJ4WMgw=
+	VRkVHGOBqqcfvNe0mjJBxTmu00tg6n7XgWLiHyi7Ez8QGwwe2W38U6TymIk30aC6olbSyfRXLujO1az5+fd4DuYG/vJNa4qw3lXIGgsgrT7a5zRXVlpaPdtZiWVhmEgF/k1Q0ra8Fd0X9KvkHKkbnfPLw4zVhL92Kq42K7domaYb+4oAUpTybE85pGnqDSFPcbUp/2evzyO+l4/DJTxeOCalLU4XRN0KZ+S3Gm+w3+irCIeRZ9rv03A16W8DvhELH68nz54NnwsS66XCSKdkFVST7K9njf61vJrsSGwQ9D3F/oI+bgk2Ej+VMeMEgIXU2ZuQ6cIECozzWdFRjp7oOwxvIWeIIQgL7ccwUVIsQMWEr1cyG19LmKiU7NFLs4dZ0Dk82rr2UxKM/yqQGU4S3RdWqnvCQbv4bqKhvoshkayZ1v4PJq7mbXytLKNEAK8PUG1ZJvxABBATrKWYNTWej+sl/PU6Vp2dkYao5vnRNZU16+0bqOgZDTrwDk+IMIqtpcTfBloPQ7KolS3e05heOi1ybXhodST0K+SX27q0iH5pBRdnv7g5V4cDQD1zaTqDzf+1uM9oSPl7nPg2evORfsmtrfhw0doGC4gek//sqsSaaJgJqZzNh1IYD5T+yE5A8CXg4JL4qnqDWEMgweSPEF9UD6/pw/b221nruwwHELI=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH0PR12MB999112.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(10067099003)(3023799007)(6133799003)(261022075727099003)(261102123227099003)(261021123027099003)(261022105027099003)(261028144727099003)(261022115727099003)(261021121427099003)(261026140227099003)(261009223027099003)(261026121527099003)(11063799006)(56012099006)(22082099003)(18002099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH0PR12MB999112.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(261022115727099003)(261022105027099003)(261022113327099003)(261022075727099003)(261021121427099003)(261021135927099003)(261021133027099003)(261021123027099003)(261026121527099003)(261026130827099003)(261026135527099003)(261026140227099003)(261021130227099003)(261009223027099003)(261028144727099003)(261102123227099003)(5023799004)(11063799006)(56012099006)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?K3JlQUNqd0NFci8xa3ZGWmFETU96RU9ENHNHVHhtRWhnanIvSDN3aXNnQS9E?=
- =?utf-8?B?bTN1RVQyNUdZandpc0xTVk5yZmhEajFWcEZwaTM3aXRzK2hPTjl0WUJEMndT?=
- =?utf-8?B?VzRNOVFRczIwZGJCei8rMFMzSXhMQk5zNnVId2VmcXFUZHJOUWh5bVZaK3V2?=
- =?utf-8?B?cTEra2hHeEFqVndIZzdoNzlqS3psa25NM2U0VUpXdVZTWlBvMFpsdHM2L1JV?=
- =?utf-8?B?eVhYRVBnMStGb3U1UW40aFpXc2FVUVFVeUl5UEQ1S3VuWHkwSDZLZk0ycGVl?=
- =?utf-8?B?SHZ1UUtuMlR1b2t1VlEzaEczS3FzQWdGYVJRL2JydVk5NXpLcUNXcnVEOEZj?=
- =?utf-8?B?SkhHWlpDczBMZUJBY3ZKbFcrUncya1RYbC9WZld5WTB3SHp6NGlNUXFxYzlO?=
- =?utf-8?B?TnZ2S0xhdk03ZHhsV1BUQ2hvOEN5dGFVekdrNE9MRG5hRE1YY2c4eDFTQWNJ?=
- =?utf-8?B?a2xnSnZKK0JUL0s1TU1rVk9zSmtFMHo2RmpycmtTTnV6YkhkRFB0anVjNk5T?=
- =?utf-8?B?YUx3L1BIYUJOWWpRWFlmUmpNMWdWNXZCSG8vN2ZIbVBCUFBKbWJSQ1p5VGdQ?=
- =?utf-8?B?MS9kdzRmRTJ5QmJHbEk2M3hQZ21IMnZZOWJRVmZ4S2dEc0lIck5KNVRnV1Qv?=
- =?utf-8?B?TDIrTzAyVGdOTzJ5eEl6WC9QNkkzTzVjZGF3SzdlTnlKbDJnWVlpWXlOZ0Z5?=
- =?utf-8?B?Zzk4UkY1Y1RDTGxUalNjNFFLUUZaRDIvYml0dTVobVBvME43ZXdWcUkveDBF?=
- =?utf-8?B?WExGVHNxMXlQNmtzdmhpYTA0SG1ENFliMEdpWEtVUE12bFdzVk85SmtMcGN5?=
- =?utf-8?B?RzdKeHgzQjEvT3dNVXpkZEgvenl4TnVxaGFvZXQ4b2J2aXBVRHJFOCt1bXZP?=
- =?utf-8?B?MnZacFNyT2lvMXRtQ2dKdFNWTVhnbm9xY1lZUXNuLzM2dCswbCt0eXNNTE5B?=
- =?utf-8?B?WkZqZ0krKzdGaWFRZk0zQUJYOXdoYTlEVDlhejNXclMxQUw5TzErZUhFZm8x?=
- =?utf-8?B?Nk1Cd29uNmVKbUhvMkpKV0c5YTlBTU1ZZFZmRTI5RGNCZ3lEbHRBTW85b0k2?=
- =?utf-8?B?TGxQbmlMdW9saEQycWVxdWNTb3hiZlgvUE5iOEUrVjM0bUV6eVZ0TmpqdkMw?=
- =?utf-8?B?UlNvUDZ3YWtuZTJLcm9vbGljanZRQjFiUThxanZkdWlObytHOWs3d0w5UnBq?=
- =?utf-8?B?YSt6RjVUOU1rYzg2SGIrNWROSDcxa09tMHdpYW5FZGNJaC83QVduSXNwUnNY?=
- =?utf-8?B?NUhiS0MrTDhyeVZxT0o3Q0RGOWRtRkFZMlUzYUd2NkpaQk5lNWIweEw4R0Vt?=
- =?utf-8?B?NllsQTd1TGhHUWo2ci9BMXYyUVRzUytHZDRsaWp1b2hFalRSanR1emdSQ0tG?=
- =?utf-8?B?cEl4dGE3S29VeDZFVmZ3SnFwdVhMSXQzWG5IS3h6YXNpZ3Q2SUZiekJpc2d4?=
- =?utf-8?B?NkRRci8vVTA4SFlQMk9oWjJ5cU9xWE9qcFB5SHkyOWJiV3hKaVZnU2ZhK0pK?=
- =?utf-8?B?bVo2WVo0U0dQb2dvTjZZQlhlR3NtMytTQnNaY0pZVnVhMlpQZlAzbFJpcmFz?=
- =?utf-8?B?U0NzS2VTcUNyc2dZOHl3RnZhaGpKcVNTM2Vqdmk3Ynd3dHZ3VEM4N1pkR0I4?=
- =?utf-8?B?RU1scERmTUFyNElFUURObW8vaSs3dkdzUWZiNndSTzJxazZ6VWJFQ2xqR1hO?=
- =?utf-8?B?SjBvQ0VwOVViT3doUGNmMXM5OEE5aHh5QXhmMDF5cXY0NzVPMWZidUhXSE01?=
- =?utf-8?B?SFNBS2tTK3RUQ3RsZVVvNExnNnFGV0JhSTczSW9CSEoxUEZoUElQOXVzR3V3?=
- =?utf-8?B?WEhpeUlBV3pVdW1UakVXclFqcjd1WEhWc2RtSmlEanc5UDJ1bnVmOEUvckxQ?=
- =?utf-8?B?ZDFSS3UyUnBxS081MDRxdWNxSjlkdC82akNlYkFSdXBpSkg1OGxON0dJMm1M?=
- =?utf-8?B?NWpFVEI5UXZqa3hhVjZZSW9nK3B0TEtzaUk1VTR2c1lBZDVUR0lmT3RaaDNH?=
- =?utf-8?B?R3RUMlJadXdXaW1KaXF0M3Z1M09CWHAzWHZsTWhGMmIxVjZZcEVuTnppZnZ2?=
- =?utf-8?B?TG9RcTRrU1pXbGRSUWRTbEdlWm94RithUVdlQWFXUmRXbWxMZWlSSysvNnkz?=
- =?utf-8?B?MGo4MThUQWtCay9iUmhjYzdvYnhGS2p6UkRlR0R4ZFZLNExmZm5OQ2tFcW8z?=
- =?utf-8?B?RlV3ZnVKc29tcFczcTRNd0UwSG5saElWRy9iVkZua1plWm5aU2dPRCtERCtS?=
- =?utf-8?B?blh5M0pUYTZJS1FrWjV0aDdEb0F2bUhINEF2S09xSWYwTlFYZ3pYQnZvZHho?=
- =?utf-8?B?eDVpdWpoOFIwMEZmaUpvUFNja1IyM2hHVFNXaUhqRWRBWHNFUjlVUT09?=
+	=?utf-8?B?Sy96YzZ0aGUrWHd1R0xIMHlmV2JZMEZocFRaSUZvb2tBWjRLdjZtVWJnZFpz?=
+ =?utf-8?B?cmVkcmpjOGV6Z0hMcm9tcmtYOEVFZVduVmtGRk5uY2ptTWhGRFlVKzk0SjZM?=
+ =?utf-8?B?dGtKRUdtb05STGpEM2lMcVFzRzlIQlBJenRWRHZadyswQ2p0eUtlaFYyZXor?=
+ =?utf-8?B?NFRrTHNoNXQxMEh3K2Q0bktVYUl5OEpGSzRPN291S003MjdDaXRQRkNzNzZT?=
+ =?utf-8?B?Vk45dXo1bGFVNWJqbTU2T1drT1U2YXh1aWdBYlF3S1JCWnAzaGVreDFTaG9U?=
+ =?utf-8?B?R3N1Ym90eXh1ZWhva1VVZmlXNkpUL3RmTUdvVkI2SzF0Rk84R0pERUpPTXVa?=
+ =?utf-8?B?SzRBdFlYZDAzT3RxTVd0VmFFaTRpY2ZPZVBxc3JHemJBaGE2dnNZWVA3bkZT?=
+ =?utf-8?B?UmF1d1V1MXM4ZmRFUWpSdXo0ZDNuRDI5eEZ0d2V2WEJvZjM0WnpCN1FMWG00?=
+ =?utf-8?B?QVErRWhhaUV0ZDhXNC9jc2c1SWdTeFoxL3hzbW5GVGtkdW5VeE1nOEpWTHhP?=
+ =?utf-8?B?QUN3eTZlYm9qcGhFMEJrK1VhS21NZFdIejB5cU1zQTFhT1F2bmc4VUIvYnNx?=
+ =?utf-8?B?VDFMRVpZVmxYLy9QOTZFc1lMaFBFMDdzSElUV3l1UXdMNmJxdHp2eXNTRi9j?=
+ =?utf-8?B?eUVTRkszMXYweGhLbzMyckJIb2ZuUTViU0hGUTJ2aUlNSlUvT2o0VkI0eXRY?=
+ =?utf-8?B?VEp0a1p3c2VqdXhPWHU0dS9ySnlmQWNPVEgyUmEwTmxoelk5VzlnZW9yMGZB?=
+ =?utf-8?B?cHdSK1hDS2FXZExXZ2o3YjhPV1U3VnlRcVB4c3dsZmtOUzdrdlFjMGwwYVND?=
+ =?utf-8?B?L1puQmdFS2Jsa1E4S1d6c3YweS9EaEcvSXhxRnhiV1hkVDl1UWZSdlhRUnpH?=
+ =?utf-8?B?MXc4RGR1dHNtTTMvZVNQajJmcEw5dlBQb3RFTnhMNjVTWWErNDVLVlhSV2Vw?=
+ =?utf-8?B?blNtUkdlYjJDVHZIWFpIdGRnZElKOXJaM3ZVb21hZHNDMFEycUx1SnN1VnB3?=
+ =?utf-8?B?eHpRczRwcGlVSzV5aVo1WXJqZ3JTYk9Gc0pMR09PdmJtbnJiMFVuTTJGeVNp?=
+ =?utf-8?B?c3J2aXFCOXg4LzlrSjh3M1BsTWxEMTRsN3lCTXJVNGN2bjFLSlVBZGJ4YlNh?=
+ =?utf-8?B?TWpsS2lRak5CMW15Unp5c3FPZ3FKdlM5SXdLTnB1cmI4cjJzUlBuRHY3TGNF?=
+ =?utf-8?B?NXBncTVpdW1TOHYvZFZVdU5XWTIwQlRCY09mbG4vMHlsR2pnNktKMThGL1Bt?=
+ =?utf-8?B?b2paZjFYd0xUYmMvakV0NEFXa0VWcXFRZHUwNjdvdkNzWml0endNYUlXSUIr?=
+ =?utf-8?B?ME4vNFBkYndoQkJ1M1hmVWFFd3FpazRnNXRCcjhPZm1HK01NbVJSNlRIKzJz?=
+ =?utf-8?B?c0E4bFVVM2YyNFpsbWw4V0hxM2lzQTUrU3FpZUowT0xCYndSd2FTdVNmWEFr?=
+ =?utf-8?B?aDcxYitmQThHQ1ZzUlQ5N0ZZMk94NVd4TUFxa29zSVBMN3pOMkxZeGoxRUly?=
+ =?utf-8?B?K3RiTHdMMHRkNFRmNkRVaEZ3d3hXZy80K0lCOURkRDdNZC9DRE9CREUxOGJa?=
+ =?utf-8?B?WG5udzhsaWkwbVQ4cXZCVjFKbS92eUdWcERCVVNGWjQ0aUMrYUVadFlKZ1ZR?=
+ =?utf-8?B?YzQvaEdnQi9FVkRUdnV3TU1HNzExb0NUcXhnVlloblhuMEg3VGZlTWx6Sk9B?=
+ =?utf-8?B?TFlsWHdJMVlGZXkrZkFjcm9rRjNvTWg0SnRHM2YydVpDY21ZTGJrNktVcUx0?=
+ =?utf-8?B?STdmVldOSmd3N2VoQ21KM1hzQllxY2xZTFVyNGF3dWhVYUVyVGJOWmVWYkl1?=
+ =?utf-8?B?b1AzeG5uR2NSSi9PNTlqY0dNdjJSNWVrSzAyQTR4alpZVVhlOFpZZWdSQm1w?=
+ =?utf-8?B?a3hkQ3kxN0MxQmpPUGg0bytJdzBwMkRXUWJxOG9leWNNT1hxSGsyckw0OE9R?=
+ =?utf-8?B?czFheU5tTHE5cURNZGR3ejZ3dG9GN2IyRVNyL1R4TSswZ2hXN1VDM0dTbWlC?=
+ =?utf-8?B?M3Y5aDZPN3gvdXVJejU2SmNrRjA3SEpMUWpuVGh3MEp3aHQ2VnpBeXZyY1Ex?=
+ =?utf-8?B?V3lWakVlZ3dTVWM0QmFqTk5mNGFzK291NjdpRG9GdWg5eWxFM1VQcmFBZXNW?=
+ =?utf-8?B?ZHMxOFFnZFE1cDBaVGhzN0dCekV3L0RjTytwRHhZRGxpdDMzd3RINWZCNEY1?=
+ =?utf-8?B?MjNqL1dDRnlFczFLdkF2OTVlMk50TUhJKzVSTjZTZ2tGaXNUWTMydCtuMCth?=
+ =?utf-8?B?ZVVpbC8zM1FRUUFNQkpjeWg4YWNnVkZDeHk5RVBlU0c2M2VMZU85clBwam5L?=
+ =?utf-8?B?MndEYnhidisyVGJ1U2cwUDlWZzc1VzlTVGV5QVIzbVZKeGdDUEp1dz09?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ad86dabc-eb64-4fbf-ef95-08df5aeae3d8
+X-MS-Exchange-CrossTenant-Network-Message-Id: e4a71d26-69cf-461c-0f6c-08df5aeae4c1
 X-MS-Exchange-CrossTenant-AuthSource: PH0PR12MB999112.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 20:35:00.2254
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 20:35:01.8036
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: YhMElEXEqBvN2lEjpN3wXD9N0rNgCEYBivb5L6EJiLqmFDubHW2OgElWfDw0A3dpfx32E2S4ho3X2IgaOsTGiQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR12MB4167
+X-MS-Exchange-CrossTenant-UserPrincipalName: 674s7wHH8cvAkBWj3h4GnL7TLCQC4/eImftyeoPWUWPWWJ9GLYWUVpQQtp7ppvYjmntTtxN75zd/syeoQCztrg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH0PR12MB8462
 X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -151,181 +151,279 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Keep each image's advertised LZMA dictionary size and Zstandard window
-size in its compression configuration. Reject blob-index references
-when the destination advertises a smaller limit than the source.
+Reuse the compressed extent loader to determine how much space to
+allocate in the destination image. Copy the stored data as-is and
+build the destination indexes using the new block addresses.
 
-On incremental builds, retain the existing limits and reject encoder
-settings that would exceed them.
+Check that each LZ4 pcluster fits within the destination's advertised
+limit. Full-data rebuilds still reject fragment-backed files and the
+newer encoded extent layout, which can describe unaligned data.
 
+Assisted-by: ChatGPT:gpt-6.1-sol
 Signed-off-by: Lucas Karpinski <lkarpinski@nvidia.com>
 ---
- include/erofs/internal.h | 10 ++++++++++
- lib/compress.c           | 34 +++++++++++++++++++++++++++++-----
- lib/decompress.c         | 30 ++++++++++++++++++++++++++++++
- man/mkfs.erofs.1         |  5 ++++-
- 4 files changed, 73 insertions(+), 6 deletions(-)
+ lib/compress.c   | 103 ++++++++++++++++++++++++++++++++++++++++++++++++++-----
+ lib/rebuild.c    |  22 ++++--------
+ man/mkfs.erofs.1 |   5 +++
+ 3 files changed, 105 insertions(+), 25 deletions(-)
 
-diff --git a/include/erofs/internal.h b/include/erofs/internal.h
-index 87c7b9a..8085328 100644
---- a/include/erofs/internal.h
-+++ b/include/erofs/internal.h
-@@ -81,6 +81,14 @@ struct erofs_sb_lz4_info {
- 	u16 max_pclusterblks;
- };
- 
-+struct erofs_sb_lzma_info {
-+	u32 dict_size;
-+};
-+
-+struct erofs_sb_zstd_info {
-+	u32 window_size;
-+};
-+
- struct erofs_xattr_prefix_item {
- 	struct erofs_xattr_long_prefix *prefix;
- 	u8 infix_len;
-@@ -95,6 +103,8 @@ struct erofs_chunkmgr;
- 
- struct erofs_sb_info {
- 	struct erofs_sb_lz4_info lz4;
-+	struct erofs_sb_lzma_info lzma;
-+	struct erofs_sb_zstd_info zstd;
- 	struct erofs_device_info *devs, dif0;
- 
- 	u64 total_blocks;
 diff --git a/lib/compress.c b/lib/compress.c
-index 49dd191..bb99588 100644
+index fa7d67a..3480a3a 100644
 --- a/lib/compress.c
 +++ b/lib/compress.c
-@@ -2294,9 +2294,7 @@ static int z_erofs_build_compr_cfgs(struct erofs_importer *im,
- 		} __packed lzmaalg = {
- 			.size = cpu_to_le16(sizeof(struct z_erofs_lzma_cfgs)),
- 			.lzma = {
--				.dict_size = cpu_to_le32(
--					max_dict_size
--						[Z_EROFS_COMPRESSION_LZMA]),
-+				.dict_size = cpu_to_le32(sbi->lzma.dict_size),
+@@ -2272,7 +2272,7 @@ static int z_erofs_build_compr_cfgs(struct erofs_importer *im,
+ 			.lz4 = {
+ 				.max_distance =
+ 					cpu_to_le16(sbi->lz4.max_distance),
+-				.max_pclusterblks = im->params->pclusterblks_max,
++				.max_pclusterblks = cpu_to_le16(sbi->lz4.max_pclusterblks),
  			}
  		};
  
-@@ -2342,8 +2340,7 @@ static int z_erofs_build_compr_cfgs(struct erofs_importer *im,
- 		} __packed zalg = {
- 			.size = cpu_to_le16(sizeof(struct z_erofs_zstd_cfgs)),
- 			.z = {
--				.windowlog =
--					ilog2(max_dict_size[Z_EROFS_COMPRESSION_ZSTD]) - 10,
-+				.windowlog = ilog2(sbi->zstd.window_size) - 10,
- 			}
- 		};
- 
-@@ -2427,8 +2424,18 @@ int z_erofs_compress_init(struct erofs_importer *im)
- 				  params->pclusterblks_max);
- 			return -EOPNOTSUPP;
+@@ -2434,6 +2434,7 @@ int z_erofs_compress_init(struct erofs_importer *im)
  		}
-+		if (max_dict_size[Z_EROFS_COMPRESSION_LZMA] > sbi->lzma.dict_size) {
-+			erofs_err("LZMA dictionary size cannot increase on incremental builds");
-+			return -EOPNOTSUPP;
-+		}
-+		if (max_dict_size[Z_EROFS_COMPRESSION_ZSTD] > sbi->zstd.window_size) {
-+			erofs_err("Zstandard window size cannot increase on incremental builds");
-+			return -EOPNOTSUPP;
-+		}
  	} else {
  		sbi->available_compr_algs = available_compr_algs;
-+		sbi->lzma.dict_size = max_dict_size[Z_EROFS_COMPRESSION_LZMA];
-+		sbi->zstd.window_size = max_dict_size[Z_EROFS_COMPRESSION_ZSTD];
++		sbi->lz4.max_pclusterblks = params->pclusterblks_max;
+ 		sbi->lzma.dict_size = max_dict_size[Z_EROFS_COMPRESSION_LZMA];
+ 		sbi->zstd.window_size = max_dict_size[Z_EROFS_COMPRESSION_ZSTD];
  
- 		erofs_sb_set_lz4_0padding(sbi);
- 		if (available_compr_algs & ~(1 << Z_EROFS_COMPRESSION_LZ4))
-@@ -2609,6 +2616,23 @@ int z_erofs_rebuild_load_metadata(struct erofs_rebuild_params *params,
- 				err = -EOPNOTSUPP;
- 				goto err_free_ei;
- 			}
-+			/* The encoded data retains the source decoder requirements. */
-+			if (ei->e.algofmt == Z_EROFS_COMPRESSION_LZMA &&
-+			    sbi->lzma.dict_size > dst_sbi->lzma.dict_size) {
-+				erofs_err("%s: source LZMA dictionary size %u exceeds destination limit of %u bytes",
-+					  inode->i_srcpath, sbi->lzma.dict_size,
-+					  dst_sbi->lzma.dict_size);
-+				err = -EOPNOTSUPP;
-+				goto err_free_ei;
-+			}
-+			if (ei->e.algofmt == Z_EROFS_COMPRESSION_ZSTD &&
-+			    sbi->zstd.window_size > dst_sbi->zstd.window_size) {
-+				erofs_err("%s: source Zstandard window size %u exceeds destination limit of %u bytes",
-+					  inode->i_srcpath, sbi->zstd.window_size,
-+					  dst_sbi->zstd.window_size);
-+				err = -EOPNOTSUPP;
-+				goto err_free_ei;
-+			}
- 		}
- 		init_list_head(&ei->list);
- 		list_add_tail(&ei->list, &extents);
-diff --git a/lib/decompress.c b/lib/decompress.c
-index feb8f9c..17acbcc 100644
---- a/lib/decompress.c
-+++ b/lib/decompress.c
-@@ -616,6 +616,32 @@ static int z_erofs_load_lz4_config(struct erofs_sb_info *sbi,
+@@ -2509,9 +2510,55 @@ int z_erofs_compress_exit(struct erofs_sb_info *sbi)
  	return 0;
  }
  
-+static int z_erofs_load_lzma_config(struct erofs_sb_info *sbi,
-+				   const struct z_erofs_lzma_cfgs *lzma,
-+				   int size)
++static int z_erofs_rebuild_copy_data(struct erofs_sb_info *dst,
++		struct erofs_inode *inode, struct list_head *extents,
++		erofs_off_t total)
 +{
-+	u32 dict_size;
++	struct erofs_sb_info *src = inode->sbi;
++	struct erofs_buffer_head *bh = NULL;
++	struct z_erofs_extent_item *ei;
++	erofs_off_t pos = 0;
++	unsigned int bs = erofs_blksiz(dst);
++	int err = 0;
 +
-+	if (size < sizeof(*lzma) || lzma->format)
-+		return -EINVAL;
-+	dict_size = le32_to_cpu(lzma->dict_size);
-+	if (dict_size < 4096 || dict_size > Z_EROFS_LZMA_MAX_DICT_SIZE)
-+		return -EINVAL;
-+	sbi->lzma.dict_size = dict_size;
-+	return 0;
++	if (total) {
++		bh = erofs_balloc(dst->bmgr, DATA, total, 0);
++		if (IS_ERR(bh))
++			return PTR_ERR(bh);
++		erofs_mapbh(NULL, bh->block);
++		pos = erofs_btell(bh, false);
++	}
++
++	list_for_each_entry(ei, extents, list) {
++		unsigned int off, len = ei->e.inlined ? 0 : ei->e.plen;
++
++		for (off = 0; off < len; off += bs) {
++			char buf[EROFS_MAX_BLOCK_SIZE];
++
++			err = erofs_dev_read(src, ei->e.device_id, buf,
++					     ei->e.pstart + off, bs);
++			if (err)
++				goto out;
++			err = erofs_dev_write(dst, 0, buf, pos + off, bs);
++			if (err)
++				goto out;
++		}
++		ei->e.pstart = pos;
++		ei->e.device_id = 0;
++		pos += len;
++	}
++	inode->u.i_blocks = erofs_blknr(dst, total);
++	erofs_dbg("copied compressed data for %s (%llu bytes)",
++		  inode->i_srcpath, total | 0ULL);
++out:
++	if (bh)
++		erofs_bdrop(bh, !!err);
++	return err;
 +}
 +
-+static int z_erofs_load_zstd_config(struct erofs_sb_info *sbi,
-+				   const struct z_erofs_zstd_cfgs *zstd,
-+				   int size)
-+{
-+	if (size < sizeof(*zstd) || zstd->format ||
-+	    zstd->windowlog > ilog2(Z_EROFS_ZSTD_MAX_DICT_SIZE) - 10)
-+		return -EINVAL;
-+	sbi->zstd.window_size = 1U << (zstd->windowlog + 10);
-+	return 0;
-+}
-+
- int z_erofs_parse_cfgs(struct erofs_sb_info *sbi, struct erofs_super_block *dsb)
+ static int z_erofs_rebuild_load_extents(struct erofs_rebuild_params *params,
+ 		struct erofs_inode *inode, struct list_head *extents,
+-		bool *consecutive)
++		bool *consecutive, erofs_off_t *total)
  {
- 	unsigned int algs, alg;
-@@ -649,6 +675,10 @@ int z_erofs_parse_cfgs(struct erofs_sb_info *sbi, struct erofs_super_block *dsb)
- 		ret = 0;
- 		if (alg == Z_EROFS_COMPRESSION_LZ4)
- 			ret = z_erofs_load_lz4_config(sbi, dsb, data, size);
-+		else if (alg == Z_EROFS_COMPRESSION_LZMA)
-+			ret = z_erofs_load_lzma_config(sbi, data, size);
-+		else if (alg == Z_EROFS_COMPRESSION_ZSTD)
-+			ret = z_erofs_load_zstd_config(sbi, data, size);
- 		else if (alg == Z_EROFS_COMPRESSION_DEFLATE)
- 			ret = z_erofs_load_deflate_config(sbi, dsb, data, size);
- 		free(data);
+ 	struct erofs_sb_info *dst_sbi = params->mergeroot->sbi;
+ 	struct erofs_sb_info *sbi = inode->sbi;
+@@ -2521,6 +2568,7 @@ static int z_erofs_rebuild_load_extents(struct erofs_rebuild_params *params,
+ 	};
+ 	struct z_erofs_extent_item *ei;
+ 	erofs_off_t pend = EROFS_NULL_ADDR;
++	bool full = params->datamode == EROFS_REBUILD_DATA_FULL;
+ 	int err, device_id = -1;
+ 
+ 	if (sbi->blkszbits != dst_sbi->blkszbits) {
+@@ -2537,6 +2585,15 @@ static int z_erofs_rebuild_load_extents(struct erofs_rebuild_params *params,
+ 		if (err)
+ 			goto out;
+ 
++		/* Encoded extents may start or end within a block. */
++		if (full && inode->datalayout == EROFS_INODE_COMPRESSED_FULL &&
++		    (inode->z_advise & Z_EROFS_ADVISE_EXTENTS)) {
++			erofs_err("%s: encoded extents are unsupported in full-data rebuilds",
++				  inode->i_srcpath);
++			err = -EOPNOTSUPP;
++			goto out;
++		}
++
+ 		mdev = (struct erofs_map_dev) {
+ 			.m_deviceid = map.m_deviceid,
+ 			.m_pa = map.m_pa,
+@@ -2545,7 +2602,8 @@ static int z_erofs_rebuild_load_extents(struct erofs_rebuild_params *params,
+ 		if (err)
+ 			goto out;
+ 
+-		if (params->force_omit_fsmeta && (map.m_flags & EROFS_MAP_MAPPED) &&
++		if (!full && params->force_omit_fsmeta &&
++		    (map.m_flags & EROFS_MAP_MAPPED) &&
+ 		    !(map.m_flags & (EROFS_MAP_META | __EROFS_MAP_FRAGMENT)) &&
+ 		    !mdev.m_deviceid) {
+ 			erofs_err("%s: file data refers to the source primary device",
+@@ -2607,12 +2665,20 @@ static int z_erofs_rebuild_load_extents(struct erofs_rebuild_params *params,
+ 				.raw = raw,
+ 				.inlined = false,
+ 			};
+-			ei->e.device_id += sbi->dev - params->force_omit_fsmeta;
+-			if (pend != EROFS_NULL_ADDR &&
+-			    (pend != ei->e.pstart || device_id != ei->e.device_id))
++			if (full) {
++				*total += ei->e.plen;
++			} else {
++				ei->e.device_id += sbi->dev - params->force_omit_fsmeta;
++				if (pend != EROFS_NULL_ADDR &&
++				    (pend != ei->e.pstart || device_id != ei->e.device_id))
++					*consecutive = false;
++				pend = ei->e.pstart + ei->e.plen;
++				device_id = ei->e.device_id;
++			}
++			if (ei->e.partial) {
++				erofs_sb_set_dedupe(dst_sbi);
+ 				*consecutive = false;
+-			pend = ei->e.pstart + ei->e.plen;
+-			device_id = ei->e.device_id;
++			}
+ 		}
+ 
+ 		if (!raw) {
+@@ -2621,6 +2687,13 @@ static int z_erofs_rebuild_load_extents(struct erofs_rebuild_params *params,
+ 				err = -EOPNOTSUPP;
+ 				goto err_free_ei;
+ 			}
++			if (ei->e.algofmt == Z_EROFS_COMPRESSION_LZ4 &&
++			    map.m_plen > erofs_pos(dst_sbi, dst_sbi->lz4.max_pclusterblks)) {
++				erofs_err("%s: LZ4 pcluster exceeds destination limit of %u blocks",
++					  inode->i_srcpath, dst_sbi->lz4.max_pclusterblks);
++				err = -EOPNOTSUPP;
++				goto err_free_ei;
++			}
+ 			/* The encoded data retains the source decoder requirements. */
+ 			if (ei->e.algofmt == Z_EROFS_COMPRESSION_LZMA &&
+ 			    sbi->lzma.dict_size > dst_sbi->lzma.dict_size) {
+@@ -2666,20 +2739,32 @@ static void z_erofs_rebuild_free_extents(struct list_head *extents)
+ int z_erofs_rebuild_load_metadata(struct erofs_rebuild_params *params,
+ 				  struct erofs_inode *inode)
+ {
++	struct erofs_sb_info *dst_sbi = params->mergeroot->sbi;
+ 	struct erofs_sb_info *sbi = inode->sbi;
++	bool full = params->datamode == EROFS_REBUILD_DATA_FULL;
+ 	bool consecutive = true;
++	erofs_off_t total = 0;
+ 	LIST_HEAD(extents);
+ 	int err;
+ 
+ 	err = z_erofs_rebuild_load_extents(params, inode, &extents,
+-					  &consecutive);
++					  &consecutive, &total);
+ 	if (err)
+ 		goto out;
++	if (full) {
++		err = z_erofs_rebuild_copy_data(dst_sbi, inode, &extents, total);
++		if (err)
++			goto out;
++		inode->z_advise &= Z_EROFS_ADVISE_INTERLACED_PCLUSTER |
++				   Z_EROFS_ADVISE_INLINE_PCLUSTER;
++		inode->sbi = dst_sbi;
++	}
+ 	/* z_tailextent_headlcn shares storage with fragment_size. */
+ 	inode->fragment_size = 0;
+ 	inode->fragmentoff = 0;
+ 	inode->z_lclusterbits = sbi->blkszbits;
+ 	err = z_erofs_prepare_layout(inode, &extents, consecutive, false);
++	inode->sbi = sbi;
+ out:
+ 	if (err) {
+ 		free(inode->idata);
+diff --git a/lib/rebuild.c b/lib/rebuild.c
+index 6e90cfd..5a9f17a 100644
+--- a/lib/rebuild.c
++++ b/lib/rebuild.c
+@@ -344,14 +344,6 @@ err:
+ 	return ret;
+ }
+ 
+-static int erofs_rebuild_write_blob_index(struct erofs_rebuild_params *params,
+-					  struct erofs_inode *inode)
+-{
+-	if (is_inode_layout_compression(inode))
+-		return z_erofs_rebuild_load_metadata(params, inode);
+-	return erofs_rebuild_load_chunk_index(params, inode);
+-}
+-
+ static int erofs_rebuild_write_full_data(struct erofs_inode *inode)
+ {
+ 	struct erofs_sb_info *src_sbi = inode->sbi;
+@@ -409,10 +401,6 @@ static int erofs_rebuild_write_full_data(struct erofs_inode *inode)
+ 		erofs_err("chunk-based files not yet supported: %s",
+ 			  inode->i_srcpath);
+ 		err = -EOPNOTSUPP;
+-	} else if (is_inode_layout_compression(inode)) {
+-		erofs_err("compressed files not yet supported: %s",
+-			  inode->i_srcpath);
+-		err = -EOPNOTSUPP;
+ 	}
+ 	return err;
+ }
+@@ -458,10 +446,12 @@ static int erofs_rebuild_update_inode(struct erofs_rebuild_params *params,
+ 			inode->u.i_blkaddr = EROFS_NULL_ADDR;
+ 			break;
+ 		}
+-		if (datamode == EROFS_REBUILD_DATA_BLOB_INDEX)
+-			err = erofs_rebuild_write_blob_index(params, inode);
+-		else if (datamode == EROFS_REBUILD_DATA_RESVSP)
++		if (datamode == EROFS_REBUILD_DATA_RESVSP)
+ 			inode->datasource = EROFS_INODE_DATA_SOURCE_RESVSP;
++		else if (is_inode_layout_compression(inode))
++			err = z_erofs_rebuild_load_metadata(params, inode);
++		else if (datamode == EROFS_REBUILD_DATA_BLOB_INDEX)
++			err = erofs_rebuild_load_chunk_index(params, inode);
+ 		else if (datamode == EROFS_REBUILD_DATA_FULL)
+ 			err = erofs_rebuild_write_full_data(inode);
+ 		else
+@@ -661,7 +651,7 @@ int erofs_rebuild_load_tree(struct erofs_rebuild_params *params)
+ 		return ret;
+ 	}
+ 
+-	if (params->datamode == EROFS_REBUILD_DATA_BLOB_INDEX) {
++	if (params->datamode != EROFS_REBUILD_DATA_RESVSP) {
+ 		if (erofs_sb_has_ztailpacking(sbi))
+ 			erofs_sb_set_ztailpacking(dst_sbi);
+ 		if (erofs_sb_has_dedupe(sbi))
 diff --git a/man/mkfs.erofs.1 b/man/mkfs.erofs.1
-index a66025c..a764bc4 100644
+index a764bc4..2c650de 100644
 --- a/man/mkfs.erofs.1
 +++ b/man/mkfs.erofs.1
-@@ -516,7 +516,10 @@ automatically enters rebuild mode. The behavior is controlled by the
- .B \-\-clean
- or
- .B \-\-incremental
--options, which determine how file data is handled:
-+options, which determine how file data is handled.
-+When reusing compressed data, the destination must advertise an LZMA
-+dictionary or Zstandard window at least as large as the source image's
-+setting for the reused algorithm.
- .RS 1.2i
+@@ -533,6 +533,11 @@ image layers.
+ \fB\-\-clean=data\fR: Import complete file data from all source images into
+ the destination image, producing a fully self-contained EROFS image that does
+ not depend on external blob devices.
++Compressed file data is copied without decompression or recompression.
++As with blob-index rebuilds, specify destination compression settings
++compatible with the source images, such as the same \fB\-z\fR and \fB\-C\fR
++options used to create them. Fragment-backed files and files using the new
++encoded extent layout are not supported.
  .TP
- .I Default mode (blob index)
+ .I rvsp mode
+ \fB\-\-clean=rvsp\fR or \fB\-\-incremental=rvsp\fR: Reserve space for file
 
 -- 
 Git-157)
