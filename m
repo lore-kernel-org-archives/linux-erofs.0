@@ -2,84 +2,84 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B90F1606A31D
-	for <linux-erofs@archiver.kernel.org>; Wed, 16 Dec 2026 00:03:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C283A606A31D
+	for <linux-erofs@archiver.kernel.org>; Wed, 16 Dec 2026 00:03:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=VDKwFuSG
+	dkim=pass (2048-bit key) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=IBQH0GWN
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jpvJV0BKKz3cPp;
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jpvJV6y6Vz3cM8;
 	Wed, 16 Dec 2026 11:03:22 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::331"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797379401;
-	cv=none; b=k80Mpbiypv1PwK6GtN2SWr2U/xFsLLHSspLeMKNxz2mGDc6UpT7W3EdNAwt2K/yUvwdxPFwPxP5Gq+2/ZAteqMcGtOzWjYLaldGwNIG7m9ggl8MMM7NmjJoddXjDvQrj6rtCaptUOdt8QZIdPSJbhtdaxyQQRjjUv5BviyW8ZFowsmMN/mtwCRNEVVIBUWQm9WBygahGfRiPsap+tuhTgL4b4R7SxhQ190P4kXo3tEvEKQykkg20ql3TG9PVuKUPuVg1Uol1+Uugm+lc6nqDwienazymOQmyDM0E1P+TMaTsQ1OcmdlN/oPhNtXYCMfEpj+Eaam0EILfJJzTBo/ZJQ==
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::433"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797379402;
+	cv=none; b=boWhBEhhpREq7tiFweRP2DeXpnHxcKEXomfmyBC57K0uVx+fjqFNLfDwaPfM3iawRPrhR6Qdgi2MWboW22o0OW7B5fCU9HEiAbGb9Qj02xuL7uyqwSqVAsNqFVok+Z+UmpkR+TeLtEO+qiws0aOdtK6rx3YSQiQdt6TsbbvDTNPcYEZvZGHnuWonR+o9nktOon5uFWxIZGSPyATztsC/Y2PBnrt74H4/1mSmGidPtxEYz+OaA9p3KeQqBXIgBhtf+FgjxYAunCzWE0rvwnMWHLTN/v7vzm2RRpfEXpacR6IHFWEZKjaS5a09LNNNyHjxXtyXviPpupbqbZYshaq8cQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797379401; c=relaxed/relaxed;
-	bh=1ugoKKvNXAp1dQzOP4C9N9JzEwzk9A8crGwgnPo630E=;
+	t=1797379402; c=relaxed/relaxed;
+	bh=0ChG7A+8zk0/dEPhBwDdABehT6EQCY7P538XZjxMfhg=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=fhw9a36bGYjayUeXTNHKpyRMFhcYY0kwv4NwHjqWX2i8Kf57BqxTFaZHNmVjx/RQZhlJWzbcvbuBVdK5vd1WaLnGIPkpweW6ZeCRzHv0auWslN4mOhPig+DD1zPIMlGPy5h37uQ/lEVDpERd8MEWJHYGKMDayKix8ddWB2gu0uJhzej0lOSmvmr1sQ7R929sarMDvPwwfgGw23j0GmyWmNqY3T20Zuv5qNcS6fVlh7JEISviJ/QiTzI388iRrA9zVu4N7hJe0gHvmp4ac7lGQaCNy+k/m/LTwc8M1vx9UDIVCetpFlFtkrsiHYDwt9fydOVYXc4p81p2b1n27qEydQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=docker.com; dkim=pass (2048-bit key; unprotected) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=VDKwFuSG; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::331; helo=mail-wm1-x331.google.com; envelope-from=xiang.gao@docker.com; receiver=lists.ozlabs.org) smtp.mailfrom=docker.com
+	 MIME-Version; b=DCgJrYI4pQkt1xsXIjsHIMmNTJoISrAeC7vIL0yeA6PxMQVB0mAU6v2sU/3KX4LBe7dcRsmfNG7l3CwPaMKm44GjSLex/wN6/fyWycpYkV30eTkT3rgM6vuuLEz9UhURwYtheEyv1WjpkmcGPkeL/T8FF++SlqYCPtfRsDqQad9OoTITPYlMGSk/RyIC2JFoxQWrybhgOZzkNCIYJbjXj0o5xr9tRf1vH63Xz91aq0yiW3tIEoMxFb23ESgTb5hYmNHcsbaH7MR2e71+fOPZPc3PeTvRIsKAhqAaq4cmfH+h6VVBOmSdiVO0J47pFbzKUji9VaAHicoGwIKo4sUi8w==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=docker.com; dkim=pass (2048-bit key; unprotected) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=IBQH0GWN; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::433; helo=mail-wr1-x433.google.com; envelope-from=xiang.gao@docker.com; receiver=lists.ozlabs.org) smtp.mailfrom=docker.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=docker.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=VDKwFuSG;
+	dkim=pass (2048-bit key; unprotected) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=IBQH0GWN;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=docker.com (client-ip=2a00:1450:4864:20::331; helo=mail-wm1-x331.google.com; envelope-from=xiang.gao@docker.com; receiver=lists.ozlabs.org)
-Received: from mail-wm1-x331.google.com (mail-wm1-x331.google.com [IPv6:2a00:1450:4864:20::331])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=docker.com (client-ip=2a00:1450:4864:20::433; helo=mail-wr1-x433.google.com; envelope-from=xiang.gao@docker.com; receiver=lists.ozlabs.org)
+Received: from mail-wr1-x433.google.com (mail-wr1-x433.google.com [IPv6:2a00:1450:4864:20::433])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpvJT0BVGz3cM8
-	for <linux-erofs@lists.ozlabs.org>; Wed, 16 Dec 2026 11:03:20 +1100 (AEDT)
-Received: by mail-wm1-x331.google.com with SMTP id 5b1f17b1804b1-4bd86ee2b3cso8318585e9.1
-        for <linux-erofs@lists.ozlabs.org>; Tue, 15 Dec 2026 16:03:20 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpvJV0p7Cz3cPq
+	for <linux-erofs@lists.ozlabs.org>; Wed, 16 Dec 2026 11:03:22 +1100 (AEDT)
+Received: by mail-wr1-x433.google.com with SMTP id ffacd0b85a97d-4e8cea62795so703088f8f.0
+        for <linux-erofs@lists.ozlabs.org>; Tue, 15 Dec 2026 16:03:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=docker.com; s=google; t=1797379398; x=1797984198; darn=lists.ozlabs.org;
+        d=docker.com; s=google; t=1797379399; x=1797984199; darn=lists.ozlabs.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1ugoKKvNXAp1dQzOP4C9N9JzEwzk9A8crGwgnPo630E=;
-        b=VDKwFuSGqNB0dty0vilEA8hTj3rLdYlwr+16NICNWES+6AVzKRZd8+cm7waxzjRt9p
-         s/9wA1dIFaEAGMhDzxeqGylu5eAjkBX8XKcQcfduq+pJPepfdypRH7cI66M7n+u8ARSo
-         Zy+sjBlBxFV6XU2/mMmdubFYV8yBJfPkiyFELI0iSjsfbl0L9FQHmiTWdn+yY4GkH2y9
-         nT7TzJeHGFa6h6WSctyEXMRJkXBIQGJvo77egs+BN9PYMcH666ikTC0vnL0BIBbu4tcX
-         JfPLg9gzbhmj2UW9QIxAlgaZcerFL+wxqSpYyYnyfFfFlcONemqbU1xWmn/z/bsTiAcF
-         CIFQ==
+        bh=0ChG7A+8zk0/dEPhBwDdABehT6EQCY7P538XZjxMfhg=;
+        b=IBQH0GWN5pxh/FCa2jHufvaa2F4nxopcuuhIfcCZ8jsj7zGmGip3GxBRikciyfUkyG
+         DOgT6wBz8ElceMnb7NxgwJuiOMjbS8RJnKkN+403Pv6dF58Om+1w/pL0hMRnXivrSgdn
+         Bvk0za8whTkz0F6ngFD+fG3lY+cHuGBq6vlJA430OU3oD/06c3GDYIaa9zZDpTwCTyyk
+         EJ1Lg91cxQre2qgqF7NFgmqOiEvypnfnaDxaxU0BjlV2dcvmjt3NpLTiSpXrFKxTMuPa
+         KC0oRdDJZiUUpzvQbbmQGqRRLCewUzxnW5dd0vX29jX0i1N3SGsmyHbY1F1f3e/3/XoL
+         flxA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797379398; x=1797984198;
+        d=1e100.net; s=20260707; t=1797379399; x=1797984199;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1ugoKKvNXAp1dQzOP4C9N9JzEwzk9A8crGwgnPo630E=;
-        b=PHv+MQyYGqXt+k4UyQwh3hgKkzPyExyhL4LxQivIW/hNCMOiIOKis9TaQNk7GSlJit
-         dJW4nVDzYM00AVK7CfV4zE+zkkZD4P+r7Skw92lFBuTUNQEnWeN9A8xhJiO9kv1KUDu9
-         P6LqVDYJcEelFQj1J/GVlScPBdnWJjLubMbVt70vx7IOYiis9Z7CZcLUxly2LZ4ghMWh
-         O+HSzBeNfGtKcoZ8i6zbQ+++IXIsBFFJlEyWxFoF1lqEbeTa/mKl5IOtVQg70j74ziB3
-         0ryKPGa3/l7CHZQ9hWpJneChMsHDm4c5WlE2pBamQtBdJptWzU0NewI3/hW17UMSJUXj
-         MReA==
-X-Gm-Message-State: AB4q+uFIxIQmhScAplLprHi7mbTUO238a2wMwoWiiYbYk5aK6PTddkKg
-	quHVZlxDZfaQcWNdx4PbKz95VoNrFJvaMg92XYDV19UK6Aw6QDxs8HgF7rfAXUGAHIMJK5Ednoh
-	C+cZLHXA=
-X-Gm-Gg: AZFdTZe/uRsw8A4dPYN6yI7oAMDAB/G1qoVrrvx5G0J2HDbXsw7r9X5ODZaYkbX/aJ2
-	aftfvtpeqkxY2I6iSLaG4XX7/lWkFa4w4tGnNFhw4QYdkRDBD/a37BCq02aEmxV96PEEeHkYDo2
-	NhqTEM/8CoBFHhzw0KjGGAtFVO4198V8klvx2B27xOWdvpAtntaygNOkM/p7Aqum33Cq5FfN8SY
-	AAQOFjVpfLixcTheshTYoEgKctC2m9jHsd8bE+r14kWjZdk8/qT8bmknCq6D3D6dWsrNorfoD2I
-	nA9uBh4gnUo+DHa00IaYGEzScIYIWkRBQc8bHZmrWlCNzx2lyqWc4ghdHjoZSthSVpj9lO/aRJ8
-	7jwIu93tT5gBoqTLe/4r+DL+w1Me/aomz5bNVnPVp5+LoAtkeSVIxUUp82L0kdhTT62pqB71CHp
-	B5/3tYu7cgYGsoY3wlCnATQcH9wg3SYkwogg62rKHtIPBa1Oo+lFAKiyY/9WNdO4tJks+SYqmun
-	lIhqTRygVc2fQCgrnK39itcQqAb55m7TXGgp82MkZR6WmgPi27I/XqrdWdPzP8cxPWWg4ROnYSN
-	QH4Ynrqsh7f+xiXIil9od3P6EVW+9YP4h0vwM+2aqo9mGSU9YMCAj6w6vnFBBjBr6wvZXsu9yNs
-	OdE7RKwAbWg4sUw==
-X-Received: by 2002:a05:600c:524a:b0:4bd:828c:2304 with SMTP id 5b1f17b1804b1-4bd92c72b39mr17027255e9.1.1797379397633;
-        Tue, 15 Dec 2026 16:03:17 -0800 (PST)
+        bh=0ChG7A+8zk0/dEPhBwDdABehT6EQCY7P538XZjxMfhg=;
+        b=wcpgNWH1e+tBJwe8pIfoeMqmbOU4/pu9sTZA9KEgYxA46h/IV9bnVM2LNM5xj/kvIx
+         fWIk0jbq9x5pQsYeTqwhrXviISDpXJSLj26Tt+i2uBjE0qsvVOPshJV1Wdb+f1eyTcYU
+         Y0xxpkpBFzmNB7G1/atfDkvo3z8K57TZSiIYaGdqiMb+MwAOZFsUxr/z1BGkL0ZHf85D
+         Rxi0bQN3wL73seM6LNpln/KAjXzwTs9hw50M0xPBeIVggHgO3KBtiAqFfFNYUE/YnXhJ
+         U7Zaw1CbrKC00P+CV1HpB2J4/9wWHgiZvxlIKjfXVeKxtjbYU3gC+bHP4w/syVLtpXs2
+         3ltQ==
+X-Gm-Message-State: AB4q+uFf2Y5BI54Fw9/OWFjTSYGOqho19NnzKkcuFfXZ6k77lZwaDF0/
+	Zhssa4j9yNj0lNbLTqIbrnemaB7O1o6TwNZ3IZ/9EjDAz6XYZUIh1KYR/VAe3BMpXZMXz3ljzVY
+	Tz96DfBM=
+X-Gm-Gg: AZFdTZftT+Rc3pZMTK08+u8AITUM5C5QLfrSXuOG4ttEMT5gWYnF9G2vyNSrpWBu4gt
+	MlEfg+ea5v/aWX4KBAKWbRGt4qT6+7yz+IlIK9D8CXQ3ZRvhI9jUBdZDTHqO/FbL8vxocrOWO9x
+	ZyYk7pL9L+fM1sMuv9KwIei+kds22t+KyEbqp7p2FKUoGQp7TFL25ZQDyg0t+1MLksKxorIc+2J
+	dT8ndPtrX9LMIzpjMgs896qeNBBsFScFccJQyrSLt/v8gdurs3s70DA8ckdyQBMmJW6amR/iNPz
+	9X/Vb9Cl0b4lbrZZp28GeKokUP7iIhgAAKwJG3KxHGMNC22BappjE3emf7e8z3xJYNrqFHr+DkM
+	yYSWr/EmR1K0L/Yh1D3N9AXA8jyWL1gmavrQT5E3f27wNXZFmllieP/4jPZvo+u8wgyp1KSRCWp
+	RaqlNaJOWnRvN6O7bdQaqbENY5n2ibyX0jZoTAz4X923QNeD3khfRZmH+OWJTwJ0jSj1vPtTUKx
+	2IxkfU1FKNUSb85nohOfvFkPnUx8vbC05qenloOlOecUe5zbm0MyDIcimQaicGZjSe9hSH7Nc/M
+	MB3hODeFivcMrR8XfI56By2HwbH4BFDZse5SmOaUQa/FM8xuJ2Fw/hr5EVrLOKbSubtwJ6kAHnI
+	mjFhXkI24hPe3UA==
+X-Received: by 2002:a05:6000:2b93:b0:4e0:24a1:6428 with SMTP id ffacd0b85a97d-4ea7db7dcd1mr632483f8f.26.1797379399011;
+        Tue, 15 Dec 2026 16:03:19 -0800 (PST)
 Received: from F7R9GP321C.fritz.box ([2a02:8108:8388:6600:14a0:ceb6:394a:4e64])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm1673851f8f.58.2026.12.15.16.03.16
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm1673851f8f.58.2026.12.15.16.03.18
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 16:03:17 -0800 (PST)
+        Tue, 15 Dec 2026 16:03:18 -0800 (PST)
 From: Gao Xiang <xiang.gao@docker.com>
 To: linux-erofs@lists.ozlabs.org
 Cc: Gao Xiang <xiang.gao@docker.com>
-Subject: [PATCH 6/9] erofs-utils: lib: fix block addressing for flat inodes
-Date: Wed, 16 Dec 2026 01:02:57 +0100
-Message-ID: <20261216000300.89218-6-xiang.gao@docker.com>
+Subject: [PATCH 7/9] erofs-utils: mkfs: reject -m and --MZ for blob-index rebuilds
+Date: Wed, 16 Dec 2026 01:02:58 +0100
+Message-ID: <20261216000300.89218-7-xiang.gao@docker.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261216000300.89218-1-xiang.gao@docker.com>
 References: <20261216000300.89218-1-xiang.gao@docker.com>
@@ -102,159 +102,40 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A device-relative block address may fit in 32 bits even though
-the final address does not.  The device base is unknown when
-reserving inode space, and compact inodes share the high address
-bits with the link count.
+Both the metabox and the metadata zone are flushed before
+erofs_update_all_devices() assigns the external device addresses.
+As a result, rebuilt compressed inodes can point to the wrong
+physical clusters.
 
-On 48-bit filesystems, reserve extended inodes for hard-linked
-regular files already mapped to external devices.  Return -EINVAL
-if an extended inode is required with `force-inode-compact`.
+Reject -m and --MZ for blob-index rebuilds before opening the
+output image.  Keeping FLAT_PLAIN inodes in the unified address
+space will require the same restriction.
 
-Check the final block address on all devices, including the primary
-device.  FLAT_PLAIN reserves the all-ones address for holes, so
-block UINT32_MAX also needs 48-bit encoding.
-
-Directories and hard-linked files with only tail data still need
-handling if the first block is allocated after inode reservation.
-
-Fixes: 54dd7ebd10b5 ("erofs-utils: mkfs: enable `--blobdev` for flat inode layouts")
-Fixes: 6eae70b17a2b ("erofs-utils: mkfs: enable directory data in the metadata zone")
-Fixes: d41a717721a2 ("erofs-utils: mkfs: support 48-bit block addressing for unencoded inodes")
+Fixes: 1c230a485f25 ("erofs-utils: mkfs: support rebuild mode for compressed inodes")
 Assisted-by: Codex:gpt-6.3-astra
 Signed-off-by: Gao Xiang <xiang.gao@docker.com>
 ---
- lib/inode.c | 65 ++++++++++++++++++++++++++++++++++++++---------------
- 1 file changed, 47 insertions(+), 18 deletions(-)
+ mkfs/main.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/lib/inode.c b/lib/inode.c
-index 91c5050..7ba6e84 100644
---- a/lib/inode.c
-+++ b/lib/inode.c
-@@ -750,20 +750,27 @@ static int erofs_write_dir_file(const struct erofs_importer *im,
- 	return err;
- }
+diff --git a/mkfs/main.c b/mkfs/main.c
+index 2bfc3a2..22ba6b9 100644
+--- a/mkfs/main.c
++++ b/mkfs/main.c
+@@ -1600,6 +1600,13 @@ static int mkfs_parse_options_cfg(struct erofs_importer_params *params,
+ 			return err;
+ 	}
  
-+static bool erofs_flat_blkaddr_fits(struct erofs_inode *inode,
-+				    erofs_blk_t blkaddr, erofs_blk_t mask)
-+{
-+	/* FLAT_PLAIN reserves the all-ones address for holes. */
-+	return blkaddr < mask || (blkaddr == mask &&
-+				  inode->datalayout != EROFS_INODE_FLAT_PLAIN);
-+}
++	if (source_mode == EROFS_MKFS_SOURCE_REBUILD &&
++	    dataimport_mode == EROFS_MKFS_DATA_IMPORT_DEFAULT &&
++	    (pclustersize_metabox >= 0 || mkfscfg.inode_metazone)) {
++		erofs_err("blob-index rebuilds do not support -m or --MZ");
++		return -EOPNOTSUPP;
++	}
 +
- static int erofs_inode_map_flat_blkaddr(struct erofs_inode *inode)
- {
--	const struct erofs_sb_info *sbi = inode->sbi;
--	erofs_blk_t dev_startblk;
-+	struct erofs_sb_info *sbi = inode->sbi;
-+	erofs_blk_t dev_startblk, blkaddr;
- 	int dev_id;
- 
- 	if (inode->u.i_blkaddr == EROFS_NULL_ADDR)
- 		return 0;
- 
- 	dev_id = inode->u.i_blkaddr >> EROFS_I_BLKADDR_DEV_ID_BIT;
--	if (!dev_id)
--		return 0;
--
--	if (dev_id <= sbi->extra_devices) {
-+	if (!dev_id) {
-+		dev_startblk = 0;
-+	} else if (dev_id <= sbi->extra_devices) {
- 		if (!sbi->devs[dev_id - 1].uniaddr) {
- 			DBG_BUGON(1);	/* impossible now */
- 			return -EBUSY;
-@@ -777,7 +784,11 @@ static int erofs_inode_map_flat_blkaddr(struct erofs_inode *inode)
- 		DBG_BUGON(dev_id != sbi->extra_devices + 1);
- 		dev_startblk = sbi->metazone_startblk;
- 	}
--	inode->u.i_blkaddr = erofs_inode_dev_baddr(inode) + dev_startblk;
-+	blkaddr = erofs_inode_dev_baddr(inode) + dev_startblk;
-+	if (!erofs_flat_blkaddr_fits(inode, blkaddr,
-+			erofs_sb_has_48bit(sbi) ? BIT_ULL(48) - 1 : UINT32_MAX))
-+		return -EOVERFLOW;
-+	inode->u.i_blkaddr = blkaddr;
- 	return 0;
- }
- 
-@@ -823,7 +834,7 @@ int erofs_iflush(struct erofs_inode *inode)
- 	    inode->u.i_blocks > UINT32_MAX) {
- 		nb.blocks_hi = cpu_to_le16(inode->u.i_blocks >> 32);
- 	} else if (inode->datalayout != EROFS_INODE_CHUNK_BASED &&
--		   inode->u.i_blkaddr > UINT32_MAX) {
-+		   !erofs_flat_blkaddr_fits(inode, inode->u.i_blkaddr, UINT32_MAX)) {
- 		nb.startblk_hi = cpu_to_le16(inode->u.i_blkaddr >> 32);
- 		if (inode->u.i_blkaddr == EROFS_NULL_ADDR) {
- 			nlink_1 = false;
-@@ -962,6 +973,12 @@ static int erofs_prepare_tail_block(struct erofs_inode *inode)
- 			return -EIO;
- 		}
- 	} else {
-+		/*
-+		 * TODO: For hard-linked regular files with only tail data,
-+		 * account for a possible 48-bit block address when sizing
-+		 * the inode.  The tail block is allocated after inode space
-+		 * is reserved.
-+		 */
- 		inode->lazy_tailblock = true;
- 	}
- 	if (is_inode_layout_compression(inode))
-@@ -971,15 +988,17 @@ static int erofs_prepare_tail_block(struct erofs_inode *inode)
- 
- static bool erofs_inode_need_48bit(struct erofs_inode *inode)
- {
--	if (inode->datalayout == EROFS_INODE_CHUNK_BASED) {
--		if (inode->u.chunkformat & EROFS_CHUNK_FORMAT_48BIT)
--			return true;
--	} else if (!is_inode_layout_compression(inode)) {
--		if (inode->u.i_blkaddr != EROFS_NULL_ADDR &&
--		    erofs_inode_dev_baddr(inode) > UINT32_MAX)
--			return true;
--	}
--	return false;
-+	if (inode->datalayout == EROFS_INODE_CHUNK_BASED)
-+		return inode->u.chunkformat & EROFS_CHUNK_FORMAT_48BIT;
-+	if (is_inode_layout_compression(inode) ||
-+	    inode->u.i_blkaddr == EROFS_NULL_ADDR)
-+		return false;
-+
-+	/* The device base is unknown and an inline tail may spill to disk. */
-+	if (S_ISREG(inode->i_mode) && erofs_sb_has_48bit(inode->sbi))
-+		return inode->u.i_blkaddr >= UINT32_MAX;
-+	return !erofs_flat_blkaddr_fits(inode, erofs_inode_dev_baddr(inode),
-+				       UINT32_MAX);
- }
- 
- static u64 erofs_inode_meta_size(struct erofs_inode *inode)
-@@ -1007,9 +1026,15 @@ static int erofs_prepare_inode_buffer(struct erofs_importer *im,
- 		if (!erofs_sb_has_48bit(sbi))
- 			return -ENOSPC;
- 		if (inode->inode_isize == sizeof(struct erofs_inode_compact) &&
--		    inode->i_nlink != 1)
-+		    inode->i_nlink != 1) {
-+			if (params->force_inodeversion == EROFS_FORCE_INODE_COMPACT) {
-+				erofs_err("file %s cannot be in compact form",
-+					  inode->i_srcpath);
-+				return -EINVAL;
-+			}
- 			inode->inode_isize =
- 				sizeof(struct erofs_inode_extended);
-+		}
- 	}
- 	inodesize = erofs_inode_meta_size(inode);
- 
-@@ -1636,6 +1661,10 @@ static int erofs_mkfs_create_directory(const struct erofs_mkfs_btctx *ctx,
- 	 * Directory on-disk inodes should be close to other inodes
- 	 * in the parent directory since parent directories should
- 	 * generally be prioritized.
-+	 *
-+	 * FIXME: Directory data blocks are allocated later.  A compact
-+	 * inode cannot encode a FLAT_PLAIN directory whose first block
-+	 * is at UINT32_MAX or above.
- 	 */
- 	ret = erofs_prepare_inode_buffer(ctx->im, inode);
- 	if (ret)
+ 	if (mkfscfg.omit_fsmeta && (source_mode != EROFS_MKFS_SOURCE_REBUILD ||
+ 			    dataimport_mode != EROFS_MKFS_DATA_IMPORT_DEFAULT)) {
+ 		erofs_err("--omit-fsmeta requires blob-index rebuild mode");
 -- 
 2.54.0 (Apple Git-157)
 
