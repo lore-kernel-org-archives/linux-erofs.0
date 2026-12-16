@@ -2,95 +2,93 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CBB6606A322
-	for <linux-erofs@archiver.kernel.org>; Wed, 16 Dec 2026 14:40:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E52C606A31D
+	for <linux-erofs@archiver.kernel.org>; Wed, 16 Dec 2026 14:40:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rOBRj3dQ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DvVojOir
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqGn43wMPz3chy;
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqGn44t89z3ckQ;
 	Thu, 17 Dec 2026 01:40:56 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a00:1450:4864:20::529" arc.chain=google.com
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a00:1450:4864:20::535" arc.chain=google.com
 ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797432056;
-	cv=pass; b=TCFYWusgnU0oyDjwBhK37flasN/BWW+1ZG6Q4YbWH/bP7CO7qmw6gD+onRzXyrt040zLhiUpQLDz843PVmPtBoKK1nk2K90azu5ObraR2CuB2aLsWXgY591P/N0+ITTIoSnXayZYqLWQKm/cIckQCREtUhWYHoB07FSWjsfDtbU1XFp/a5DUxOoW0DuxFYz2SNGscUHnTXREdDgvFpQq/lxHr72oG4r0PrcnogrVBOBmdzjG69BJa3nLOQcaEaByyV6DEGXgtDCcV8Jud27RFOaiB254zMwznboRd7VhrTD9SQTyJ/BZiD0VXcRxmBlXed/UIW4XBO/gTJkqemLJHA==
+	cv=pass; b=JETUBPXZIvzQ+beIjz0kpCGdx5HkZ6uvZduG+zDTWpeUE7C1d/ELA8pe48dKQ7a7/QYPqtkyp9vIsLsIPswaY/blt4WRv05N0l9wFuXb3PnBw6VTxenJcWA8/bEDxNdSK2EMLdeKAvL7OvTIhKh0765oTC3TnYK+T7L1CUfUqi9vAaLVpBUPm2c7aSvSy30bNKtgva8/QYowspf1NwhBpHCbkLa1CCBiqBOFM1udE9TbuinB/Zh9OGxQBfzvDDu7Lyo6sZPJCZEErDf9nNeb60hNc0fzlzKCcMcuY+ep6dOpFTim7cTM4xFUyYh2hXF6T6z5xP8IG87FEvA0Fwpwsw==
 ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
 	t=1797432056; c=relaxed/relaxed;
-	bh=eCL09UckN1/zc5v1FL6vDrvtba3kyZbzv+2PKYY2Wes=;
-	h=MIME-Version:From:Date:Message-ID:Subject:To:Content-Type; b=VLfHHTYoRnAOTBWJhCjX75m/RzcAo7JCmbdKlaoPmK6RnegqbvhccOMA6hdRzaraToKrl1bV8nKTpibMZk2xy1G8Ib4RfnSdIs3n8/1VMuuCufv1GlNY8KcmQwV7BYiR12jA1QjpPK2VXZ+U46a8MsDSpRZynqCIiQMkO1iPaQspDiyG3zyC7Msfa3SYy5moSmV1rKVT+fTIriaU7VSvQbgRXEPWrMrtcErSOjmi9gLL5Pl+6F6uLJ2NWFJUbZKCwYd3oKJqv+7gVe48bdrWUAxf3sS6enCkrlsdxUuNCTEqu8gwxUuYB0yAQIoBr1UVuLhY6XTGwfeqoJ8Obm+WGA==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rOBRj3dQ; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::529; helo=mail-ed1-x529.google.com; envelope-from=kartikeyporwal1106@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	bh=1Rb5PROjYIsRaZcntstGCxPjCV9jV6/DuHk7np4Mi1o=;
+	h=MIME-Version:From:Date:Message-ID:Subject:To:Content-Type; b=FKrTJDwiRQyzPTuzkTk72EJR8ycoYF3lwz3b8ESOmd8+fqb7B8P7m6oK9E2NIg4x3Si0F/zXe6EFQAI8ItBefyONQ1F/xqNVS9jLApmHD62reKR25smrle1PKShjt4Qh1gPw5xdTRs4EcEcC6dHgwwnrfBPhCF5TYjFwmPbMLwN1iWfrkKMEWtp4KlHrgfsP9EtYq8aaphw0f32kKGHTN9ngM+p/g4jm/Z7n7yDHVePPgQiJSIjhGD1Of4t6UzTGKBS9bEV+FxRedJU5JB/5ltYYOd9ZZWdO93f/5YeXns5WYfXKTQlKf6EtEnuO9wGJczkTR4v8hJB0b34iRqP76Q==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DvVojOir; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::535; helo=mail-ed1-x535.google.com; envelope-from=kartikeyporwal1106@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rOBRj3dQ;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DvVojOir;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::529; helo=mail-ed1-x529.google.com; envelope-from=kartikeyporwal1106@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-ed1-x529.google.com (mail-ed1-x529.google.com [IPv6:2a00:1450:4864:20::529])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2a00:1450:4864:20::535; helo=mail-ed1-x535.google.com; envelope-from=kartikeyporwal1106@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-ed1-x535.google.com (mail-ed1-x535.google.com [IPv6:2a00:1450:4864:20::535])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqGn30yw9z2yFC
-	for <linux-erofs@lists.ozlabs.org>; Thu, 17 Dec 2026 01:40:54 +1100 (AEDT)
-Received: by mail-ed1-x529.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso2397174a12.1
-        for <linux-erofs@lists.ozlabs.org>; Wed, 16 Dec 2026 06:40:54 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqGn3495nz3cfn
+	for <linux-erofs@lists.ozlabs.org>; Thu, 17 Dec 2026 01:40:55 +1100 (AEDT)
+Received: by mail-ed1-x535.google.com with SMTP id 4fb4d7f45d1cf-6c93c3accdaso145092a12.0
+        for <linux-erofs@lists.ozlabs.org>; Wed, 16 Dec 2026 06:40:55 -0800 (PST)
 ARC-Seal: i=1; a=rsa-sha256; t=1797432051; cv=none;
         d=google.com; s=arc-20260327;
-        b=Zl52u7wxgH5qLOyENW2F8Ouq9tSBTxw4bj8Wsr2q06tT9gdgd9fuoutWo6MyNz+5Qa
-         /mU/KVhm7ImEDFyH7Psqn4DXT3xuwyHjKMbfCwE2SVA11JRpn/5KDTHifK/2ZDKOBjFo
-         /Hyypy32/aGDdlyjP8KfO8klQQJD8H0SGjWQ5OcS1KU+ZyWqGDw/hwhdn7B6sH8eKETO
-         UKkwXRbl7uE7O5ivxUjHmGeuVCqT/pZuaNrsXkDGrMDldh5oS2tvvFcTZbG52wr7M+4D
-         oKNHOlj0xdbmjOXGcC4uywR6gMX3PUz2IVArai5KwxbT6m4MARuPn99Iqs8vxqjhLhFK
-         MQKg==
+        b=PfzUgHtC3G5To+qpOvKSP9+cBBlFDxgmlBpzXkkPR5FLH1Hrd5nYfLZzbfU0/P0DgD
+         uOZewXSTwfjS8ZGUKiDhoFa2RTDUAvzQrCeomBY999/XObP01Sxrb28szIzFzMQrwdD9
+         8ln/xoRAcGByOWjMFfqLFl6rojTpFWpE5Zj5300qbVW/mUd9iBaszogmjI8k6Kx2oHuq
+         U424SEFLbUDVL6c81z5QPOrnzxwbnGxwTNEReXDCWSmNF+d31XdSYKeFC3XDAOvA23pP
+         wdlClbMoKD14tMHlYnvl06b5OqXbLIL3Xgs1EtGAX1T7wn4crkPiZMXnxj7VzFLXne/j
+         T4oA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:to:subject:message-id:date:from:sender
-         :mime-version:dkim-signature;
-        bh=eCL09UckN1/zc5v1FL6vDrvtba3kyZbzv+2PKYY2Wes=;
+        h=to:subject:message-id:date:from:sender:mime-version:dkim-signature;
+        bh=1Rb5PROjYIsRaZcntstGCxPjCV9jV6/DuHk7np4Mi1o=;
         fh=wOhGMmq2KH+KOElLlPuS8ws9o9ArjDb4wH58JVHh4Vg=;
-        b=mYLMgpuBTZRjJTWRA1p+yYRVIsA++PVeP0/qDJL4n1MwBf/RAbjC/2eAzLgAU0z11Z
-         MzehwdFeL8IilABPlWbtnD6eN+aZ0W2apubBLyuP6Aj2zOu4h9iDdRvHk6JwbUA5dewg
-         aRLyU6THoD1tLLTvxXtCPdfZkJ3FVNNP+y8APP/gnJuY8eeTvU99ykp1n3+6Pt0Nt6oa
-         hq0CDTMGhpXWXm4rcZUQpnB+fc2ApfwLPcRr4UWp2JvxbUC/CEX/RKx6mKn1MC4+oNvl
-         aNND7WySAqX+KhX+GDbKXNEyRlsG2liSgfqLBbMQ07g83eNRI03mzag7qvRkBBET1AIu
-         lfjA==;
+        b=C8DPeboOkxdv/6bLQhxeLonGJ3l9NvdJoq8D/yDml+oP8z8vwUfwDVG6t9l4a+a7ig
+         K0TE3ISntL3c2GeAcCKX931AT3gZd6zPK0lXF+M7c6szCDmUuFEyI583eLo790mIYJLu
+         KQ8iVYzoAvOQqNPnbUF9ZnyTFNtK5v4DSGI1sp7DkLNt7HYmApTmdIt30zZOfyVnDJJS
+         YkgRZnIOF2WarsTThUiLO15FKTk5Rdz+7Rwea/ipfUoRW14nQ3aehX2Qeq851NLzzzwD
+         s9l38GewaSLA62aQ4pKduB5X142zjEVP9NkiMcpT6z/lBl3JP72ypW9Gfli95JocOwUM
+         myIw==;
         darn=lists.ozlabs.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797432051; x=1798036851; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:sender:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=eCL09UckN1/zc5v1FL6vDrvtba3kyZbzv+2PKYY2Wes=;
-        b=rOBRj3dQM7HFtc1JFvvIs65Mib8TZOj6MFi01UYVksFiwITymKysxm9HspNGixgR+9
-         2rYbLnnk/ZjFafF7Z+i2PpWx55E+BjXSYv6kg8NDHwrLCbescqVSpBrVRVV5FaKY2CdV
-         j/nk1g9JbnZzckECEyOwb5wRFg/ByqIkDKiE5Tm5oOTVGoL4jYDt5mvfx1G1nB6erESK
-         NtPM4e2F4pGDbSsVqilangRmhovrEeO1QSHrgoAn17XBLErm67R6YHBzclZajXKQadFM
-         kY1759z0yidjy2xMvGa0WqxLeRFwzZ/uJY+XpMTEyuKaZ2CG0B2mTbhouHYK4VVN3+e9
-         sxAQ==
+        h=content-type:to:subject:message-id:date:from:sender:mime-version
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1Rb5PROjYIsRaZcntstGCxPjCV9jV6/DuHk7np4Mi1o=;
+        b=DvVojOirLRXV41gJahsh4JI1RSvzu8AoT5mCSJTlkYUznp+YFfsR31tyCAxoX9Klyk
+         b0asw3ZUJYlYm6kyPu2yjUrAOy8sRBBiR/6MOeY23A3cMxGczNFe7zqZBtAIuR4OMm8O
+         Cm/mUj8AANScHbEoGtYm8KEd5k+yEo10qsxdUBgrHAcxjDk1IVceTk2+juevd5AdzO8r
+         9AN4IG5TA36D/wZaL8GmKRHMEgMETDAXH2fdwwQ/q6NNTAEB1YLaM73BDPcHR7CSEhnT
+         q7jPagbSXPvaEqkkNdk+9ph/1JHg8JKVfdC1TL8zZkmIZFtOH/+RHSYDsVYIVprUtlIr
+         FWuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797432051; x=1798036851;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:sender:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=eCL09UckN1/zc5v1FL6vDrvtba3kyZbzv+2PKYY2Wes=;
-        b=xSYOGSRXcpV/LaVk1owAqj4Zyf0IJUBcmQwyEIIzDPtstuwvmZWxKHcywivr8w2/7k
-         /8DS4k9QuoWxnekDYu41oZvlYB3iG0mvAQwhMUR5jIA0KT5bDjdWr3dV3CNni3tCVfOJ
-         wfMIXecwDYUuN+ok+8sE59cgZsoTqSOvXupKHIrxMFjxmIfqJ+D6hq6S5tiW11fsI9fD
-         wXdQPyjjhvACorKCUyh/T+G4FinLTvROFyeHG63+DaZfefEANSTyA01KDhjizByIMFXX
-         KOTSRUYOPQ0kndXfSZAjnf25qstGncsNHIz4ts+78xqLX0U2HUYnZJynQVb9I9Y6ZZgw
-         Mzig==
-X-Gm-Message-State: AB4q+uEvZ91A0Z7+XZx+oV25GaO5NQthH43yhO27Vp1SUcT7kxZ3K5uN
-	ckI3lRKPjpHcipiKeElPJMTX+HYMDpU+4EVonuzY7KmGbxtfAmjd7LpDYU+fEfY2D6eghCDm6Kk
-	QeRJMSMR+UKUEmkJU2fjMXXPx7J8F1i0pePN6
-X-Gm-Gg: AZFdTZe2bjOHQ0NwEqUGVjGb2C+3kpe3nNnn/jrYFe1J+43/dboyocr8QPB+72enuxO
-	k6sQiJz3yd0G+xUPyeGdcb8ox29LrD63PupXQfP3+IyaGw/hNbOrkWePqA63SeyCyJXLZbYGBVR
-	g3LPdGD0h97QaXgrPR73dP1dID0w2cv+9xXRug2R5RXkIOFkQJt/bWGcMrr9bppz5z2MsP7ti+9
-	YyePcDNDSaOCGgHwZw7XIpYqIJPOXNTjASYWKvKh5JGg9x3NJW8Adr8K1cNImmKckBtbZebP8iX
-	tc4y0ABEUknNH6rG7RNmHNB0qfwy5Mor/6XZqE9avrLPta5EPDDraiKKXt77yb5bbgHGugc2IQt
-	MeaQ1BAGxdRWHH6sdVGobeQ8LofPxyBl6IRs1ILatx0W4+s7I6kz9o7VMqbuY8bM8ENEAHmQsqU
-	dJUvWBwWFwY39EwMMjbqEzpQt+Cj8fXTuppGAC9g7KIWsOYvWmJh1C6nzaCQ2WvW/Ouui6bKiqf
-	pBu3Pt2NidyWzbybHjIvtwB9GE=
-X-Received: by 2002:a05:6402:2712:b0:6ca:743e:f29b with SMTP id
- 4fb4d7f45d1cf-6ca743ef463mr473502a12.36.1797432051047; Wed, 16 Dec 2026
+        h=content-type:to:subject:message-id:date:from:sender:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=1Rb5PROjYIsRaZcntstGCxPjCV9jV6/DuHk7np4Mi1o=;
+        b=WQSDEncUD3csim2uBuYLwxrE/MfILEv+Lci1LY5ut7c7vxx0Uiyqwfuws8MsSQh1NU
+         l6SZxQ6qhmHpgB2mVgvYEsV92J2qgqkBWjA7H4USNHb+4w7w4E+27tF+FJ1lN3PEGYn6
+         iqrCa56BWKOEd3iSGl1mdWaFragaPg3e7IuSoZnD/GYuSq7qvnM79NSzXS83Os4i3YUd
+         OowyL7RkKzNRjvNqn7uyQokQdN8rqBaDmPi2KaB4zGiDr/8YOCCj4MqXqumgq6Qh/UYe
+         VbxdKNtHPKnyEwzr1OOa2IjUUmNsRzwKYRSaR6TLX04Sk5AAPEhKxNmDmvbPun6mUFeA
+         QsyQ==
+X-Gm-Message-State: AB4q+uFy6TCJLZmjpgUTx2AWivsxPpnn74DHJa/a0EM8hCsncPeNvVkM
+	gmIv0RJrCNt/84zpmKKRf6GQDHboudZk+txJ7wfBZJ2WG1VjTcyA1TeQsZV6e0HuvIQYGOeeE/+
+	Dd1brnTvpM6SRVYiZLz6D8everGEOiEfpwHTZ
+X-Gm-Gg: AZFdTZe8vEa601tGY7TQz0OAsijFZQBFrQMpZtNuXbFNV/pgtypkgcA0qdKhpfCMO54
+	IsOski0kx3SV7lh/AHxoXvE2YeLWDZsVyJKXqrhaY5RFo1XS6XHhH9HbtreJ84BjFUEmD9g0fD1
+	1SkeviMpVLYz9axQ6g0khBnS5snI8YRAK8oAbJ1g9NDCd7Y3oRwoMYfiN17GH0xvkIH3ZcyyTkb
+	pQdAAUHDiUTfhGmJx/QQLvBOXqOJEKfoxrFmtOOgF4AFiy7BASshtpDjf5Opjo3XEoK2J9ErJUr
+	iaXdYe09iCGKebnMF3gvjaOOzGpymtJKBkz4w6PVv1wgoHLGMe/2jBQ/adg4/wz0o6xesBvZbrx
+	t2/Yipae22kBXxGnNo3xQW47hZs0acaSVPG7kWPNmvvpMvUZnFSLWIU5Ea+VlWVXYBpToXWiEoQ
+	0qZ/mz7fc8c1MJxH8sXGXFCM+5XoIaiHc/472YqCkpfxEJyNGS8OtnB2esFB6+AGEAxmlKCURM/
+	T6ZE/T48pAvhKN2wLa4SPVINzo=
+X-Received: by 2002:a05:6402:501d:b0:6ba:1355:1b3c with SMTP id
+ 4fb4d7f45d1cf-6ca92c6b6bfmr159123a12.16.1797432051091; Wed, 16 Dec 2026
  06:40:51 -0800 (PST)
 Received: from 115674048728 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 16 Dec 2026 06:40:49 -0800
+ HTTPREST; Wed, 16 Dec 2026 15:40:49 +0100
 Received: from 682589531870 named unknown by gmailapi.google.com with
  HTTPREST; Wed, 16 Dec 2026 08:40:46 -0600
 X-Mailing-List: linux-erofs@lists.ozlabs.org
@@ -106,16 +104,15 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Sender: kartikeyporwal1106@gmail.com
 From: kartikeyporwal1106@gmail.com
-Date: Wed, 16 Dec 2026 06:40:49 -0800
-X-Google-Sender-Auth: EJW48kWNVhYlKCgRrFVSHNd7O9U
-X-Gm-Features: Aa3M54o0evC-iOknv7qwtZ1adN6Hx9xZkafJ6o7u71zwt7EXY3hFMjusa0pg3hU
-Message-ID: <CAGdiOZi2sLdpNhJ4WWjSP=gZ32kNnFL7EWNz2GgnQYpkLQxNzA@mail.gmail.com>
+Date: Wed, 16 Dec 2026 15:40:49 +0100
+X-Google-Sender-Auth: cemPliUzTobN5_bpkumIQJpHAhs
+X-Gm-Features: Aa3M54rzvYdF0zKtbziyTvWkWidbRi9awcKMp6pb5jS34zH36qSB7DAWBwYzZQ0
+Message-ID: <CAGdiOZjNyyqMtWj1HdqUKva7BJAV9HRSRN4GVjP4h7wkiiQLyw@mail.gmail.com>
 Subject: =?UTF-8?Q?Google_Summer_of_Code_2026_project_enquiry_=E2=80=93_EROFS?=
 	=?UTF-8?Q?_filesystem?=
 To: linux-erofs@lists.ozlabs.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Spam-Status: No, score=-0.0 required=3.0 tests=BAYES_20,DKIM_SIGNED,
+X-Spam-Status: No, score=0.5 required=3.0 tests=BAYES_40,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
@@ -123,7 +120,7 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Hello EROFS filesystem team,
-I am Kartikey Porwal, a student interested in contributing to EROFS
+I am Priya Verma, a student interested in contributing to EROFS
 filesystem through Google Summer of Code 2026.
 I am particularly interested in operating system, containers, android,
 filesystems, agent sandbox, and I have been reviewing the technologies
@@ -140,8 +137,7 @@ I understand that participation and selection follow the official GSoC
 process.
 Thank you for your time.
 Best regards,
-Kartikey Porwal
-Integrated B.Tech=E2=80=93M.Tech, Computer Science and Engineering (Cyber S=
-ecurity)
-National Forensic Science University
+Priya Verma
+B.Tech Information Technology
+JSS University, Noida
 
