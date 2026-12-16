@@ -2,88 +2,88 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B8B4606A31D
-	for <linux-erofs@archiver.kernel.org>; Wed, 16 Dec 2026 01:31:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E8E8606A31D
+	for <linux-erofs@archiver.kernel.org>; Wed, 16 Dec 2026 06:41:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=od/wjB8X
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EV1MFpXc
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jpxGL0H6Nz3cJQ;
-	Wed, 16 Dec 2026 12:31:38 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::436"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797384697;
-	cv=none; b=Plj0BCP/rbeYJG5Y1axyTbyP7Nd8OPHZj72KMM/AJMCRA/lyG6lyZIq6wdOQb5kI826/Yz4wlgexAF9eQp6AhjeGb/tED4Vi5r7Ua5z2VTFnAj5cRNuVLrwxfUt+rA4df1yLN2m0O8ClVm3Zwo4Ue9b2XD1DoJ/sRk96eRGox7svlP6BqFSLYHsWnMxs/1yTwyCx0ALIyWJSGoi1JpwTa2mu0ae/vgsgvxv8qrLbInUK3NzKMd5K4BCyjY8RR7G0stg3H+VoUmQ7ZHqQnVHIeVyUM3Qg+lkSUMSYzCQrNkGiiHQwO6s1ibWOxTspINyVGKKvrkFWX4rl6wi4ux2mAQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jq47H56qyz3cLQ;
+	Wed, 16 Dec 2026 17:40:59 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::62a"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797403259;
+	cv=none; b=SIVQB8rBw6JQwCVilT6S69dwjeCSGY+IKxUa/j1e3S02VXRHtTgjmXNsT84kIarXOBVxM2FH9wrlUc5PMg2GtgVFo7feF0gkEIl22uapRW62oX1lSYat2g/Qp+T2RbCaIIvzxV7T0ZcaWNChA1Udxu8cV0jXibv1nd1kBEbVJmZFLXOeSLTCNdFcNFRzKT3Fz5NG8Fu/iMkOptdVvrKh08X1SEnQj7Bo22P/Fe+Og+FpbythpvLD7Ep2v2m8oaibkh+EopmdDenE6bQsvYc8nSIQpPZbcUi1S/DNV4ZD8c3Zw/bkUj1gdgRzmW+qzDuDPpKf3wS/vqSiCEsHiCnUIQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797384697; c=relaxed/relaxed;
-	bh=mhqn8105jYpSoTw3w2hTC7sEH/i0BR5DN+1Ex6FyCoI=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=SO0ynE2T21PkxxLTFhPc6nDON46hu2S+j4FwMeNjPVwN+AfVcXwcrD8ykUd9NUcZz/lkw2dPjmKrx62jJIKJ5OQjd72F1fiDzVrisCibam5IsiHuI1SUeyNmS6uxn8geKtoKsBzHGKSt7Dr7BD4B7jPvjxrlfXUsu7ONOnI5GLGZxaEEuvozSDJLauH/ulWW1MC/O1BUsFxmxjhY+/r887Qe0QZCua7oQIIecfdGFpWF6D/fVtLUsCjtearfon7Lp/Pi7V57CBJYFVivJ1i78DjxUCTZa1cGzyfyODTZxm8Zqkc9FezBUh4MWp1Wk8Dd9Fy+X6q+xg38QHcxjibjqQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=docker.com; dkim=pass (2048-bit key; unprotected) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=od/wjB8X; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::436; helo=mail-wr1-x436.google.com; envelope-from=xiang.gao@docker.com; receiver=lists.ozlabs.org) smtp.mailfrom=docker.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=docker.com
+	t=1797403259; c=relaxed/relaxed;
+	bh=4XJkl/bhFUX6rBTCkFaP6BYvtQZANitPiswP8wQaVn8=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=JvBrMjQeb7qJM4CTBRXpqjbPUOemgpNDUYf71+olmInc6tjesQex5QHhTAZtSm80mJ/jpnAYjIAfHPb8DKnK9xrF3YIxTtsC967laar2zc8HOpzoQdrNxF0InGCK4Wfm7CcvFJjsDBK7P2CcHIYVmI3gNkFK/U2PaIuoeHxM8Su5+mT0xpnNi39eIzYPAhXsDyYaWLPN5DGennVv9k3jXtoxmAVPdkCt3vNl56+/3hr+gS8Bz2+KdBeNl9hPOzYdAP+zL9uZifs3OxoDPTLo0jmmuPItfm9yvGqDbFBo4oQN81hN/8iDlEyAmG19lnB4T0mHfXztUsBrvrr4IlJSZg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EV1MFpXc; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::62a; helo=mail-pl1-x62a.google.com; envelope-from=qwjhust@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=od/wjB8X;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EV1MFpXc;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=docker.com (client-ip=2a00:1450:4864:20::436; helo=mail-wr1-x436.google.com; envelope-from=xiang.gao@docker.com; receiver=lists.ozlabs.org)
-Received: from mail-wr1-x436.google.com (mail-wr1-x436.google.com [IPv6:2a00:1450:4864:20::436])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::62a; helo=mail-pl1-x62a.google.com; envelope-from=qwjhust@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-pl1-x62a.google.com (mail-pl1-x62a.google.com [IPv6:2607:f8b0:4864:20::62a])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpxGJ3tzVz2xgv
-	for <linux-erofs@lists.ozlabs.org>; Wed, 16 Dec 2026 12:31:36 +1100 (AEDT)
-Received: by mail-wr1-x436.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so1130990f8f.0
-        for <linux-erofs@lists.ozlabs.org>; Tue, 15 Dec 2026 17:31:36 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jq47G1Kvdz3cLN
+	for <linux-erofs@lists.ozlabs.org>; Wed, 16 Dec 2026 17:40:57 +1100 (AEDT)
+Received: by mail-pl1-x62a.google.com with SMTP id d9443c01a7336-2f02f04a426so11631655ad.1
+        for <linux-erofs@lists.ozlabs.org>; Tue, 15 Dec 2026 22:40:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=docker.com; s=google; t=1797384693; x=1797989493; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mhqn8105jYpSoTw3w2hTC7sEH/i0BR5DN+1Ex6FyCoI=;
-        b=od/wjB8XiwSz+rMvli8TwFQ/16FSNnFXbJShEjLUzLE5MSGc72gLp0/tVDp+fEWZek
-         Qg35O6nasknEeSQDJy6YOBEdOYxjL8bcIMVj2la8WaNLl+PZtyl0R56Qz+M64KQFT/xf
-         1coyClTKGzrXGKGK0SNNuxE/K0O96J/8RTtIY0b75EZtRnQuQ7VHgdxJd1hcAFNP97WB
-         xK2VL7z/2IR+l/uU7VUznMELUJyMsbjxfdmSIxXq7cdYQ6+vKhnlsKoeVkfNu8UGz5Ew
-         zKp8r0R4UUgRw25CzfF8lXK/QnI+WXSG9pCxye7c8m7rOpLcGEcNhc3smGJk8w4ylBO4
-         vqGA==
+        d=gmail.com; s=20260707; t=1797403255; x=1798008055; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4XJkl/bhFUX6rBTCkFaP6BYvtQZANitPiswP8wQaVn8=;
+        b=EV1MFpXcThs/GBdzhznAg+vNNwGkwdD1FWQ4Hb96H4YoD2VhOFtl6VLhJwphVXsbgj
+         I9savwOKH8ClL2M5caRD1E8hgBvNRyd41JN5EYkpcQvLxDYvffASa9kGqKPg2gbEWwUl
+         7+/kHbLpst+PJaC8GXsSYzn91FZ0DvncTHqZwt3wNLGqVfkyYqqRaX/3mtCG+XkadQAu
+         iWOynND0qs+xm9vSMWObnbOSzTk+3RzjhP3LXcei4l+LsSu3bIu7jwBzFYQ2EGZtG/6N
+         3HSufgLQ4g/UudzcmKOO/P7bY0lrBHXsH4VcrnZ8WbS9xx1OtvEDSEMklY1vcXvGFGTK
+         AD3w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797384693; x=1797989493;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mhqn8105jYpSoTw3w2hTC7sEH/i0BR5DN+1Ex6FyCoI=;
-        b=qz0rXcILz8KATl94Xv4GIhd1oCORD66MXgcbaXB1Jp8tnCl0lHHd3619viBlb+HOGo
-         lG/OvnuQEuHT256SF/OIJcJloNa8+MiEVmenJVdpjtWC2fWBOPFl9WJzv97cBu+VhT4Q
-         MUyCdrI539kahmiHeYWYMvA8i0kbszCl2Ffr2FRAnVDjO+SezW43QOf4SyTCXIh9OoI9
-         buoMPvnFlwl2BVmxK5yzlG3DHxII7EVsYyyjlpR0Md9gR8cUaRSOSXZOzlJtUvGKkVFt
-         hzMgfUNt+eFj7iKMnjZYdojAquwC1BQE2VJiJjzOodmr8ok9iKBSOBtEv2y1RNWnclBo
-         gvTQ==
-X-Gm-Message-State: AB4q+uE2qBMgc9BX4nTzk9rRG/h9J1KIgy0x0g6dt6L0ixgnI3hbvLRC
-	jM5fqcqpWoT670pUHuX7Twsz+LEE0ONfEa5KGj+WXzt24/AfUb1bIiHanfIJcK0F29w5/mO5vme
-	6qkCN0Bs=
-X-Gm-Gg: AZFdTZcu9JoSopTqQ3pp8x4z+2l0eTOM70cSCSg+8vnra7ENjrDHC59mEqxhKxpcNzd
-	4hQlwsMYlLR7qVHDu2MLnMjnhGbcDUAz8LVS0brDHlDnX58qsFLWWynbQ6uH3EAE5GkbtC3D4Xa
-	isACJW0731qDlTBxRQUdFAaPo4GvjehaPQOahjRCXmBdAYWsc/+nLOfxFHUOLxUH8CONRuDQRUl
-	ACXtoF1cmhlNaGees+9y1oYpZ+ghpWdjFfbKwqpgnnTHUBsPZaxS/uIMvjYR2FW2j4Asrz6JLmg
-	/9svtp8iTfGUwZoxwl9FGaDH2SBZ6xHuREz8soBEmULZ9jef47dKUvBQ/U+zWcDwpGlW4G5KyvB
-	HOCwiybwE51hF+oJwZZRdFw5DWmtSUmdNrHKzLcewfMDeur8tbfk/4uOLW03zUk+2Z28JS58VJA
-	EC+Si+YJGJTB83KscHG+PcuI2BpW35qPDLSIay2xDMEmOCUyhvt/6fRzrpHxaKizdlBeWE8NTKI
-	YCYfJcHxplXDxkaX/UPTqGyALIJ2kdhOV4pk4PMGoxCrbpYgqFMP5F7445Ns7mozlYmOlczTOoj
-	yYIQBEZrZeAzkOyCmm0VC+dYh4LMRYx6SLtodEFFKkp8U/l7RtQchCR5Mtj2Myy9Ivj3Rc8L/U1
-	ycjKpb64o0Sdeb60CauDALGR/sTmvNLhKh50=
-X-Received: by 2002:a05:6000:288d:b0:48e:932:aefa with SMTP id ffacd0b85a97d-4ea5bf52775mr1782019f8f.26.1797384693238;
-        Tue, 15 Dec 2026 17:31:33 -0800 (PST)
-Received: from F7R9GP321C.fritz.box ([2a02:8108:8388:6600:9cb4:b033:e832:a0bd])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3280b0sm2194475f8f.39.2026.12.15.17.31.31
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 17:31:31 -0800 (PST)
-From: Gao Xiang <xiang.gao@docker.com>
-To: linux-erofs@lists.ozlabs.org
-Cc: Gao Xiang <xiang.gao@docker.com>
-Subject: [PATCH 12/9] erofs-utils: lib: use 8-byte chunk indexes for 48-bit block addresses
-Date: Wed, 16 Dec 2026 02:31:20 +0100
-Message-ID: <20261216013120.16138-3-xiang.gao@docker.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261216013120.16138-1-xiang.gao@docker.com>
-References: <20261216000300.89218-1-xiang.gao@docker.com>
- <20261216013120.16138-1-xiang.gao@docker.com>
+        d=1e100.net; s=20260707; t=1797403255; x=1798008055;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4XJkl/bhFUX6rBTCkFaP6BYvtQZANitPiswP8wQaVn8=;
+        b=mVvhCoMCghEZdl5Rd73Ac4Sn7vjIsMbbqYSW6eckF+tXb+maJ+4gwjy1NeodIG5V+t
+         x9W3BYmz/9OUsdO7SsRKKOqadLVu/UwtgZGiB4i1j/ErZe9Xdl2tWaTMXu4K85JmgnZT
+         +w0pLMCcPe/IuFwcIF58/ZHPVkD/7O2Cmbf4D5I/qo7mAIHCQrtXhRbpg10vb3F5cOY9
+         oPpO9yAeppkxpGARJklp61XJs29MZdEyEIdZ4X7zfEu9pdoEhkehnCkd37NRnykzuYjI
+         K2Ztw+OxEG4hZ/PmNgi6jNOrUMjEcLZ918KXIs5D28NZ3FK4ejkSHaVMCHrJ7DmM6bnY
+         h5+w==
+X-Forwarded-Encrypted: i=1; AL+hErFE0wGlOS/kyyTFbs6oJWuA+xk8FpQBOAuMryNFTZHrVMSaSD/N8TYAnYqEagGKtxQULfUAH+KcXGOHWw==@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uH7HYxa9JLOLzM5y0JDM232d/FI+qnZaVb98ILMVvUJjoxEBMs8
+	+6Hu0JmfwuE4qYzzRk29Jpw48duxxmu6wnihWcH373zKnn5SEm5RQ6pl
+X-Gm-Gg: AZFdTZeblKoVTIihyzvKY0yZuchsadKIp7nMX+fwDPf6/Q2WKvaEJIlPuE2lQ3RdbET
+	wBZox0oNNhVMHVeyPneBm/xlw3mV9inWQZE4i9Y8aSzjF/Ngf0y19BgYq5cZYsu5JbuAX06OnqR
+	Acxbgg34VWzc9m7w7KW6DL9YsXsLThwuKGh2hjQ+versgQRF/31YEIdcIli1YblGYucGWOzfZb2
+	qkP47JxvW1HEHYrjFplLtFK/WJKT6vLeF2srqbmmdLR/y82ZeMQKBN3D/gKpkaPU4NrOSwa36vU
+	TbRs/ViUK/otQWejjIkbVo6OSpQFsm6HawAwkbw6jT0mpCWccfDxfI7aOQ5j1O7YaYEhhhcXMWw
+	VXUJsKVF5lXmbxaGHbOQ5zlWvBc7scZrq9Har2DYThJ9TE8TSN9OLO7VAMO/3R3qXilb0ho0tw6
+	45zHzqOFYGopv8FWUJt/EMPOEks5cps8zigasa3hKo4EOsCvrvJEaEVaGfWSXG1lMSMQc9NmkxD
+	7bopWQcQ2dxTDufBp/JH+ZPLKiddi50DTrM3Tvj2s7zek6fldLd9KnnVRfwg/rqCU5Vq2s/nxYX
+	XVX0TKWWQcQc73g7ZnX295S6uCiDNvZkzqEJY37d/SKzE5n9of9N1h6NSXbNVtrImdMYgLeE18+
+	C7zzHIU9G
+X-Received: by 2002:a17:903:2acc:b0:2e4:b112:14d with SMTP id d9443c01a7336-2f51ffb33femr14765955ad.54.1797403255210;
+        Tue, 15 Dec 2026 22:40:55 -0800 (PST)
+Received: from qiwenjie-ThinkCentre-M760t.mioffice.cn ([43.224.245.241])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f511ee0c82sm33047475ad.45.2026.12.15.22.40.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 22:40:54 -0800 (PST)
+From: Wenjie Qi <qwjhust@gmail.com>
+To: xiang@kernel.org
+Cc: chao@kernel.org,
+	linux-erofs@lists.ozlabs.org,
+	linux-fsdevel@vger.kernel.org,
+	shengyong1@xiaomi.com,
+	qiwenjie@xiaomi.com,
+	qwjhust@gmail.com
+Subject: [PATCH] erofs: use dropbehind for buffered directio fallback
+Date: Wed, 16 Dec 2026 14:40:48 +0800
+Message-ID: <c4685429113c5cc45105a83c3d4203db5e92cbe3.1797402813.git.qiwenjie@xiaomi.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -96,149 +96,60 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Setting EROFS_CHUNK_FORMAT_48BIT alone still leaves a 4-byte block
-map in place.  As a result, block UINT32_MAX is interpreted as a
-hole and larger block addresses are truncated.
+From: Wenjie Qi <qiwenjie@xiaomi.com>
 
-Finalize the chunk format before reserving inode space.  Switch
-to 8-byte chunk indexes if a block address no longer fits in a
-4-byte block map, or return -EINVAL if -Eforce-inode-blockmap
-was specified.
+File-backed mounts can populate the backing file's page cache even when
+directio is requested. The backing file may lack direct I/O support, or
+its filesystem may choose buffered reads for individual requests.
 
-Fixes: d41a717721a2 ("erofs-utils: mkfs: support 48-bit block addressing for unencoded inodes")
-Assisted-by: Codex:gpt-6.3-astra
-Signed-off-by: Gao Xiang <xiang.gao@docker.com>
+For backing files advertising FOP_DONTCACHE, carry IOCB_DONTCACHE on
+directio requests so buffered fallback can drop newly instantiated
+image-cache folios after copying. Respect the backing filesystem's
+capability declaration, as internal callers such as NFSD do.
+
+Keep IOCB_DIRECT selection independent of FOP_DONTCACHE, so filesystems
+without dropbehind support retain their existing direct I/O behavior.
+Leave mounts without directio and the completion and error paths
+unchanged.
+
+Signed-off-by: Wenjie Qi <qiwenjie@xiaomi.com>
+Signed-off-by: Sheng Yong <shengyong1@xiaomi.com>
 ---
- lib/blobchunk.c      | 40 +++++++++++++++++++++-------------------
- lib/inode.c          |  8 +++++++-
- lib/liberofs_chunk.h |  2 +-
- 3 files changed, 29 insertions(+), 21 deletions(-)
+ fs/erofs/fileio.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/lib/blobchunk.c b/lib/blobchunk.c
-index 19010d0..968a6a0 100644
---- a/lib/blobchunk.c
-+++ b/lib/blobchunk.c
-@@ -293,7 +293,6 @@ int erofs_chunk_apply_deltas(struct erofs_inode *inode,
- 	inode->u.chunkbits = chunkbits;
- 	inode->u.chunkformat = EROFS_CHUNK_FORMAT_INDEXES |
- 		(chunkbits - sbi->blkszbits);
--	erofs_inode_fixup_chunkformat(inode);
- 	indexes = NULL;
- 	ret = 0;
- out:
-@@ -302,36 +301,40 @@ out:
- 	return ret;
- }
- 
--void erofs_inode_fixup_chunkformat(struct erofs_inode *inode)
-+int erofs_inode_fixup_chunkformat(struct erofs_inode *inode)
- {
- 	union erofs_chunk_index_slot *chunks = inode->chunkindexes;
--	unsigned int unit, src;
--	u64 extent_count;
--	bool _48bit;
-+	unsigned int unit, count, i;
- 
- 	if (inode->u.chunkformat & EROFS_CHUNK_FORMAT_INDEXES)
- 		unit = sizeof(struct erofs_inode_chunk_index);
- 	else
- 		unit = EROFS_BLOCK_MAP_ENTRY_SIZE;
- 
--	_48bit = inode->u.chunkformat & EROFS_CHUNK_FORMAT_48BIT;
--	if (_48bit)
--		return;
--
--	extent_count = inode->extent_isize / unit;
--	for (src = 0; src < extent_count; ++src) {
--		struct erofs_chunkitem *chunk = chunks[src].chunk;
-+	count = inode->extent_isize / unit;
-+	for (i = 0; i < count; ++i) {
-+		erofs_blk_t blkaddr = chunks[i].chunk->blkaddr;
- 
--		if (chunk->blkaddr == EROFS_NULL_ADDR)
--			continue;
- 		/* The all-ones address denotes a hole in a 32-bit index. */
--		if (chunk->blkaddr >= UINT32_MAX) {
--			_48bit = true;
-+		if (blkaddr != EROFS_NULL_ADDR && blkaddr >= UINT32_MAX)
- 			break;
+diff --git a/fs/erofs/fileio.c b/fs/erofs/fileio.c
+index e13293ec70de..3a410fce0fcd 100644
+--- a/fs/erofs/fileio.c
++++ b/fs/erofs/fileio.c
+@@ -53,9 +53,13 @@ static void erofs_fileio_rq_submit(struct erofs_fileio_rq *rq)
+ 	rq->iocb.ki_pos = rq->bio.bi_iter.bi_sector << SECTOR_SHIFT;
+ 	rq->iocb.ki_ioprio = get_current_ioprio();
+ 	rq->iocb.ki_complete = erofs_fileio_ki_complete;
+-	if (test_opt(&EROFS_SB(rq->sb)->opt, DIRECT_IO) &&
+-	    rq->iocb.ki_filp->f_mode & FMODE_CAN_ODIRECT)
+-		rq->iocb.ki_flags = IOCB_DIRECT;
++	if (test_opt(&EROFS_SB(rq->sb)->opt, DIRECT_IO)) {
++		/* Request dropbehind for buffered fallback where supported. */
++		if (rq->iocb.ki_filp->f_op->fop_flags & FOP_DONTCACHE)
++			rq->iocb.ki_flags |= IOCB_DONTCACHE;
++		if (rq->iocb.ki_filp->f_mode & FMODE_CAN_ODIRECT)
++			rq->iocb.ki_flags |= IOCB_DIRECT;
 +	}
-+	if (i == count)
-+		return 0;
-+
-+	if (unit == EROFS_BLOCK_MAP_ENTRY_SIZE) {
-+		if (cfg.c_force_chunkformat == FORCE_INODE_BLOCK_MAP) {
-+			erofs_err("%s requires 48-bit chunk indexes", inode->i_srcpath);
-+			return -EINVAL;
- 		}
-+		if (count > min_t(u64, UINT_MAX, SSIZE_MAX) /
-+			    sizeof(struct erofs_inode_chunk_index))
-+			return -E2BIG;
-+		inode->extent_isize = count * sizeof(struct erofs_inode_chunk_index);
-+		inode->u.chunkformat |= EROFS_CHUNK_FORMAT_INDEXES;
- 	}
--	if (_48bit)
--		inode->u.chunkformat |= EROFS_CHUNK_FORMAT_48BIT;
-+	inode->u.chunkformat |= EROFS_CHUNK_FORMAT_48BIT;
-+	return 0;
- }
- 
- s64 erofs_write_chunk_indexes(struct erofs_inode *inode, struct erofs_vfile *vf,
-@@ -690,7 +693,6 @@ int tarerofs_write_chunkes(struct erofs_inode *inode, erofs_off_t data_offset)
- 	 * after 1.9 is out.
- 	 */
- 	if (blkaddr > UINT32_MAX) {
--		inode->u.chunkformat |= EROFS_CHUNK_FORMAT_48BIT;
- 		erofs_info("48-bit block addressin enabled for indexing larger tar");
- 		erofs_sb_set_48bit(sbi);
- 	}
-diff --git a/lib/inode.c b/lib/inode.c
-index e16e738..34267f3 100644
---- a/lib/inode.c
-+++ b/lib/inode.c
-@@ -821,7 +821,6 @@ int erofs_iflush(struct erofs_inode *inode)
- 	} else if (is_inode_layout_compression(inode)) {
- 		u1.blocks_lo = cpu_to_le32(inode->u.i_blocks);
- 	} else if (inode->datalayout == EROFS_INODE_CHUNK_BASED) {
--		erofs_inode_fixup_chunkformat(inode);
- 		u1.c.format = cpu_to_le16(inode->u.chunkformat);
- 	} else {
- 		ret = erofs_inode_map_flat_blkaddr(inode);
-@@ -1022,6 +1021,13 @@ static int erofs_prepare_inode_buffer(struct erofs_importer *im,
- 
- 	DBG_BUGON(inode->bh || inode->bh_inline);
- 
-+	/* A 48-bit address can expand a block map to 8-byte indexes. */
-+	if (inode->datalayout == EROFS_INODE_CHUNK_BASED) {
-+		int ret = erofs_inode_fixup_chunkformat(inode);
-+
-+		if (ret)
-+			return ret;
-+	}
- 	if (erofs_inode_need_48bit(inode)) {
- 		if (!erofs_sb_has_48bit(sbi))
- 			return -ENOSPC;
-diff --git a/lib/liberofs_chunk.h b/lib/liberofs_chunk.h
-index 75bf367..e2259d0 100644
---- a/lib/liberofs_chunk.h
-+++ b/lib/liberofs_chunk.h
-@@ -26,7 +26,7 @@ struct erofs_chunkitem *erofs_get_unhashed_chunk(struct erofs_sb_info *sbi,
- struct erofs_file_delta;
- int erofs_chunk_apply_deltas(struct erofs_inode *inode,
- 			     struct erofs_file_delta *fdl);
--void erofs_inode_fixup_chunkformat(struct erofs_inode *inode);
-+int erofs_inode_fixup_chunkformat(struct erofs_inode *inode);
- s64 erofs_write_chunk_indexes(struct erofs_inode *inode, struct erofs_vfile *vf,
- 				 erofs_off_t off);
- int erofs_blob_write_chunked_file(struct erofs_inode *inode, int fd,
+ 	iov_iter_bvec(&iter, ITER_DEST, rq->bvecs, rq->bio.bi_vcnt,
+ 		      rq->bio.bi_iter.bi_size);
+ 	scoped_with_creds(rq->iocb.ki_filp->f_cred)
+
+base-commit: 43016d65d95cc0b3033f3eb46b3b2181f6c71cc4
 -- 
-2.54.0 (Apple Git-157)
+2.43.0
 
 
