@@ -2,84 +2,91 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8512606A33B
-	for <linux-erofs@archiver.kernel.org>; Fri, 18 Dec 2026 01:44:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC7CE606A32D
+	for <linux-erofs@archiver.kernel.org>; Fri, 18 Dec 2026 08:51:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=bp/1B4kD
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l6enOLRB
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jr9SY1wsGz2ylm;
-	Fri, 18 Dec 2026 12:44:45 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::430"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797558285;
-	cv=none; b=b/8BBiVXhpL6I2T+GT//1LNltlD491RvfC6zYUQ9YBJt4dNFZzJl0VXnoeTqdJUdCMKp83oPZAjNXxZ2VsVXJDSncheekPokE8jZ/Xoz97Q5tlDmY/1Gv004Pqzk2nNHRqWqowabGWMdY+hLRBBDGS7884II1hm5r9rTqA+vm29wxQWx+vA8PydQvU9G4wcku8/puAzDE6ZW4f+Zb//fuviYbNTaZ9md+43RdnqAl6npHtdN3ARCGhAea/KGZuvqB5+uT4BpTvViCfKu6jM4ebiYzpfEXQw0fdRrRKQnTBPhmNt0h16qYvcQDcAfi00iGPNJs7wi47LBsRdi0xvm3Q==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jrLwx72FBz3bZf;
+	Fri, 18 Dec 2026 19:51:29 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1031"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797583889;
+	cv=none; b=bhccS+el1jPy4XOpMynXFhW+FHKZP9fyBc9wHG5M22u6l4rkBl4B5s6n3JAv5pkQOY+0NM+7CNhyxNdEiCj2ts/+lPZNHBt0CyEIiriP6tLnh2UFBMZnL4JskRZN2AFdqMg4Ig0SC5B/f1nsgWN4owV529qgHDvGH3wcdNlgixa1BEPppMCrvUeXEocwmMALx/o6FMsfwVChGiqqI/XtTtZZ6Rc9f+zxC+n67r70tMsXJEJv7lGCOqoBTWhbfChupTUQyA7tdzf3NSOdqdaB/1CXNWuJSr8TvzWgKxjEc6wbFc7qPv634lZevBEcg8+xLIO15pyLFUA1Idf6kPRwaw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797558285; c=relaxed/relaxed;
-	bh=HvB3V0HZCOYH+PGKC5ESSxf7UwMbzBxCE1fPglt8LfY=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=HM6jpBOJxwneIdd6CyWw0qcDXYxacRXYPpbBGP8/Q0c+R6QCU9V+TQPoWTWv61q1sftPyf6NPF8p6hTAX5MrUXFz1JR0S/V2usagZHqgfYa6pyTlFlVtnVjt7+WYZEdlh6Iwdn1HvYsGXt1KSJLxszgl/eHfyj4/72ur61GUhhsjicIKQKJMkuTqHSMmUAZE4dqf1puYqzE8UPgxm5KcPc2BfWOKQk5LyXJFIpr3y0EXaFJDsmMZ2jpQp+RXmFgvnH18ty7KkgJGONCRG5d5SiU1stzre5C7xa0dVTNatMesxB/x4+mU5f14BSC7VPZoT1nqwKexn+0hHZu1GaNEFQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=docker.com; dkim=pass (2048-bit key; unprotected) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=bp/1B4kD; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::430; helo=mail-wr1-x430.google.com; envelope-from=xiang.gao@docker.com; receiver=lists.ozlabs.org) smtp.mailfrom=docker.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=docker.com
+	t=1797583889; c=relaxed/relaxed;
+	bh=xl/nArvyEvg0ubCLr5/l9SZfG6VCujRkFMF6uuGjKpo=;
+	h=From:To:Cc:Subject:Date:Message-Id:MIME-Version; b=JRupHYVzqZYattyVac+38oYyQiqUnyXI/l4de0UReVt1A/RDktXICMtQx7b9rexSe0Oh6rzvi8frahlKvPZLY9BSd4C30kAkvaZV+MtmJNQX0uZgW0WoAayTt40kn4HXzskO3SCD7fHjlXQmb9ApXWgDsyHfVsToyN4zA74zAEh5UOZ5QozFh4wNCGeHXBNMM3mbBmvjnQqLqiX1akueFbJK6qDjbmj+i9KBaDf4/tQQ9qvNX3ri432hz5gAn/wunpkPPnJO84J1YM1amkDPgO7FqawR8+fpJw9jlz1v97QShT8yf6LgjsGjqy0cQJpkZlOfwFp7UIkd6KBCtq0bUA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l6enOLRB; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1031; helo=mail-pj1-x1031.google.com; envelope-from=leeonion.muyu@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=bp/1B4kD;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l6enOLRB;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=docker.com (client-ip=2a00:1450:4864:20::430; helo=mail-wr1-x430.google.com; envelope-from=xiang.gao@docker.com; receiver=lists.ozlabs.org)
-Received: from mail-wr1-x430.google.com (mail-wr1-x430.google.com [IPv6:2a00:1450:4864:20::430])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::1031; helo=mail-pj1-x1031.google.com; envelope-from=leeonion.muyu@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-pj1-x1031.google.com (mail-pj1-x1031.google.com [IPv6:2607:f8b0:4864:20::1031])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jr9SW3wh7z2yk6
-	for <linux-erofs@lists.ozlabs.org>; Fri, 18 Dec 2026 12:44:42 +1100 (AEDT)
-Received: by mail-wr1-x430.google.com with SMTP id ffacd0b85a97d-4ed3146c1c5so184702f8f.0
-        for <linux-erofs@lists.ozlabs.org>; Thu, 17 Dec 2026 17:44:42 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrLww4093z2ynW
+	for <linux-erofs@lists.ozlabs.org>; Fri, 18 Dec 2026 19:51:28 +1100 (AEDT)
+Received: by mail-pj1-x1031.google.com with SMTP id 98e67ed59e1d1-3b970c6b56eso803180a91.1
+        for <linux-erofs@lists.ozlabs.org>; Fri, 18 Dec 2026 00:51:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=docker.com; s=google; t=1797558279; x=1798163079; darn=lists.ozlabs.org;
+        d=gmail.com; s=20260707; t=1797583886; x=1798188686; darn=lists.ozlabs.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HvB3V0HZCOYH+PGKC5ESSxf7UwMbzBxCE1fPglt8LfY=;
-        b=bp/1B4kD/iMPeKC0DZv3gKue8nsh0tXZBFhiPgrGSumdIA98vU5TTwTIlMcWWLuhRe
-         e8oovYOiCkE4A/p1hMlyrvkz8jcuYHTGzRLqd2WYzO5oV6ojvpR0fm1o2v+KAvWRFbtL
-         B0u446wT7CqULSKrzHFwbhmA/ikmHRx2QfqVMI3o6w8HHnTsXa7RcfhQcT3m43jxJhLi
-         qz+14z9mtGHyrtCTzfJCozHo84gdbNVRpGkvvE1DAGbM/ZpIfpdNQ0sxx5BI8gB6KYFo
-         LJUVhAeXKMHjoPVO0J0xtReAkeTLSdJ+liGgJbW1HKuhWNV1rs1gXA8tUCRMFBEdFA+i
-         dsMQ==
+        bh=xl/nArvyEvg0ubCLr5/l9SZfG6VCujRkFMF6uuGjKpo=;
+        b=l6enOLRBPmtMX46l4zSnAbUdbiNTosSYv+35SzqRZIxWqo0EhZNO1pqcP6bWNJVYr/
+         G9ZJRaI4jGvVOI7CymfJyuAXZ+VERo23f4vjLokPKkix06YPZphPWRc7uprErkMUiw4g
+         rMaLfB3bvtCdrRH/G/nGA3QJr1+ukf445UTxN3oASUHRjLY5YAZJejAtJCnWhTuSCit+
+         jq0CLrSjt5BsWg9p3tmbmuUFP/v2XYsJnCOoPziZmtVDdAW8Yv0OuUyWdpHCbo1mzgXl
+         5u94qm/IE8Kd17LGojFaMIFxrwV6qfCXRCWV4MiuXl587Ft/6ls8T0CYagYWpTiwLnwJ
+         OWqw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797558279; x=1798163079;
+        d=1e100.net; s=20260707; t=1797583886; x=1798188686;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HvB3V0HZCOYH+PGKC5ESSxf7UwMbzBxCE1fPglt8LfY=;
-        b=RgV2r1UNR/0qL6Cm6u8WG3E4b0YnOQzjbloIRmKjmseZR6jiuBQxCeJjbBGbLp00HM
-         IWiOjAWxEbhHIKDgF+z98aZiM+8Vggxfp9QG4XtY9bT8m1jsqPQxx6Ren25JRWO1GF62
-         XSjewMLjr/xBKdgEWeBcwVXB1ly2IKcwHymsHP06PBTOSgjY6Ir6MmGPa/0hvChAsAmb
-         XCz39O+64z7k5nwvXNMmp7lcwO1u1ikPPuHpeHgPN81HtDLwRdD3t6J03/KL2h/BIR7I
-         qkZ0TCzbQbfTxAIdn+DW3PNK7U/XdC9qC2NwZy80M1CkK4TYsBIq79BOIYQojEA3MBzY
-         FZdQ==
-X-Gm-Message-State: AB4q+uF1DznyDaBQjsCxOshYiHpj7mNCZiSncpDYO63ERJGYGduyZPqj
-	UGAiigNYzThrxfiqkIkC9pr+tG2JrAJcCMhbfPIpOujmJ4qzZEfYuRmG65Bm2wsQx05yB5pibwD
-	egFMRpwg=
-X-Gm-Gg: AZFdTZcDgAJWkIRUxtduzNQCUsMXYIgeMOoHP2leZE8I8Z5Uw7a1YK90fwF889nKQw4
-	VcLsgRnpVGMagthvWenIBLx3wRZDIzizqUni0jpMAC8kJtGG7VsZSY+peq+3C1XYmqU3gyFm8zT
-	fLotGrmWBo8ZDU5Q16eYDDElxCL5HKGEahWTKPB8k3i7FgtWx9C/yJCHvTPnaM5jhoVrqjQdFwW
-	hF91gxhcu+emuf/QoE+GO8vD3tCZtp6WjAuuOzMz8WcwIvbhVyXCUhVW1guRgtE2zKI55Z+a7cg
-	QxwimrliODlruL0QPsiKtHWjBY3vH6eDwaG9MW09arxgrDEIrK/7mcIIoZks11zcbRJ3y/bcTz6
-	q9fttpnffTiQzLBN9eUL8yjIEwbTbGtOKOcc1XlvDS8fWccZsANHqcl9lLrTyisJ99wewCzTbIO
-	7UCweQDhUUQW0/DzFo1yDuWo3V4QaBmVLb6zBn4A8gbXwVzWWjeQYaneuaddta2hFHBxAe+jb1O
-	P2SiHRiezKTtesB6doKEvyGsYHnd+70k4nD9LqENuQL/n66Ycte4TeIf9KLJUcImkwjs+17N348
-	0CzdBGub7Kh6pilYSTWrRnBZl+XG/Mq1oOrGJsBPu76SUnQGI6UId9ByOUhEedPqXHsWlNl0QAB
-	4tjD9dsA/N0GHUnkiamkco4Niaid2COugLThn
-X-Received: by 2002:a5d:5d88:0:b0:4aa:2bf2:4d98 with SMTP id ffacd0b85a97d-4ec1de58264mr5980324f8f.29.1797558279253;
-        Thu, 17 Dec 2026 17:44:39 -0800 (PST)
-Received: from F7R9GP321C.fritz.box ([2a02:8108:8388:6600:7df8:2c87:5eca:25ae])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb41f07ccdsm11622283f8f.3.2026.12.17.17.44.36
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 17:44:38 -0800 (PST)
-From: Gao Xiang <xiang.gao@docker.com>
-To: linux-erofs@lists.ozlabs.org
-Cc: LKML <linux-kernel@vger.kernel.org>,
-	Gao Xiang <xiang.gao@docker.com>
-Subject: [PATCH] erofs: avoid size truncation in erofs_readdir()
-Date: Fri, 18 Dec 2026 02:44:34 +0100
-Message-ID: <20261218014434.13003-1-xiang.gao@docker.com>
-X-Mailer: git-send-email 2.54.0
+        bh=xl/nArvyEvg0ubCLr5/l9SZfG6VCujRkFMF6uuGjKpo=;
+        b=zCg1VYBYh4uL6CjKa2QU80kfSeYUqIL42tTKIEFfQLu+SQ6OO2YKndP/y0f9ZdqVqw
+         0lpbwFv4p2UmdUZvfoyxl4GFycvkHbDty13hnN3smFGOfc7L7Uj8yts2VmQhP3KY2NFF
+         qI+rgIq4MIgaxMOML4nsW3Lg3cGCMIImx8EgJ6rwIo3dBuOijamnLSayK6tHFyO9D3RB
+         f9qgUnY7V35c/g+9lAemTxD2nafX8z6F9q+E/CqdD6ZExikaUXfhgPc8WhKjZr/CJaEM
+         inU2IVCFF2XdZSpnu0eTNl4mACoYx0zkFIpfEQJSnUs/IzRKm10jc2pHN9yZm8IHoQ3s
+         wUpA==
+X-Forwarded-Encrypted: i=1; AL+hErHlN33blEn6+fk1avNVFPI+B5teFSDrfhxXNMHBZy/+iTiQ+7J/29qf/ATOclkmvy4wyEKngZ5X4d6Acg==@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uH2j3HaTxXSu0WaHG+kWWX1A8AIULKn1Elbwymvh+Sy7LSrCPXv
+	yVRZbwibFZTCRWVaITbuBv854wCYvSUdNcV2rYI1csL+rhGvvtkarpQi
+X-Gm-Gg: AZFdTZcn17Gwu9c7abJnQiA4zznZvBARSgxNtHyqklX1hEQUTvuFM67m1zfY8wIxrRY
+	VUfg9oGm9ur1zlCv8mSKah3461zQIn5s9yNxTFxPW0ZvXo/OScnkCb6Io3yvQBtT8wtdQmCPCcd
+	RRACnftcOLzVuBOpYgorrAGQMwV4aj+k01+eqLCnruZ78WL5KlZUE0SppxGyVBaUHuEbSVfGhF4
+	cuTG3PdjgXsH/UI+JL7b9TlNn7OpaQOIhf270Cy4mX1mYQ4yUi2cRZwHvoLyeO4XoLZ/op3fmhA
+	yZ8GyGgIEo6tlZjvZtcjuT3v09rrTEwVMsCxUqRd8H93XQsU6kY6y2pzu4sVc3O3FEVxASGiVrV
+	QZr27HQzVXQB4W0gV2qv4EGI/FGkD8GL64++w5+rHZ2AgKoy8dat97hnNioq5Gr5XiwAThIuOP9
+	ztQtzqyACsva4TXzNbVnVM3v+hkHUdy7xnP2CGi7BUSwlHv0Fw97AOcSKc1rquuG9hJN73sBQ1k
+	3GbHTOnqcneei1ybx7Y/n3RTDWd0WRz7uEDXF7mfVpEsI+vaeVi2P8LfDC2+i4mS1piZsKF+n9d
+	tB9IQcs1jaQ9t51M7KZfKKc/pb6fFQAnuui3u70dIoOH8jqNmiudB5c6kmHgtnZsjMcObIUOKHd
+	Srg==
+X-Received: by 2002:a17:90b:1d51:b0:3b0:9984:18c9 with SMTP id 98e67ed59e1d1-3b9701ce139mr3477407a91.11.1797583885809;
+        Fri, 18 Dec 2026 00:51:25 -0800 (PST)
+Received: from server225.. ([39.170.101.209])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef72f71456sm10325921b3a.0.2026.12.18.00.51.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 00:51:25 -0800 (PST)
+From: Ping Li <leeonion.muyu@gmail.com>
+To: Gao Xiang <xiang@kernel.org>,
+	Chao Yu <chao@kernel.org>
+Cc: Yue Hu <zbestahu@gmail.com>,
+	Jingbo Xu <jefflexu@163.com>,
+	Sandeep Dhavale <dhavale@google.com>,
+	Hongbo Li <hongbohbli@tencent.com>,
+	Chunhai Guo <guochunhai@vivo.com>,
+	linux-erofs@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	Ping Li <leeonion.muyu@gmail.com>
+Subject: [PATCH] erofs: hide unsupported features in sysfs
+Date: Fri, 18 Dec 2026 16:51:20 +0800
+Message-Id: <20261218085120.3018611-1-leeonion.muyu@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -92,36 +99,88 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use erofs_off_t for the comparison so that erofs_readdir() advances
-to the next block boundary.
+The /sys/fs/erofs/features interface describes enabled kernel features,
+but attributes are registered even when their corresponding support is
+not built in.  This reports support for compression layouts in no-ZIP
+kernels and for long xattr name prefixes in no-XATTR kernels.
 
-Fixes: 5b5c96c63d5b ("erofs: simplify readdir operation")
-Signed-off-by: Gao Xiang <xiang.gao@docker.com>
+Advertise compr_cfgs, big_pcluster, compr_head2, ztailpacking and
+dedupe only with ZIP support, and xattr_prefixes only with XATTR
+support.
+
+Keep fragments available with either compression or XATTR support, since
+packed inodes are also used for long xattr name prefixes without
+compression.
+
+Fixes: 168e9a76200c ("erofs: add sysfs interface")
+
+Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
 ---
- fs/erofs/dir.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/erofs/sysfs.c | 24 ++++++++++++++++++------
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
-diff --git a/fs/erofs/dir.c b/fs/erofs/dir.c
-index a39489fe7df2..df04c3796538 100644
---- a/fs/erofs/dir.c
-+++ b/fs/erofs/dir.c
-@@ -98,7 +98,7 @@ static int erofs_readdir(struct file *f, struct dir_context *ctx)
- 			break;
- 		}
+diff --git a/fs/erofs/sysfs.c b/fs/erofs/sysfs.c
+index dfcec9376cd5..3723182759bb 100644
+--- a/fs/erofs/sysfs.c
++++ b/fs/erofs/sysfs.c
+@@ -86,30 +86,42 @@ static struct attribute *erofs_attrs[] = {
+ ATTRIBUTE_GROUPS(erofs);
  
--		maxsize = min_t(unsigned int, dir->i_size - dbstart, bsz);
-+		maxsize = min_t(erofs_off_t, dir->i_size - dbstart, bsz);
- 		/* search dirents at the arbitrary position */
- 		if (initial) {
- 			initial = false;
--- 
-2.54.0 (Apple Git-157)
+ /* Features this copy of erofs supports */
++#ifdef CONFIG_EROFS_FS_ZIP
+ EROFS_ATTR_FEATURE(compr_cfgs);
+ EROFS_ATTR_FEATURE(big_pcluster);
++EROFS_ATTR_FEATURE(compr_head2);
++EROFS_ATTR_FEATURE(ztailpacking);
++EROFS_ATTR_FEATURE(dedupe);
++#endif
+ EROFS_ATTR_FEATURE(chunked_file);
+ EROFS_ATTR_FEATURE(device_table);
+-EROFS_ATTR_FEATURE(compr_head2);
+ EROFS_ATTR_FEATURE(sb_chksum);
+-EROFS_ATTR_FEATURE(ztailpacking);
++#if defined(CONFIG_EROFS_FS_ZIP) || defined(CONFIG_EROFS_FS_XATTR)
+ EROFS_ATTR_FEATURE(fragments);
+-EROFS_ATTR_FEATURE(dedupe);
++#endif
++#ifdef CONFIG_EROFS_FS_XATTR
+ EROFS_ATTR_FEATURE(xattr_prefixes);
++#endif
+ EROFS_ATTR_FEATURE(48bit);
+ EROFS_ATTR_FEATURE(metabox);
+ 
+ static struct attribute *erofs_feat_attrs[] = {
++#ifdef CONFIG_EROFS_FS_ZIP
+ 	ATTR_LIST(compr_cfgs),
+ 	ATTR_LIST(big_pcluster),
++	ATTR_LIST(compr_head2),
++	ATTR_LIST(ztailpacking),
++	ATTR_LIST(dedupe),
++#endif
+ 	ATTR_LIST(chunked_file),
+ 	ATTR_LIST(device_table),
+-	ATTR_LIST(compr_head2),
+ 	ATTR_LIST(sb_chksum),
+-	ATTR_LIST(ztailpacking),
++#if defined(CONFIG_EROFS_FS_ZIP) || defined(CONFIG_EROFS_FS_XATTR)
+ 	ATTR_LIST(fragments),
+-	ATTR_LIST(dedupe),
++#endif
++#ifdef CONFIG_EROFS_FS_XATTR
+ 	ATTR_LIST(xattr_prefixes),
++#endif
+ 	ATTR_LIST(48bit),
+ 	ATTR_LIST(metabox),
+ 	NULL,
 
+-- 
+base-commit: 3d8a9611e776f9e6e28fa72138d7f98dac373fb7
 
