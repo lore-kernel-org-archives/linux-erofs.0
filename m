@@ -2,39 +2,42 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB915606A31A
-	for <linux-erofs@archiver.kernel.org>; Tue, 22 Dec 2026 09:35:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0A06606A31A
+	for <linux-erofs@archiver.kernel.org>; Tue, 22 Dec 2026 09:35:52 +0000 (UTC)
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtqkG1mB0z2ySY;
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtqkG3RYJz2ySV;
 	Tue, 22 Dec 2026 20:35:50 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=115.124.28.57
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=115.124.28.85
 ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797932150;
-	cv=none; b=XVZMTJbHak2PunPRsDwKM7SC3byhiyFjjTf+4sunGO20s3032h4O6ix5QTO0hoyNfaOv0KkS2sMBMGIkjal044e1lVwoVhLZ2PYRcZCWq6zashL4yhODfVVav/IWAKkOPiO4PpIpCgey2CzPTbZJfStFurxdTBaieTrtKaFEZmUOBc0l/F7/UJfHDzLgC2vSjuQPTC8WMgBqkZgddlH/SUXfQxr9kRDesVN6Jqmtn1naBDopx4SK2D2aZMU/aKIhqvQOdCp+apr5L2pF++z+wTfcbb3d9lWPbizBaT3waWyrYS2ck34C1tJc4OkeVHQjEfpWLl8P6gB+j81VLweFww==
+	cv=none; b=LmM5uwjis3f5hKRGrNmTw9wYpHDKRruRV5ua3Qx8HNtP7joPK5AkEG4DKjGP08ECdQ+Ark+/jiOXIeDFpPa8PpRK5RkBiDvu1Kc82IzJPo5CJ9Jt1w/C15KHxX92IhQ1yeFgJozAbbqlc+pXgwQWhFAg6F21tT/e7htr3TZw35TRIQ3WrttEV8rxcPCV/bX36aEsV0xunVZSpos4kHoS26rpeSi5ffSJGXW6jiaAMCChgIIsr5SmpTKPTUN2X9ZPAL/B7pfsT/bljCjyidCsx30YJw5IF+0ycCc6YVFDGuPsEndWj3kFOR6Ot7OTZ1kbhRJCsGFMJX1JGcUyC2n38Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
 	t=1797932150; c=relaxed/relaxed;
-	bh=zcH1Rkvu51ICxx7Xnv/8hjwL/I/VlFjY5otIjPLiU5k=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=T8Htvxv/LESyfvkbM/iM+RqomGgUHodNCwtXaHo/pQrF2k3AfCvr919yafpw3z8f4h4rVQQEP+EPA77niTtEZ/jNAewg2hJD0dd+i9gfXadVxn6tMwbcH6Ty8sB4I4UrWO35gX3M270kEVjmRCmWEo2PssyFXGE0W7Q5vlS89e7ya+5KrqrCCXzLP+VyjVBmwfTzcFL4ns7p/zdpjfqTxJSVgfbQYVF3CwOmEhrX/JdSeQqaE9P8GWhXsyB4TBW31+b95GYgrvnAQsM5O4QNEtE9vKXP5JTNK8LdUNa2iqGCjm4eiF4XDI036PUsGpTXDs9R74H06g2LYeVEORUo7g==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=cyzhu.com; spf=pass (client-ip=115.124.28.57; helo=out28-57.mail.aliyun.com; envelope-from=hudson@cyzhu.com; receiver=lists.ozlabs.org) smtp.mailfrom=cyzhu.com
+	bh=amF8UfYr8q9WMgq+VguQjSeb8Phuw+47CrjMA9umNvs=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version; b=AHKQUkWJE0811aIIeeFhX5vr5ip8WSBh+5d88MNcDE0xEDGcYK+mmc16jc9uoD7YM0N9dC3eTRGgDTkMupBJVbjcuIqkKz8wspz4gd2VjyYLPmGbuJxVAPRE1jufAUqZdLfkGEAJOvbqABSjBVEjkCsxQdxFSmmdwZs+hY98U7jCHoOuRqpaFV2/W7x5XU9vASz6cNWthhpWmtera8As/eOBUqDritVgDWnf952OrSVNrJHasL89fOluO/t6d+AhnvALmU8K+2YWot/dzLjh/d2dO6XHAVynUacNRtl9TRbWyA4As4geyUH4RusSMKBsniKz7wbWFOrYoTJxq+yzaA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=cyzhu.com; spf=pass (client-ip=115.124.28.85; helo=out28-85.mail.aliyun.com; envelope-from=hudson@cyzhu.com; receiver=lists.ozlabs.org) smtp.mailfrom=cyzhu.com
 Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=cyzhu.com
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=cyzhu.com (client-ip=115.124.28.57; helo=out28-57.mail.aliyun.com; envelope-from=hudson@cyzhu.com; receiver=lists.ozlabs.org)
-Received: from out28-57.mail.aliyun.com (out28-57.mail.aliyun.com [115.124.28.57])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=cyzhu.com (client-ip=115.124.28.85; helo=out28-85.mail.aliyun.com; envelope-from=hudson@cyzhu.com; receiver=lists.ozlabs.org)
+Received: from out28-85.mail.aliyun.com (out28-85.mail.aliyun.com [115.124.28.85])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtqkD66nnz2ySV
-	for <linux-erofs@lists.ozlabs.org>; Tue, 22 Dec 2026 20:35:47 +1100 (AEDT)
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00243569-0.000134509-0.99743;FP=9384131698817369336|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=hudson@cyzhu.com;NM=1;PH=DS;RN=3;RT=3;SR=0;TI=SMTPD_---.kTfKhPz_1797932139;
-Received: from HUDSONZHU-MC1.tencent.com(mailfrom:hudson@cyzhu.com fp:SMTPD_---.kTfKhPz_1797932139 cluster:ay29)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtqkD65tsz2ySN
+	for <linux-erofs@lists.ozlabs.org>; Tue, 22 Dec 2026 20:35:46 +1100 (AEDT)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0176861-0.0019974-0.980317;FP=9950402254301317040|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045023102;MF=hudson@cyzhu.com;NM=1;PH=DS;RN=3;RT=3;SR=0;TI=SMTPD_---.kTfKhQi_1797932139;
+Received: from HUDSONZHU-MC1.tencent.com(mailfrom:hudson@cyzhu.com fp:SMTPD_---.kTfKhQi_1797932139 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 17:35:39 +0800
+          Tue, 22 Dec 2026 17:35:41 +0800
 From: ChengyuZhu6 <hudson@cyzhu.com>
 To: linux-erofs@lists.ozlabs.org
 Cc: Gao Xiang <xiang@kernel.org>,
 	Chengyu Zhu <hudsonzhu@tencent.com>
-Subject: [PATCH 1/2] erofs-utils: oci: parse image references by manifest digest
-Date: Tue, 22 Dec 2026 17:35:36 +0800
-Message-ID: <20261222093537.97297-1-hudson@cyzhu.com>
+Subject: [PATCH 2/2] erofs-utils: oci: accept manifests without a mediaType field
+Date: Tue, 22 Dec 2026 17:35:37 +0800
+Message-ID: <20261222093537.97297-2-hudson@cyzhu.com>
 X-Mailer: git-send-email 2.51.0
+In-Reply-To: <20261222093537.97297-1-hudson@cyzhu.com>
+References: <20261222093537.97297-1-hudson@cyzhu.com>
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -56,116 +59,143 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Chengyu Zhu <hudsonzhu@tencent.com>
 
-For repo@sha256:<hex>, mkfs.erofs treats the colon as a tag
-separator and requests /v2/repo@sha256/manifests/<hex>.
+mkfs.erofs treats a single image manifest without the optional
+top-level mediaType as a manifest list and aborts the import.
 
-Use the digest for manifest lookup even if a tag is also present.
-Match containerd's digest syntax by requiring lowercase hexadecimal
-of the correct length for SHA-256, SHA-384 or SHA-512. Reject invalid
-digests before contacting the registry.
+Use the HTTP Content-Type to distinguish image manifests from indexes.
+When the header is absent or generic, check the JSON mediaType and,
+if omitted, distinguish the two by their members. Reject conflicting
+specific HTTP and JSON types.
 
 Assisted-by: Codex:gpt-6
 Signed-off-by: Chengyu Zhu <hudsonzhu@tencent.com>
 ---
- lib/remotes/oci.c | 51 ++++++++++++++++++++++++++++++++++++-----------
- 1 file changed, 39 insertions(+), 12 deletions(-)
+ lib/remotes/oci.c | 78 +++++++++++++++++++++++++++++++++++------------
+ 1 file changed, 58 insertions(+), 20 deletions(-)
 
 diff --git a/lib/remotes/oci.c b/lib/remotes/oci.c
-index 3180c70..9b36c4d 100644
+index 9b36c4d..1362fda 100644
 --- a/lib/remotes/oci.c
 +++ b/lib/remotes/oci.c
-@@ -1042,6 +1042,23 @@ out_auth:
- 	return ret;
+@@ -8,6 +8,7 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <strings.h>
+ #include <unistd.h>
+ #include <fcntl.h>
+ #include <sys/types.h>
+@@ -66,10 +67,10 @@ static inline const char *ocierofs_get_api_registry(const char *registry)
+ 	return !strcmp(registry, DOCKER_REGISTRY) ? DOCKER_API_REGISTRY : registry;
  }
  
-+static bool ocierofs_valid_digest(const char *digest)
-+{
-+	size_t len;
-+
-+	if (!strncmp(digest, "sha256:", 7))
-+		len = 64;
-+	else if (!strncmp(digest, "sha384:", 7))
-+		len = 96;
-+	else if (!strncmp(digest, "sha512:", 7))
-+		len = 128;
-+	else
-+		return false;
-+
-+	digest += 7;
-+	return strspn(digest, "0123456789abcdef") == len && digest[len] == '\0';
-+}
-+
- /*
-  * ocierofs_parse_ref - Parse OCI image reference string
-  * @ctx: OCI context structure
-@@ -1051,22 +1068,26 @@ out_auth:
-  */
- static int ocierofs_parse_ref(struct ocierofs_ctx *ctx, const char *ref_str)
+-static inline bool ocierofs_is_manifest(const char *media_type)
++static bool ocierofs_media_type_is(const char *type, size_t len,
++				   const char *expected)
  {
--	const char *slash, *colon, *dot;
--	const char *repo_part;
--	size_t len;
-+	const char *slash, *colon, *dot, *digest;
-+	const char *repo_part, *repo_end;
- 	char *tmp;
+-	return media_type && (!strcmp(media_type, DOCKER_MEDIATYPE_MANIFEST_V2) ||
+-			       !strcmp(media_type, OCI_MEDIATYPE_MANIFEST));
++	return len == strlen(expected) && !strncasecmp(type, expected, len);
+ }
  
- 	if (!ctx || !ref_str)
- 		return -EINVAL;
+ static inline void ocierofs_request_cleanup(struct ocierofs_request *req)
+@@ -624,9 +625,11 @@ static char *ocierofs_get_manifest_digest(struct ocierofs_ctx *ctx,
+ 	struct ocierofs_request req = {};
+ 	struct ocierofs_response resp = {};
+ 	json_object *root, *manifests, *manifest, *platform_obj, *arch_obj;
+-	json_object *os_obj, *digest_obj, *schema_obj, *media_type_obj;
+-	char *digest = NULL;
+-	const char *api_registry;
++	json_object *os_obj, *digest_obj, *obj;
++	char *digest = NULL, *content_type = NULL;
++	const char *api_registry, *type;
++	bool infer_type, has_manifests;
++	size_t type_len;
+ 	int ret = 0, len, i;
  
-+	digest = strchr(ref_str, '@');
-+	if (digest && !ocierofs_valid_digest(digest + 1)) {
-+		erofs_err("invalid OCI manifest digest");
-+		return -EINVAL;
-+	}
+ 	api_registry = ocierofs_get_api_registry(registry);
+@@ -659,25 +662,55 @@ static char *ocierofs_get_manifest_digest(struct ocierofs_ctx *ctx,
+ 		goto out;
+ 	}
+ 
+-	if (json_object_object_get_ex(root, "schemaVersion", &schema_obj)) {
+-		if (json_object_get_int(schema_obj) < 0) {
+-			digest = strdup(tag);
+-			ret = 0;
+-			goto out_json;
++	curl_easy_getinfo(ctx->curl, CURLINFO_CONTENT_TYPE, &content_type);
++	type = content_type ?: "";
++	type += strspn(type, " \t");
++	type_len = strcspn(type, ";");
++	while (type_len && (type[type_len - 1] == ' ' ||
++			    type[type_len - 1] == '\t'))
++		--type_len;
++	infer_type = !type_len ||
++		ocierofs_media_type_is(type, type_len, "application/json") ||
++		ocierofs_media_type_is(type, type_len,
++				       "application/octet-stream") ||
++		ocierofs_media_type_is(type, type_len, "text/plain");
++	if (json_object_object_get_ex(root, "mediaType", &obj)) {
++		const char *declared;
 +
- 	slash = strchr(ref_str, '/');
- 	if (slash) {
- 		dot = strchr(ref_str, '.');
- 		colon = strchr(ref_str, ':');
- 		/* a dot or colon before the slash indicating a registry */
- 		if ((dot && dot < slash) || (colon && colon < slash)) {
--			len = slash - ref_str;
--			tmp = erofs_os_strndup(ref_str, len);
-+			tmp = erofs_os_strndup(ref_str, slash - ref_str);
- 			if (!tmp)
- 				return -ENOMEM;
- 			free(ctx->registry);
-@@ -1080,12 +1101,18 @@ static int ocierofs_parse_ref(struct ocierofs_ctx *ctx, const char *ref_str)
++		if (!json_object_is_type(obj, json_type_string))
++			goto invalid_type;
++		declared = json_object_get_string(obj);
++		if (infer_type) {
++			type = declared;
++			type_len = strlen(type);
++			infer_type = false;
++		} else if (!ocierofs_media_type_is(type, type_len, declared)) {
++			goto invalid_type;
+ 		}
  	}
  
- 	colon = strchr(repo_part, ':');
--	if (colon) {
--		len = colon - repo_part;
--		tmp = erofs_os_strndup(repo_part, len);
--	} else {
-+	repo_end = colon;
-+	if (digest) {
-+		/* The colon in the digest is not a tag separator. */
-+		if (!repo_end || repo_end > digest)
-+			repo_end = digest;
-+		if (repo_end == repo_part || repo_end + 1 == digest)
-+			return -EINVAL;
-+	}
-+	if (repo_end)
-+		tmp = erofs_os_strndup(repo_part, repo_end - repo_part);
-+	else
- 		tmp = strdup(repo_part);
--	}
- 	if (!tmp)
- 		return -ENOMEM;
- 
-@@ -1104,9 +1131,9 @@ static int ocierofs_parse_ref(struct ocierofs_ctx *ctx, const char *ref_str)
- 	free(ctx->repository);
- 	ctx->repository = tmp;
- 
--	if (colon) {
-+	if (digest || colon) {
- 		free(ctx->tag);
--		ctx->tag = strdup(colon + 1);
-+		ctx->tag = strdup((digest ?: colon) + 1);
- 		if (!ctx->tag)
- 			return -ENOMEM;
+-	if (json_object_object_get_ex(root, "mediaType", &media_type_obj)) {
+-		const char *media_type = json_object_get_string(media_type_obj);
+-
+-		if (ocierofs_is_manifest(media_type)) {
+-			digest = strdup(tag);
+-			ret = 0;
+-			goto out_json;
+-		}
++	has_manifests = json_object_object_get_ex(root, "manifests",
++						  &manifests);
++	if (ocierofs_media_type_is(type, type_len, OCI_MEDIATYPE_MANIFEST) ||
++	    ocierofs_media_type_is(type, type_len,
++				   DOCKER_MEDIATYPE_MANIFEST_V2) ||
++	    (infer_type && !has_manifests &&
++	     json_object_object_get_ex(root, "config", &obj) &&
++	     json_object_is_type(obj, json_type_object) &&
++	     json_object_object_get_ex(root, "layers", &obj) &&
++	     json_object_is_type(obj, json_type_array))) {
++		digest = strdup(tag);
++		ret = digest ? 0 : -ENOMEM;
++		goto out_json;
  	}
+ 
+-	if (!json_object_object_get_ex(root, "manifests", &manifests)) {
++	if (!(infer_type && has_manifests) &&
++	    !ocierofs_media_type_is(type, type_len, OCI_MEDIATYPE_INDEX) &&
++	    !ocierofs_media_type_is(type, type_len,
++				    DOCKER_MEDIATYPE_MANIFEST_LIST))
++		goto invalid_type;
++	if (!has_manifests ||
++	    !json_object_is_type(manifests, json_type_array)) {
+ 		erofs_err("no manifests found in manifest list");
+ 		ret = -EINVAL;
+ 		goto out_json;
+@@ -725,6 +758,11 @@ out:
+ 	ocierofs_response_cleanup(&resp);
+ 	ocierofs_request_cleanup(&req);
+ 	return ret ? ERR_PTR(ret) : digest;
++
++invalid_type:
++	erofs_err("unsupported or invalid manifest media type");
++	ret = -EINVAL;
++	goto out_json;
+ }
+ 
+ static void ocierofs_free_layers_info(struct ocierofs_layer_info **layers, int count)
 -- 
 2.51.0
 
