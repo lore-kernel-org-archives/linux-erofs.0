@@ -1,39 +1,67 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10C0D606A31A
-	for <linux-erofs@archiver.kernel.org>; Wed, 23 Dec 2026 05:25:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CFC7606A31A
+	for <linux-erofs@archiver.kernel.org>; Wed, 23 Dec 2026 09:14:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=deepseek.com header.i=@deepseek.com header.a=rsa-sha256 header.s=default header.b=NoO1a4yM
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=SCrjS7kx
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jvL6N4JSxz2y8F;
-	Wed, 23 Dec 2026 16:25:00 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=103.209.128.146
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798003500;
-	cv=none; b=NfXi247lTYY4is7dzn8+NG4SevII+m68Regsww58yCgUR8rB7Ax+hu8rtS3HhErG/CyFmv0ncUCNcq4MgjYlkVyaa7OVi3AOmQ0b6sBVAmtuBIyMkvUA8vjB8i6/JpwWdmrekTzZ6bkS4koeDuJIEyffY6TTexXFO5KVdrz4GM5JKKO9JucKUK8lYD1GCry8DnImwkkRHsUolCPN5Oeg2xnMJHFCO3V/0vHO8BcsrqXrF8tBUzT8jg3DnEUsjaXKmvcxaWKcxPTArrpYy6PAfajx80kBBSMIdUgZ4X1hLdbIGSb5xDqbnMHSk5QEm/RsBuELcz2odTPCe18u5M3laA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jvRBf65ZPz2yks;
+	Wed, 23 Dec 2026 20:14:02 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=203.205.221.245
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798017242;
+	cv=none; b=GM0H6GX7tGebY9V3tQbSoGNy1N4BsKaFSkCH7TsDkzIFmq4xBH7PpTEBC6t703VWpAx0GC/uUjKIcrfpMWsKc2n2IGeqyjE582BYuv9uhBRuJwztfq51/c461djf6gt0VLTW0CIcm28/phs+mu+d90SKqQZuor/yooJT4Wd+egBG3RSnEYOpB3k+5LBodG4v3kU2qZDwTNNi27dDiiIlxP3aoCUrVPvvwELOlxVMQQUAGeFm7No8l2ZdK00AJcYQ5VE7GYnXIuHohSKkkLTB6Wg4yXc6AiYbDQKNBAKKCboq+Ng5qxAlLXMDfy8TJT2ZQ7GC0NuD0/CYjxwUjKMY4Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798003500; c=relaxed/relaxed;
-	bh=noddXRofBs+KMYRHJNeWY7+S1MSpjEqkDGJ9djqUTF0=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=fCewf56JJ+U/cEl/Ht/q7VlKmpo2rhPnFcYTkSPqicvKtkLBM7wj5ssNXOgRu3iIQ1p31UKf6ZW9KKG0Ikc+q9iFF2BxLRPNvQM14NiftBf7BDXeGwhz7GEBV/+9Rn5g2INTAF7ZoxBMSUK1tFnIg/1tKDakaJJWZcADMIkIRvAQv2NEU+maur57OydQjKMTOT4D3msn1TbQBD58fmpUWcB+Qr26mJ3uQ2upTEW1hqfENN45lLoxy8E/UrunR1bSZkgVtLskhCGUZBGIuUoGRg3J322GTBqoKSbZKXXbbZqbTiQn5/T3T3KES6KlQIWryoSETDegxvYN8gsHdVmvcA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=deepseek.com; dkim=pass (1024-bit key; unprotected) header.d=deepseek.com header.i=@deepseek.com header.a=rsa-sha256 header.s=default header.b=NoO1a4yM; dkim-atps=neutral; spf=pass (client-ip=103.209.128.146; helo=mail-m128146.netease.com; envelope-from=sereno.xu@deepseek.com; receiver=lists.ozlabs.org) smtp.mailfrom=deepseek.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=deepseek.com
+	t=1798017242; c=relaxed/relaxed;
+	bh=BwolboQecCgIRzpH3mHHxRubZ6EafR80GBg76fstiEg=;
+	h=Message-ID:From:To:Cc:Subject:Date:MIME-Version; b=mkWG/bgUaGpxVh/bdQuNVDvi+iVViQ9xBXh+NImOHzhAK2pz8hGwsPb2qZjzaHJTmIzC7+Bm71MZiWJWRlIn57zqdCh1obfw1Do69y3kssH7YqUwa5jSrHUS9NiKBSLAM72VDx2JIbWLWTdRATLeGJYgZ5ZsyDOmtYWhpp8noNzjpYgNghpkDvD+3Zglu2OyPJJAgCBhiNkYRNSl1yBNAcHgxIGmEscCWJfa+6ch/Z3U/ptX2+P6m16jKoVIfSogqCYLhvxx+J/Y1IBRh+7nWYyYBLn+7GSUpLdPhj3p7AkENw7KwkhYwLGlyIl63twzSiq+JrzkKEddBZNqQ9NbAg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com; dkim=pass (1024-bit key; unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=SCrjS7kx; dkim-atps=neutral; spf=pass (client-ip=203.205.221.245; helo=out203-205-221-245.mail.qq.com; envelope-from=1294581453@qq.com; receiver=lists.ozlabs.org) smtp.mailfrom=qq.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=deepseek.com header.i=@deepseek.com header.a=rsa-sha256 header.s=default header.b=NoO1a4yM;
+	dkim=pass (1024-bit key; unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=SCrjS7kx;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=deepseek.com (client-ip=103.209.128.146; helo=mail-m128146.netease.com; envelope-from=sereno.xu@deepseek.com; receiver=lists.ozlabs.org)
-Received: from mail-m128146.netease.com (mail-m128146.netease.com [103.209.128.146])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=qq.com (client-ip=203.205.221.245; helo=out203-205-221-245.mail.qq.com; envelope-from=1294581453@qq.com; receiver=lists.ozlabs.org)
+X-Greylist: delayed 144 seconds by postgrey-1.37 at boromir; Wed, 23 Dec 2026 20:13:59 AEDT
+Received: from out203-205-221-245.mail.qq.com (out203-205-221-245.mail.qq.com [203.205.221.245])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jvL6J71Z3z30VL
-	for <linux-erofs@lists.ozlabs.org>; Wed, 23 Dec 2026 16:24:52 +1100 (AEDT)
-Received: from [192.168.18.91] (unknown [125.120.124.183])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71ef10746;
-	Wed, 23 Dec 2026 13:24:46 +0800 (GMT+08:00)
-Message-ID: <36c9a78a-2a56-4b1f-a666-9e718ec78961@deepseek.com>
-Date: Wed, 23 Dec 2026 13:24:45 +0800
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jvRBb486wz2yST
+	for <linux-erofs@lists.ozlabs.org>; Wed, 23 Dec 2026 20:13:59 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798017216; bh=BwolboQecCgIRzpH3mHHxRubZ6EafR80GBg76fstiEg=;
+	h=From:To:Cc:Subject:Date;
+	b=SCrjS7kxzjI08BE1CDGtOn5xXl0dWFwN62JsiOBnJJ+LyYyF2Cxe9T1LYmlJ/Hbfs
+	 jMDXGoRaP8GxN3oZWXJMU1Pdi7NO7EM5L4eT86kutO4FvkA5HeY14quaI2L3wgAq9M
+	 8FmgIal+XbZNsqlnNBr27ZVj3gVHZhpYQYWr8ZwA=
+Received: from FENGZELIU-MC2.tencent.com ([61.151.228.151])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id 295168CD; Wed, 23 Dec 2026 17:10:21 +0800
+X-QQ-mid: xmsmtpt1798017021tfvkvljhm
+Message-ID: <tencent_76EC54364FC316A425F73E2AAD556DBED509@qq.com>
+X-QQ-XMAILINFO: NbgegmlEc3JuglNBq6ajLJA/FlWTdwkk1v3kTPl4mxeIek4g9mzKgjE5NN+hQr
+	 y1nGjWlJLX7iY00KdQfHz9aT9Av9fJ6hTYln4Gxagpv6ITVbJkV4vJCqMNp0A6hyAk0FNtuQspe7
+	 nznMA1ZeOJBRqXO9bYuS0krVV8+xbMccbfdQVS6LQ7zBZmkfAkvbZJKjhSqmWlNK3ydyF0LJ7Z10
+	 05e7xr7u+4M2X5qwTD/GcHle2bs/2IQ37aKL9y71ghJCVn/RmJQuIpw4ElW/3Shvzd4Jx2i+TGE8
+	 6yvR/ON+SB8yTpRhIi6u3vkJRJd/WrA8S3UZ0Mk5DiiD0eYWSF+J41xrdfy8MYexAdZyah/MjDem
+	 H0DreIw5+rx2R1m9wyzFS5gOzgyGuuBlQsNi8de5RrOvuavRFgJIttYTDVEj6UujW8ARp3bI/G9J
+	 so7PNmvFeyD6gegYqq4P5RetV8MyPG1fF0mxb3P2j6C9v3Nmzl5cv+vKGbpOWUFfPjZgNF+qkhEX
+	 Vwty9rYlKLgpLXNLDd2Hce70niHc/Qe+R/WgYE/+MrUH7IKM+JzcpSvlB1RlSxXfFI8NdkopAGTL
+	 nfzXtPU5ZQ0xALGAJXVsn12kKg34E0pQsk/pkYyByKpvPHyWhhuv6u208EoJ3pxF+uceqPscVBdH
+	 R082GCFuojeex0eosYHyuoqU52MnVkA1a+qujp0Jy3/DNoQ0upya38D1E73S6gyiB3Jfnu1qvTQB
+	 JPIHijdWC+FSefJtqfgGC8trSs9xgcbYEU3QJle4+/r7iLbkB0Q0gy+57KyajoI9SPO9x1oi+gQk
+	 OEf8gEqlzmj8XRUBUa3Ucnu71hPqdpB0wA3kOraO3yH4N7o7bw9KJJx4tkjBJKcimUomhoB+gZuL
+	 ZCXbQFkTKOXrGm9tK+sBmY/6/heiZeWYvTbnsE6gLfHXEb5CPACg3xi4o6+s8ySgPDT+sy5Hg74n
+	 R4QRGd0+xXFm0WIhBcN8iyWMD5ndQYINLEwfK7mwI+H7R0I+vfxnST5Mz4lp9Z1HPoAaExcPs=
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+From: Fengze Liu <1294581453@qq.com>
+To: linux-erofs@lists.ozlabs.org
+Cc: Gao Xiang <xiang@kernel.org>,
+	Fengze Liu <fengzeliu@tencent.com>
+Subject: [PATCH] erofs-utils: lib: allocate non-regular tail data on main device
+Date: Wed, 23 Dec 2026 17:10:20 +0800
+X-OQ-MSGID: <20261223091020.71645-1-1294581453@qq.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -45,153 +73,51 @@ List-Subscribe: <mailto:linux-erofs+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] erofs-utils: lib: hide older layers below non-directory
- entries
-To: Todd Neal <tnealt@amazon.com>, linux-erofs@lists.ozlabs.org
-Cc: Gao Xiang <xiang@kernel.org>, Yifan Zhao <zhaoyifan28@huawei.com>
-References: <20261220153445.193965-1-tnealt@amazon.com>
-From: "wy.xu" <sereno.xu@deepseek.com>
-In-Reply-To: <20261220153445.193965-1-tnealt@amazon.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa2a15bee0703a3kunm4315cdb981026
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGR5IVkwZGB5JQkpJGkxCGFYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlKSU5VSklLVUpJT1VKQ0hZV1kWGg8SFR0UWUFZT0tIVU
-	pLSEtNT01VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=NoO1a4yM2ynbY4VERyjQomSLSwIw+/7UFsd3tT8040yz2STM7saXxbtDcyb/riImiJL2uQCBvsx/zXkA596GZQMV6L4vXSqPasWSihyud4ioV5bcCRZzHv+6EJY/wQxTnHV2LIXUWiwlV7Ft/syuWM2/iTpGqyhujp4eo6o/Jwk=; c=relaxed/relaxed; s=default; d=deepseek.com; v=1;
-	bh=noddXRofBs+KMYRHJNeWY7+S1MSpjEqkDGJ9djqUTF0=;
-	h=date:mime-version:subject:message-id:from;
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Fengze Liu <fengzeliu@tencent.com>
 
-On 12/20/26 11:34 PM, Todd Neal wrote:
-> overlayfs stops looking up older layers at the first entry that is not
-> a directory.  A directory recreated above a regular file or symlink
-> should therefore hide the directory contents of layers below that file.
->
-> Rebuild and incremental modes only treat a lower whiteout this way.  Any
-> other lower non-directory (regular file, symlink, device, fifo or
-> socket) is skipped instead, so contents of a directory further down are
-> merged back in.
->
-> Mark the merged directory opaque for any lower non-directory, as is
-> already done for whiteouts.
->
-> Fixes: 39147b48b76d ("erofs-utils: lib: add erofs_rebuild_load_tree() helper")
-> Fixes: f64d9d02576b ("erofs-utils: introduce incremental builds")
-> Assisted-by: kiro-cli:claude-opus-5.5
-> Signed-off-by: Todd Neal <tnealt@amazon.com>
-> ---
-> This shows up when merging container image layers with --ovlfs-strip=1.
->
-> Reproducer (no root needed; old must not be listed):
->
->    mkdir -p l1/x l2 l3/x
->    echo old > l1/x/old; echo f > l2/x; echo new > l3/x/new
->    for l in l1 l2 l3; do mkfs.erofs --quiet -Enoinline_data $l.erofs $l; done
->    mkfs.erofs --quiet --ovlfs-strip=1 merged.erofs l1.erofs l2.erofs l3.erofs
->    dump.erofs --ls --path=/x merged.erofs
->
-> Before: new, old.  After: new.
->
-> Stacking the same three images with overlayfs (as root) lists only new:
->
->    for l in l1 l2 l3; do mkdir -p m$l; mount -t erofs -o ro $l.erofs m$l; done
->    mkdir -p ovl
->    mount -t overlay overlay -o lowerdir=$PWD/ml3:$PWD/ml2:$PWD/ml1 ovl
->    ls ovl/x
->
-> Tested by comparing merged images (read back with fsck.erofs --extract)
-> against kernel overlayfs over the same per-layer images: every 3-layer
-> stack of {absent, file, symlink, whiteout, dir, opaque dir, dir with a
-> nested whiteout, whiteout plus dir in one layer} and every 4-layer stack
-> of {file, whiteout, dir, opaque dir}, 768 stacks.  36 stacks differed on
-> dev, all of this kind; none differ with this patch.  Incremental mode
-> (--incremental=data adding x/new over a base image with a file or
-> symlink x, stacked on an older x/old) leaked x/old before and does not
-> after.
->
-> A further 784 3-layer stacks mixing in char/block devices, fifos and
-> sockets, including partial merges kept as overlayfs lowers, differed in
-> 8 stacks on dev and none with this patch.  Incremental mode with a base
-> x of each of those types behaved the same way.
->
->   lib/rebuild.c | 28 ++++++++++++++--------------
->   1 file changed, 14 insertions(+), 14 deletions(-)
->
-> diff --git a/lib/rebuild.c b/lib/rebuild.c
-> index 36699d5..c112dc9 100644
-> --- a/lib/rebuild.c
-> +++ b/lib/rebuild.c
-> @@ -537,20 +537,19 @@ static int erofs_rebuild_dirent_iter(struct erofs_dir_context *ctx)
->   		if (ret)
->   			goto out;
->   		mergedir = d->inode;
-> -		if (erofs_inode_is_whiteout(&src)) {
-> +		if (!S_ISDIR(src.i_mode)) {
->   			/*
-> -			 * The upper directory hides this whiteout, but older
-> -			 * layers must stay hidden as well.  Mark the merged
-> -			 * directory opaque to stop both the current tree merge
-> -			 * and a later overlayfs merge.
-> +			 * The upper directory hides this whiteout or other
-> +			 * non-directory, but older layers must stay hidden as
-> +			 * well, as overlayfs stops its lookup here.  Mark the
-> +			 * merged directory opaque to stop both the current
-> +			 * tree merge and a later overlayfs merge.
->   			 */
->   			ret = erofs_set_ovl_xattr(mergedir,
->   						  EROFS_OVL_XATTR_OPAQUE,
->   						  "y", 1);
->   			goto out;
->   		}
-> -		if (!S_ISDIR(src.i_mode))
-> -			goto out;
->   		/*
->   		 * The lower directory is opaque, so layers below it must stay
->   		 * hidden.  Preserve that property on the merged directory.
-> @@ -746,15 +745,16 @@ static int erofs_rebuild_basedir_dirent_iter(struct erofs_dir_context *ctx)
->   	} else if (S_ISDIR(d->inode->i_mode)) {
->   		struct erofs_inode *inode = d->inode;
->   
-> -		/* the upper directory hides this whiteout */
-> -		if (ctx->de_ftype == EROFS_FT_CHRDEV &&
-> -		    erofs_nid_is_whiteout(dir->sbi, ctx->de_nid))
-> +		if (ctx->de_ftype != EROFS_FT_DIR &&
-> +		    ctx->de_ftype != EROFS_FT_UNKNOWN) {
-> +			/*
-> +			 * the upper directory hides this whiteout or other
-> +			 * non-directory, so older layers stay hidden too
-> +			 */
->   			ret = erofs_set_ovl_xattr(inode,
->   					EROFS_OVL_XATTR_OPAQUE, "y", 1);
-> -
-> -		/* update sub-directories only for recursively loading */
-> -		if (ctx->de_ftype == EROFS_FT_DIR ||
-> -		    ctx->de_ftype == EROFS_FT_UNKNOWN) {
-> +		} else {
-> +			/* update sub-directories only for recursively loading */
->   			erofs_remove_ihash(inode);
->   			inode->dev = dir->sbi->dev;
->   			inode->i_ino[1] = ctx->de_nid;
+In layered rebuilds with multiple blobdevs, importer_params.ddev_id_def
+is set to the current layer's external blobdev id (1, 2, 3, ...).  When
+an inode has only tail-end data, erofs_write_tail_end() allocates its
+tail block on ddev_id_def regardless of inode type.  For directories,
+whose dirents are metadata belonging to the main device, this encodes a
+non-zero device id in i_blkaddr; reading the dirents back then fails
+with "erofs_io: invalid device id 3" and an I/O error on 4+ layer
+images such as pytorch.
 
+Only regular file tail data should follow ddev_id_def; keep non-regular
+inode tail blocks on the main device (device 0), consistent with how
+directory data is allocated elsewhere in lib/inode.c.
 
-LGTM.
+Fixes: 54dd7ebd10b5 ("erofs-utils: mkfs: enable `--blobdev` for flat inode layouts")
+Signed-off-by: Fengze Liu <fengzeliu@tencent.com>
+---
+ lib/inode.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Reviewed-by: Wenyuan Xu <sereno.xu@deepseek.com>
-
-
-Thanks.
-
+diff --git a/lib/inode.c b/lib/inode.c
+index b8824e2..a499aca 100644
+--- a/lib/inode.c
++++ b/lib/inode.c
+@@ -1152,7 +1152,8 @@ static int erofs_write_tail_end(struct erofs_importer *im,
+ 				params->dirdata_in_metazone;
+ 
+ 			ret = erofs_allocate_inode_bh_data(inode, 1,
+-					in_metazone ? -1 : params->ddev_id_def);
++					in_metazone ? -1 :
++					(S_ISREG(inode->i_mode) ? params->ddev_id_def : 0));
+ 			if (ret)
+ 				return ret;
+ 			bh = inode->bh_data;
+-- 
+2.50.1 (Apple Git-155)
 
 
