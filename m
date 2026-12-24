@@ -2,109 +2,64 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4813606A31A
-	for <linux-erofs@archiver.kernel.org>; Thu, 24 Dec 2026 02:06:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1857606A31A
+	for <linux-erofs@archiver.kernel.org>; Thu, 24 Dec 2026 12:37:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aqrln.net header.i=@aqrln.net header.a=rsa-sha256 header.s=fm1 header.b=Li8fXSDn;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bzhNmwNN
+	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=KjwuYvTP
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jvsg80gn5z2ySH;
-	Thu, 24 Dec 2026 13:06:44 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=103.168.172.148
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798078004;
-	cv=none; b=DnYlXScC02rg3XXrkMlbSNWzXlHuu+xHT4Kd2cQIygC3h+4zJ1GOWU+OFYHZ9aQFqOYa7NEi+t1cHeZq5bqxFMF07l1ECbArFP0kmB4ECGQvNEFBDy25q/A/ceoEJQQjaw6diTJZWqMkz0HLuPYHH7AyE0yrKcc/hPyAZjXDxo56Vvgi1/2NbuzUCujUhanU4P3w83eMujIlfcxgBHESSaTS99/I+SAGjh11nZmtdR1CTWR0NJbi3A3a+yQ0gXmriTxiioj+Tu0yxHocku21BRYsRlyK2PjjXtEaxz1dsDs7x2eHgL2UAZDarvqK43C60TnFQNdWAGJy859T/eb+ZQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jw7gF0Frbz30DH;
+	Thu, 24 Dec 2026 23:37:45 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=185.67.36.66
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798115864;
+	cv=none; b=SGwxVMc6UbasEK4CXPd7XPpudQqFBoLYn8Ymg5obPlknPqjDvwWhS6AsniXHuvfeJJCqJ8e4A2WJNhT8JPByRul3X+it3o1EexnrLogk2YkQevFgrTNZ75jGZI7TadaP0TwybC4ODMPfOsoyIfbtGQMzpIWxH4WfHh2M/wVHzpQbC++kqxZsH6DaJWeFzAtQENZ136hBwEZMHFByLkHebcsisXr0QzFUPxWZDBVtvhHPdv5aRXfZo0p6kRl0xtoUmmYm5qRvjCF44es36dCrPwU242RuT0ZNOf6i+3Mt2o9uNpVO6pZYgKgz6aaEL2v5VK+LSdt8gA0VWvf/xKIdmg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798078004; c=relaxed/relaxed;
-	bh=nHqRz9zuYfMU250r//16JSUPFjr3/uIxLF9yvk43JWs=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=gyNz44kDmQrrdqOjzxldfoKwWjy4itVjGSFnFrH7GmTPi04VS3B8Rr+ugfVx6iPmkNft1KRArdJc2YNJuQkbIPvvAa7dmtYY+PtkIFmViKXUTx8JVFB0/+RRSoCqWbLQK7YCf5d+z226s8DG06c5JcknKDYdSqd/6zZhAVxEpGmFFwuXozb5Q1HwCapzCCgLlKnK8Gmz5zvGecNHYonuO1Vj5nwU/DBhyXthtEn1Rcbs00Z2JafP16+BIclbu3IYEYPCqDZgDao5Pq0Hd1mLfpIcJe9wECtwxhD0uKt/PhcU8NShwhEIlbCRnz0rHKNUx5VsIpN5PACN10fEvbGJxg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=aqrln.net; dkim=pass (2048-bit key; unprotected) header.d=aqrln.net header.i=@aqrln.net header.a=rsa-sha256 header.s=fm1 header.b=Li8fXSDn; dkim=pass (2048-bit key; unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bzhNmwNN; dkim-atps=neutral; spf=pass (client-ip=103.168.172.148; helo=fout-a5-smtp.messagingengine.com; envelope-from=alex@aqrln.net; receiver=lists.ozlabs.org) smtp.mailfrom=aqrln.net
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=aqrln.net
+	t=1798115864; c=relaxed/relaxed;
+	bh=uebv5bz6LA5yPW6L/QzC6HylvSda9ZXfK8/WMDBlOa0=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=StboAwuWEgTnkmniHeMtS43F6EobRbE4UDvmzpCjhGW3VwsCHg+Ns3nTOwSoTZ5hwJaPyWn5ory4uBgCkWUTvmUSmwJsUdvGU/uI48pc+aDW78nQujeEkGl8KXXEWQsiCCzzuySKqGeUWzS0ckQvG9PtmkH26k+uxZzdjW+xqK9g8vvuSSn6hHoy4FOWjtJ3j2TiepSYKrwc82+GXMwuru2doD9ZCHF2I5KC8lgl3PtRTCq4+a8B0wpRQYl1Uwk8Wwv30ZOLKlCB2dOi/46sGR80ehKv8frIqQybsylKBPnM3oeKwUg8z6/B1o/eybJk0Vo0OS5q6kMP8U35L+/B8w==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=posteo.de; dkim=pass (2048-bit key; secure) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=KjwuYvTP; dkim-atps=neutral; spf=pass (client-ip=185.67.36.66; helo=mout02.posteo.de; envelope-from=telans@posteo.de; receiver=lists.ozlabs.org) smtp.mailfrom=posteo.de
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=posteo.de
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=aqrln.net header.i=@aqrln.net header.a=rsa-sha256 header.s=fm1 header.b=Li8fXSDn;
-	dkim=pass (2048-bit key; unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bzhNmwNN;
+	dkim=pass (2048-bit key; secure) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=KjwuYvTP;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=aqrln.net (client-ip=103.168.172.148; helo=fout-a5-smtp.messagingengine.com; envelope-from=alex@aqrln.net; receiver=lists.ozlabs.org)
-Received: from fout-a5-smtp.messagingengine.com (fout-a5-smtp.messagingengine.com [103.168.172.148])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=posteo.de (client-ip=185.67.36.66; helo=mout02.posteo.de; envelope-from=telans@posteo.de; receiver=lists.ozlabs.org)
+X-Greylist: delayed 445 seconds by postgrey-1.37 at boromir; Thu, 24 Dec 2026 23:37:41 AEDT
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jvsg55fxGz2yS4
-	for <linux-erofs@lists.ozlabs.org>; Thu, 24 Dec 2026 13:06:40 +1100 (AEDT)
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.phl.internal (Postfix) with ESMTP id E6955EC00B8
-	for <linux-erofs@lists.ozlabs.org>; Wed, 23 Dec 2026 21:06:36 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Wed, 23 Dec 2026 21:06:36 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aqrln.net; h=cc
-	:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm1; t=1798077996; x=1798164396; bh=nHqRz9zuYfMU250r//16J
-	SUPFjr3/uIxLF9yvk43JWs=; b=Li8fXSDn1b4mD4vv3OXlVhlbbjWcHIZSVbl0c
-	a8hI1zCc+37oTneKxS7wdV8V/qxhq+qtZdFDnldfey8aVW4qi0y75qymQFZph6+3
-	B01OABDiZ+GnMGCqHzE3YH7dIafIaj6C7vFKSVvOl0GLb06150N7r5cCvlf7hjBV
-	Ki0apLDIt2XUhFxh6zkThlsc7ktOV+q2QIgUyS5un7Laul7uG3MYDfJ/jiGkfZ0x
-	KGPyxGFwoudfSJbYogxv0Vxe8mc3ZI7e4c06sYjUGtJCGm+MxxGOCjOiHUkKOdW1
-	e1ppiWa8ofwCzH78GeF8PgQYSbjDNFFgeT7yHCc2dO9eQ4W0w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798077996; x=1798164396; bh=nHqRz9zuYfMU250r//16JSUPFjr3/uIxLF9
-	yvk43JWs=; b=bzhNmwNN9G4H19bvzIZgP/c7xPzwLZr/HW8z85xwKfoE8dL3AQN
-	mqD+lIP+hBvCkos2LRaGv5nFyhI1rZ3isuYAWZlBHBNJ5J+IdE7DMjktXQgaVhdI
-	DZ9vJxib6faFjTHzgntwZ/p4tiKgoXlfoH7+2zEeytp6EajePtMMKmXuq30Wnuzm
-	mzjY0hdYdm2rkmECgdofNZtBYU5ckWPlo7WvG/IggCUpm9GGolUUMpZruVPGCNNd
-	UZOQj31colYVrodZJXqm1ylYvpEOzCWiJMv3B2tZJWpVJcpDxmdkObov3A6gaVlt
-	8TLgGQbn6wAN44xxaVib25Y60VGwkJPOUaQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=aqrln.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798077996; d=aqrln.net;
-	mf=PGFsZXhAYXFybG4ubmV0Pg==;
-	rt=PGxpbnV4LWVyb2ZzQGxpc3RzLm96bGFicy5vcmc+;
-	s=fm1:rsa-sha256:kJ9aGpnb3trBDdp2tHnzPmV8eBy5FIFZzk40DO0YHMHOIAU
-	YlHdI/17jS1ovBqJEbLJqtL7vo/m1BGVexg+EBshy22VjAxn8cNd0MSBIG1ssISW
-	YUBIObpt07GqT1kkvM/T7pDbgBDed3P4kFR2MGJFl/0665MEcUD5L8uEr64Ab0aZ
-	5pC+8Xz2ltNc70mfX99XY0dnXtVg98C0UyQI+gFf0puQ1AE/Rw/JPdFDsNZ/UkZ3
-	Eu0/BFjm1Mzu7PVscX0DItV4mOxZeg7Ys+7LNj7+15AOKxIJTnjnWMUNUS55C1aX
-	xE1VL94/p5at7jhSnHXa9ERMkOu6S5ue/V+CoRQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:+S2mOU9vi75HPnsJy5i3hv7dE4ajNsY9vxzHme+alxo=:TCDdjVv7cFOpUdBvVZ9EIsdTPTgRKJe1oqLamh/65iE=;
-X-ME-Sender: <xms:LH4sa3dD5rHf92kGaq1Yrp99mcaSsjD5OBqx5V4svlyXvqRJ-M66Ag>
-    <xme:LH4sa0qbLbVMcvD5HpdAY3Z0BLE7-GvDQcRhajur-qEm0ZR9bSovXbmr0JuCr4cLR
-    35lFHb_CALMuhRdS3QQWW6twZ7YNhqovxOAXcoWM4VIeQ2eY69VeqQ>
-X-ME-Received: <xmr:LH4sa96ipaaQ4nTM7C8Mw9aJtS0fMpjMdiP1n8HLEk-cA8LGJ5roT-uoB5CHVBHZZt5jfwk>
-X-ME-Proxy-Cause: dmFkZTGFlTLWK4A7uiWNj7i/CyjAgetchzgAB/b6qQle08EciCo0f6SxqDpjUndGOpOMwL
-    BDa4Hi2O73P/BQkA2228kbIYf8McPKULXrJN9jbkcO8AeeHeSz61W/4Vx0gzBUs5TJdbv+
-    zemEzbfx9d5wX8z+U2lkAQdr9rEiEE9k+x9pcioHvlkfh2afFO8nJsVN4hIuWPzrcdNDHv
-    xn2IQR0rw1uPYon1ihkj3pD533dvhUD0h3zBWyjcX5MZN7tn5eXiaYb+jOGf9wcHRcLjDI
-    gA134cj4eMz8Be0qSuksZbNeWr54COhZ8inktlQ22XKZjOuLsbDDBK5hQRaa9IuzPxOuli
-    BceZYZ7SqqThmvH8R6dFDE6TbpIu3UcSdyuAyUdwVRU306fMP3VKwlfFGtWxUD9imfBqAY
-    2Otk4m01mU8I/ooaBuUhu7AtiWmRIt/cYKLCGQhNItA38nZqNZh6L3ainKepWx8FEvy9GM
-    42WIWxYVs3c66AZnpOEwEQMIyjB+nbl5tGTnvYAjyaUy8qSfwAbEFY94gzghb6+hMrIgqX
-    BN8XhVZ9DRvrHX3ZjA46NXr7IBCnb8yR5wONln5oLo2EtqVmX2Np42wbchIO/dzi9Ijduu
-    dEeVlZ06qHIQj53i+IAuCp+1/pXY/xVQ+UzkpphOMPGfuEYzO+aZdBtHRIvQ
-X-ME-Proxy: <xmx:LH4saypQTFaR8n86Cp4DxrIQvqkuivVwjYCZ5Gy8Gp4Yga8GFaDk1w>
-    <xmx:LH4sa3hZnQtzP3-r01YsqQlhgjqgbOMstfPav2f03rvRZ7u_ZkB7dQ>
-    <xmx:LH4sa0JpkuVpeDAo6LZfLG8387qSxydX72VXQllzpEygcsi6sjmAng>
-    <xmx:LH4sa_Amk_yxKAvZxDr04OETMxW7izg5eWYBhhSssmcX7hMBCBTicg>
-    <xmx:LH4sa5JQM8waVKG2Yvu3FLDA74KMsf0SKqgNdJUsdU-SHIFtS4USKTau>
-Feedback-ID: i5f014983:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 23 Dec 2026 21:06:35 -0500 (EST)
-From: Oleksii Orlenko <alex@aqrln.net>
-To: linux-erofs@lists.ozlabs.org
-Cc: Gao Xiang <xiang@kernel.org>,
-	Oleksii Orlenko <alex@aqrln.net>
-Subject: [PATCH] erofs-utils: lib: fix buffer overflow in erofs_update_progressinfo
-Date: Thu, 24 Dec 2026 03:02:38 +0100
-Message-ID: <20261224020237.1441209-2-alex@aqrln.net>
-X-Mailer: git-send-email 2.56.1
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jw7g9241Hz2yjv
+	for <linux-erofs@lists.ozlabs.org>; Thu, 24 Dec 2026 23:37:39 +1100 (AEDT)
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id 1C66824010A
+	for <linux-erofs@lists.ozlabs.org>; Thu, 24 Dec 2026 13:30:08 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1798115408;
+	bh=uebv5bz6LA5yPW6L/QzC6HylvSda9ZXfK8/WMDBlOa0=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding:From;
+	b=KjwuYvTPFiCNLm6v2elLGajZNfTCEbPzqgje530JYiIPB4L048/OI5mJh2630O8fF
+	 ZZkz/HWv+cxkg5bcbPsEA5JZvQp6eTSZ8nz0ZZRlYI8eXe8vUTM/isZkYcQrzi99nU
+	 AMDRr02JSftS0F8MprxwmAd2z9XQP50V2ZuI5Gc9hVYASvrnelYFCTHlrva7zYLVyv
+	 Xl43IytDrj9WfO4Yw5LfZpbbicjpblCda6AEEY3NeuNorF88Uos1kgdsE+SaG1DDE3
+	 L2Hgm0piXgnvH328FaPuxntZmftbY7PNIMiPE/ScxzmjL15O8/Tm8QTJ2D265lfWZq
+	 HGMa1EzHAaKLg==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jw7VL5q3lz9rxR;
+	Thu, 24 Dec 2026 13:30:01 +0100 (CET)
+From: James Beddek <telans@posteo.de>
+To: linux-erofs@lists.ozlabs.org,
+	Gao Xiang <xiang@kernel.org>,
+	Chao Yu <chao@kernel.org>
+Cc: Yue Hu <zbestahu@gmail.com>,
+	Jingbo Xu <jefflexu@163.com>,
+	Sandeep Dhavale <dhavale@google.com>,
+	Hongbo Li <hongbohbli@tencent.com>,
+	Chunhai Guo <guochunhai@vivo.com>,
+	Sarthak Kukreti <sarthakkukreti@google.com>,
+	James Beddek <telans@posteo.de>
+Subject: [PATCH] erofs: fix interlaced pclusters shared at different in-block offsets
+Date: Thu, 24 Dec 2026 12:30:07 +0000
+Message-ID: <20261224122954.2736539-1-telans@posteo.de>
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -117,69 +72,181 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-erofs_update_progressinfo() formats the string into an 8 KiB buffer on
-the stack using sprintf (and not e.g. snprintf). When stdout is not a
-tty, erofs_trim_for_progressinfo() can return strings that overflow
-that buffer.
+Interlaced pclusters are stored rotated by the in-block offset of their
+extent, so their decoded data depends on pcl->pageofs_out.  Extents
+reading one pcluster at the same time share a single decoding, so if
+two extents reference an interlaced pcluster at different in-block
+offsets, one of them silently gets its data rotated by the difference,
+which then stays in the page cache.
 
-Print the string directly into stdout without the intermediate buffer.
+mkfs.erofs -Efragments (erofs-utils 1.8.6+) creates such sharing with
+its extent-based deduplication.  It was seen as two applications with
+near-identical libraries crashing at startup in a VM whose image was
+built with -zlz4hc -Eztailpacking -Efragments.
 
-Fixes: a134ce7c39a5 ("erofs-utils: mkfs: show per-file progress")
-Signed-off-by: Oleksii Orlenko <alex@aqrln.net>
+Don't attach a reader to an in-flight interlaced pcluster which is being
+filled for another in-block offset; let it use a pcluster of its own.
+Like inline pclusters, it isn't registered in managed_pslots, skips the
+managed cache and is freed after decompression, so split that out of
+from_meta as a new anon flag.
+
+Fixes: fdffc091e6f9 ("erofs: support interlaced uncompressed data for compressed files")
+Cc: stable@vger.kernel.org
+Signed-off-by: James Beddek <telans@posteo.de>
 ---
-One way to run into this that I know about is by using
-"mkfs.erofs --tar=f" and piping the output when the tar file has PAX
-headers with absurdly long names. I'm not sure if that is a bug on its
-own and those should be limited to PATH_MAX but they currently aren't.
+Reproducer (as root):
 
-Regardless, the intermediate buffer seems unnecessary because it's
-possible to vprintf to stdout directly.
+  mkdir -p src/a src/b mnt
+  head -c 8192 /dev/urandom > r
+  dd if=r bs=1 skip=4041 count=1 | dd of=r bs=1 seek=8137 conv=notrunc
+  { head -c 8192 /dev/zero | tr '\0' a; cat r; } > src/a/f
+  { head -c 8191 /dev/zero | tr '\0' a; printf b; cat r; } > src/b/f
+  mkfs.erofs -zlz4hc -Efragments img src
+  mount -t erofs -o loop,ro img mnt
+  bad=0
+  for i in $(seq 1000); do
+          echo 3 > /proc/sys/vm/drop_caches
+          cat mnt/a/f > /dev/null & cat mnt/b/f > /dev/null & wait
+          cmp -s src/a/f mnt/a/f && cmp -s src/b/f mnt/b/f ||
+                  bad=$((bad + 1))
+  done
+  echo "$bad of 1000 wrong"
 
- lib/config.c | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+On erofs dev (4df0770d6501) in an 8-vCPU QEMU guest, nearly every try
+came back wrong before; after, none in 15000 tries, also none with
+cache_strategy=disabled or readahead, and no reports on a debug kernel
+(KASAN, lockdep, PROVE_RCU).  Every kernel since v6.1 is affected.
+mkfs.erofs could also compare the offset when deduplicating.
 
-diff --git a/lib/config.c b/lib/config.c
-index 3470812..d72d4db 100644
---- a/lib/config.c
-+++ b/lib/config.c
-@@ -155,24 +155,22 @@ void erofs_msg(int dbglv, const char *fmt, ...)
+Sarthak's unmerged "erofs: bypass managed_pslots xarray when compressed
+cache and dedupe are disabled" adds a similar pcl->anon; I'm happy to
+rebase onto it.
+
+Developed with Claude (Anthropic's AI coding assistant), which analysed
+the bug, wrote the fix and ran the tests; I have tested it and reviewed
+manually as best I can.
+---
+ fs/erofs/zdata.c | 45 +++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 37 insertions(+), 8 deletions(-)
+
+diff --git a/fs/erofs/zdata.c b/fs/erofs/zdata.c
+index 412ff143370c..ea6816bc88c5 100644
+--- a/fs/erofs/zdata.c
++++ b/fs/erofs/zdata.c
+@@ -77,6 +77,9 @@ struct z_erofs_pcluster {
+ 	/* I: whether compressed data is in-lined or not */
+ 	bool from_meta;
  
- void erofs_update_progressinfo(const char *fmt, ...)
- {
--	char msg[8192];
- 	va_list ap;
++	/* I: whether pcluster is not registered in managed_pslots */
++	bool anon;
++
+ 	/* L: whether partial decompression or not */
+ 	bool partial;
  
- 	if (cfg.c_dbg_lvl >= EROFS_INFO || !cfg.c_showprogress)
+@@ -556,7 +559,7 @@ static void z_erofs_bind_cache(struct z_erofs_frontend *fe)
+ 	unsigned int i;
+ 
+ 	if (i_blocksize(fe->inode) != PAGE_SIZE ||
+-	    fe->mode < Z_EROFS_PCLUSTER_FOLLOWED)
++	    fe->mode < Z_EROFS_PCLUSTER_FOLLOWED || pcl->anon)
  		return;
  
- 	va_start(ap, fmt);
--	vsprintf(msg, fmt, ap);
--	va_end(ap);
--
- 	if (erofs_stdout_tty) {
--		printf("\r\033[K%s", msg);
-+		fputs("\r\033[K", stdout);
-+		vprintf(fmt, ap);
- 		__erofs_is_progressmsg = true;
- 		fflush(stdout);
--		return;
-+	} else {
-+		vprintf(fmt, ap);
-+		fputc('\n', stdout);
- 	}
--	fputs(msg, stdout);
--	fputc('\n', stdout);
-+	va_end(ap);
+ 	for (i = 0; i < pclusterpages; ++i) {
+@@ -742,7 +745,7 @@ static bool z_erofs_get_pcluster(struct z_erofs_pcluster *pcl)
+ 	return true;
  }
  
- unsigned int erofs_get_available_processors(void)
+-static int z_erofs_register_pcluster(struct z_erofs_frontend *fe)
++static int z_erofs_register_pcluster(struct z_erofs_frontend *fe, bool anon)
+ {
+ 	struct erofs_map_blocks *map = &fe->map;
+ 	struct super_block *sb = fe->inode->i_sb;
+@@ -766,6 +769,7 @@ static int z_erofs_register_pcluster(struct z_erofs_frontend *fe)
+ 	pcl->pageofs_in = pageofs_in;
+ 	pcl->pageofs_out = map->m_la & ~PAGE_MASK;
+ 	pcl->from_meta = map->m_flags & EROFS_MAP_META;
++	pcl->anon = pcl->from_meta || anon;
+ 	fe->mode = Z_EROFS_PCLUSTER_FOLLOWED;
+ 
+ 	/*
+@@ -775,7 +779,7 @@ static int z_erofs_register_pcluster(struct z_erofs_frontend *fe)
+ 	mutex_init(&pcl->lock);
+ 	DBG_BUGON(!mutex_trylock(&pcl->lock));
+ 
+-	if (!pcl->from_meta) {
++	if (!pcl->anon) {
+ 		while (1) {
+ 			xa_lock(&sbi->managed_pslots);
+ 			pre = __xa_cmpxchg(&sbi->managed_pslots, pcl->pos,
+@@ -806,6 +810,24 @@ static int z_erofs_register_pcluster(struct z_erofs_frontend *fe)
+ 	return err;
+ }
+ 
++static void z_erofs_put_pcluster(struct erofs_sb_info *sbi,
++				 struct z_erofs_pcluster *pcl, bool try_free);
++
++/*
++ * Interlaced pclusters are decoded by rotating the raw data by the in-block
++ * offset of the extent start, so extents sharing one at different offsets
++ * can't be filled from a single decoding.  Called with the pcluster lock held.
++ */
++static bool z_erofs_pcluster_offset_mismatch(struct z_erofs_frontend *fe)
++{
++	struct z_erofs_pcluster *pcl = fe->pcl;
++
++	if (pcl->algorithmformat != Z_EROFS_COMPRESSION_INTERLACED ||
++	    !pcl->length)
++		return false;
++	return (pcl->pageofs_out ^ fe->map.m_la) & (i_blocksize(fe->inode) - 1);
++}
++
+ static int z_erofs_pcluster_begin(struct z_erofs_frontend *fe)
+ {
+ 	struct erofs_map_blocks *map = &fe->map;
+@@ -845,14 +867,21 @@ static int z_erofs_pcluster_begin(struct z_erofs_frontend *fe)
+ 		fe->pcl = pcl;
+ 		ret = -EEXIST;
+ 	} else {
+-		ret = z_erofs_register_pcluster(fe);
++		ret = z_erofs_register_pcluster(fe, false);
+ 	}
+ 
+ 	if (ret == -EEXIST) {
+ 		mutex_lock(&fe->pcl->lock);
+-		/* check if this pcluster hasn't been linked into any chain. */
+-		if (!cmpxchg(&fe->pcl->next, NULL, fe->head)) {
+-			/* .. so it can be attached to our submission chain */
++		if (z_erofs_pcluster_offset_mismatch(fe)) {
++			/* decode this extent with a pcluster of its own */
++			mutex_unlock(&fe->pcl->lock);
++			z_erofs_put_pcluster(EROFS_SB(sb), fe->pcl, false);
++			fe->pcl = NULL;
++			ret = z_erofs_register_pcluster(fe, true);
++			if (ret)
++				return ret;
++		} else if (!cmpxchg(&fe->pcl->next, NULL, fe->head)) {
++			/* not linked into any chain, so attach it to ours */
+ 			fe->head = fe->pcl;
+ 			fe->mode = Z_EROFS_PCLUSTER_FOLLOWED;
+ 		} else {	/* otherwise, it belongs to an inflight chain */
+@@ -1374,7 +1403,7 @@ static int z_erofs_decompress_pcluster(struct z_erofs_backend *be, bool eio)
+ 	WRITE_ONCE(pcl->next, NULL);
+ 	mutex_unlock(&pcl->lock);
+ 
+-	if (pcl->from_meta)
++	if (pcl->anon)
+ 		z_erofs_free_pcluster(pcl);
+ 	else
+ 		z_erofs_put_pcluster(sbi, pcl, try_free);
+
+base-commit: 4df0770d65011cc5d96925561c8db5089f4d5b10
 -- 
 2.56.1
 
