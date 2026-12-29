@@ -1,60 +1,55 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFB31606A31F
-	for <linux-erofs@archiver.kernel.org>; Tue, 29 Dec 2026 03:44:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB60D606A31F
+	for <linux-erofs@archiver.kernel.org>; Tue, 29 Dec 2026 04:09:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dnj7tBG0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSDzOa6E
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jyzb90dtDz30VT;
-	Tue, 29 Dec 2026 14:44:05 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798515845;
-	cv=none; b=Ph1NKN2BouC1/6YCcH8peCRDDK6ysn4J7i/JlpSvxQ8jtg/REefEMAU0m7ve4meoNjefqQxqlEbr7KoGhKcYxuSFSfV2g3baDb+b9vKJpY9CnC9OFNvcBkcu+HsXjwr+kHmYe+0CoT4aj6zcRshKkWfaVJI4tsoLWgLG6lsSPbsb3Hv0Owyi/9PurwVZ7a6RZaV/G0SfdCxTiaGiPYTDzmIcozah+ADdS4YqsJBoyTfjeIkA5F2/iCNyTF7F9xsrdnFNLI0rHeSzVP6nk+1KRoRH6kpkICk9RYcpfLPKikFHHmJa4Gyx01IQOS9QA1aUmTD1yNFCB+m7E5zxozXsUw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jz0902Bgdz30WQ;
+	Tue, 29 Dec 2026 15:09:56 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798517396;
+	cv=none; b=ReogUJeTfDyiK2zQv9+mhho9bcn8AHqGUIEb+EMsapzzwMS4tz5b7F4BmW1GOu0MaHYpQSlw5hmxgsaBklhf9XhsYkBJlwygIVH1Gsed5SjH6WoE5sL02S0itdnZB5Ryn7sXKsV8ut6+33STKyf7oK5+svVhN6CnXXmHZeoYtWi2yBm5fK9aVjz3ZJX1rE/0wuk76rDgvjpxytwT5N0RNmJfbMbQerT91+J0JcSw0JQlxZ810WxW8HFR7cD3PtASj3MJGtYC5p2sIMZZaAYLxTVqXf/N+VPnDEQU2bYMR8HmhNNolYz6TH7PN6hCYTJ6boc7eSbAw1GOgzIuUun9ZQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798515845; c=relaxed/relaxed;
-	bh=wGotkJ+dgel85caV+gAYefE1LT5RFKjMgKsGpMRuymo=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=J8omQf3hE4k6Szyt0jNtEqMKosxrcGNoGrEAC6RVWCY7jkRmtKd43j238AJj9mPQMX9EeqNw9xyUApPVeCb13l8obCbCPzlGjTa7kj4cXXk4TYkoeS3ldYtt8yhHS+5ce3znCw7E98FcnynnnhJGvtT29meuvtpIrYV4kIlrNUCvUgLS4u7QdF7KffXH9omcsVO7Q7+m41nYw757hX9qz8gX4JdAKkD2tbQeyXjEMJnk+xYveYcJrGGPEaxFA8DYrS2/KUVxLpy8xzKhLeAiBkyHQSC2d8M5wp0vj7GdesMIkARs1gML6hPtdLr9QM9fTWLZbpz1V98qYqefrS6yEA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dnj7tBG0; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1798517396; c=relaxed/relaxed;
+	bh=D/K1gOBZ1wo9uhheGXhBmAf7ubanHs4hwgkWyzdOKhc=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=acFdq+YHytr1aw7lHeA0BAB9n6k0wK9LyL+n3/wnY1Lc7mUUjP2lpUTW0XzZEZRvHPTiEN1Tr2NDzOPvQWe3iX2kcYgT4e6V+6AGT9v3VJWzyRca6AQU3zeLkBwAk1J72SikWvSgFiBFDoehTLLkAQR8LT5O43WJvzhC/Ee6toxpf+uYZObWywfLcDXOJlnxiWkKNcRem8UUvVFU59hBjxV1krXuOXh58ZkfXrMPYt7FhWfFczbaEPEu82F99c45ZA1xMTiahSaR/I4vMiHqpqjEE0s+FHyYSWOpL48wq25Bo5E+gZTWBXBa+C1stJo1NHn4OPZQcWtElhczkFhHNA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSDzOa6E; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dnj7tBG0;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSDzOa6E;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jyzb64g11z2yPq
-	for <linux-erofs@lists.ozlabs.org>; Tue, 29 Dec 2026 14:44:02 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jz08z1ybLz30Tf
+	for <linux-erofs@lists.ozlabs.org>; Tue, 29 Dec 2026 15:09:55 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 696DB601D7;
-	Tue, 29 Dec 2026 03:43:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ECD61F000D9;
-	Tue, 29 Dec 2026 03:43:58 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 76FBD4379D
+	for <linux-erofs@lists.ozlabs.org>; Tue, 29 Dec 2026 04:09:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C895D1F000D9;
+	Tue, 29 Dec 2026 04:09:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798515839;
-	bh=wGotkJ+dgel85caV+gAYefE1LT5RFKjMgKsGpMRuymo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Dnj7tBG0pJ2bbXnxHOZFEjk1KA0nsh3ZblNn1LzHZYcja1C7p4j6Lw0NOT9VAISbZ
-	 cBcZH4iHp2g9Q0ZPam/tgmpCqpzYUSvM0iOu6rnbp4Ve1uPvT6+nssphK/qVmt/lwA
-	 SstrrgVBq/doUbZxx5UN+9dIEpURxT0mKo1qNPJyAem1V9dqJPyVNmztIWVdLPVSlG
-	 eGEax9BDGV1KcojK2JpzJLTBzOUX5Dz9BXgxzQfzgHN7IdOr7FNEx67MUR3nuTFQy2
-	 TzuSyDgPFgaOm2JIACBfv7VVRQzaVGWj8jvgCqXkYlxSudKGxXh+PDSjF5Xjgf/jnn
-	 LzB4LDBTt3Z5w==
-Date: Tue, 29 Dec 2026 04:43:54 +0100
+	s=k20260515; t=1798517392;
+	bh=D/K1gOBZ1wo9uhheGXhBmAf7ubanHs4hwgkWyzdOKhc=;
+	h=From:To:Cc:Subject:Date;
+	b=TSDzOa6EhFlljChN/dkodU3WoDkZfQ9UBgLXdfDbpVli1iOBAMZ+Tu0PohU2iU8W7
+	 hgISTXUF17M4b4dOGAHQ06pX59bJGbpaPHo6ePwdF5zq5BcitnqBK12Ybxbb24k86K
+	 95UvHlOEqZPD1ub8zceBUNsS8CPq8wTS0T1N0797LPi8woHbGv8Uq7W4VPlWJKj2Ag
+	 oyWRS3uQhHXK2pJg+avHRPOhjFRJ2BMb2mqjjh3ZkvuENDM86buceMgWbJU1RpMYNS
+	 1cAowNc4anDZnOWXwnqTepbyzdRnwhNLQ8pvJzUK+eHOZaPDG2PrxZidMWavDpT7lR
+	 CypKtLeO2s3Pw==
 From: Gao Xiang <xiang@kernel.org>
-To: Mikhail Malyshev <mike.malyshev@gmail.com>
-Cc: Gao Xiang <xiang@kernel.org>, linux-erofs@lists.ozlabs.org
-Subject: Re: [PATCH 04/16] erofs-utils: lib: release a non-directory job on
- every error path
-Message-ID: <azMsegRI2v6Jxu1J@MacBookPro.fritz.box>
-Mail-Followup-To: Mikhail Malyshev <mike.malyshev@gmail.com>,
-	Gao Xiang <xiang@kernel.org>, linux-erofs@lists.ozlabs.org
-References: <20261204083218.1068082-1-mike.malyshev@gmail.com>
- <20261204083218.1068082-5-mike.malyshev@gmail.com>
+To: linux-erofs@lists.ozlabs.org
+Cc: Gao Xiang <xiang@kernel.org>
+Subject: [PATCH] erofs-utils: tar: preserve directory markers for legacy entries
+Date: Tue, 29 Dec 2026 04:09:37 +0000
+Message-ID: <20261229040937.32126-1-xiang@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -66,83 +61,85 @@ List-Subscribe: <mailto:linux-erofs+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261204083218.1068082-5-mike.malyshev@gmail.com>
-X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mikhail,
+Trailing slashes are stripped from header and PAX paths before the NUL
+typeflag check, so legacy directory entries become regular files.
+Importing their children then fails with -ENOTDIR.
 
-On Fri, Dec 04, 2026 at 08:32:06AM +0000, Mikhail Malyshev wrote:
-> A non-directory job holds the source file opened for it, the inode's
-> spooled data, and, for a compressed file, its compression context,
-> whose segments may still be compressing on the workers.  Only
-> erofs_mkfs_job_write_file() released them, and not the context when
-> its first lseek() fails.  The other ways a job can end leak them:
-> 
->  - erofs_mkfs_handle_nondirectory() returns when
->    erofs_prepare_xattr_ibody() fails, before the data is written;
->  - erofs_mkfs_begin_nondirectory() returns without closing the source
->    when erofs_begin_compressed_file() fails;
->  - erofs_mkfs_go() returns -ECHILD and forgets the job when the job
->    worker has exited and the queue is full.
-> 
-> A context of its own then stays allocated, with its segments still
-> compressing on the workers from a source that may be closed; the
-> shared context (without compression workers, or with -Eall-fragments)
-> stays held, as it does when erofs_begin_compressed_file() fails on it.
-> erofs_mkfs_build_special_from_fd(), which builds the packed and
-> metabox inodes, also leaks its inode on its errors.
-> 
-> Release what a job holds in one place, erofs_mkfs_ndir_release(), on
-> every path, and let erofs_mkfs_go() own the job even when it cannot
-> queue it.  A new helper, erofs_abort_compressed_file(), drops a
-> compression context whose data will not be written: it waits for the
-> segments of a context of its own, frees what they produced and the
-> context, or releases the shared context, marked as failed, as
-> erofs_write_compressed_file() does on errors.
-> erofs_begin_compressed_file() uses it on its errors too, and
-> erofs_mkfs_build_special_from_fd() puts its inode on its errors.
-> 
-> Fixes: 9fa9b017f773 ("erofs-utils: mkfs: support fragments")
-> Fixes: dafce405358a ("erofs-utils: lib: introduce non-directory jobitem context")
-> Fixes: 93badc027964 ("erofs-utils: mkfs: handle early exit of the dfops worker")
-> Fixes: edd57fffa738 ("erofs-utils: lib: delay erofs_prepare_xattr_ibody()")
-> Signed-off-by: Mikhail Malyshev <mike.malyshev@gmail.com>
+Defer stripping trailing slashes until after decoding the entry type,
+including paths supplied by PAX and GNU long-name headers.  The common
+normalization loop also makes the pathname sentinel unnecessary.
 
-Thanks for your patches and sorry for late reply..
+Fixes: 84af3c8d5ddb ("erofs-utils: tar: handle NUL typeflag for legacy tar entries")
+Assisted-by: OpenCode:gpt-6.1-sol
+Signed-off-by: Gao Xiang <xiang@kernel.org>
+---
+ lib/tar.c | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-I applied some of your patches with refinements.
+diff --git a/lib/tar.c b/lib/tar.c
+index 113c690..093a90e 100644
+--- a/lib/tar.c
++++ b/lib/tar.c
+@@ -496,7 +496,7 @@ int tarerofs_parse_pax_header(struct erofs_iostream *ios,
+ 
+ 	while (p < buf + size) {
+ 		char *kv, *key, *value;
+-		int len, n, j;
++		int len, n;
+ 		/* extended records are of the format: "LEN NAME=VALUE\n" */
+ 		ret = sscanf(p, "%d %n", &len, &n);
+ 		if (ret < 1 || len <= n || len > buf + size - p) {
+@@ -533,9 +533,6 @@ int tarerofs_parse_pax_header(struct erofs_iostream *ios,
+ 					ret = -ENOMEM;
+ 					goto out;
+ 				}
+-				j = strlen(eh->path);
+-				while (j && eh->path[j - 1] == '/')
+-					eh->path[--j] = '\0';
+ 			} else if (!strncmp(kv, "linkpath=",
+ 					sizeof("linkpath=") - 1)) {
+ 				free(eh->link);
+@@ -791,7 +788,7 @@ int tarerofs_parse_tar(struct erofs_importer *im, struct erofs_tarfile *tar)
+ 	struct erofs_sb_info *sbi = im->sbi;
+ 	struct erofs_inode *root = im->root;
+ 	bool whout, opq, e = false;
+-	char _path[PATH_MAX + 1], *path = _path + 1;
++	char path[PATH_MAX];
+ 	erofs_os_stat_t st;
+ 	mode_t mode;
+ 	erofs_off_t tar_offset, dataoff;
+@@ -925,10 +922,6 @@ out_eot:
+ 			erofs_info("substituting '.' for empty filename");
+ 			path[0] = '.';
+ 			path[1] = '\0';
+-		} else {
+-			*_path = '\0';
+-			while (path[j - 1] == '/')
+-				path[--j] = '\0';
+ 		}
+ 	}
+ 
+@@ -1024,6 +1017,11 @@ out_eot:
+ 		goto out;
+ 	}
+ 
++	/* Preserve the directory marker until the legacy type is decoded. */
++	j = strlen(eh.path);
++	while (j && eh.path[j - 1] == '/')
++		eh.path[--j] = '\0';
++
+ 	mode = tarerofs_otoi(th->mode, sizeof(th->mode));
+ 	if (errno)
+ 		goto invalid_tar;
+-- 
+2.47.3
 
-But take this patch for example:
- - First the commit message is too long, it simply indicates it's
-   LLM-assisted, and hard to catch the main points (For many details,
-   it can just look into the code directly.)
-
-   I guess it'd be better to have a prompt like "following erofs-utils
-   commit message style";
-
- - "Assisted-by:" tag is missing, I hope some disclosure about this if
-   possible.
-
-> ---
->  lib/compress.c          |  61 +++++++++++++++++++---
->  lib/inode.c             | 112 +++++++++++++++++++++++++++-------------
-
-Take it as an example, I think this patches should be split into two
-patches at least: since it seems the one in lib/compress.c and the other
-in lib/inode.c is different.
-
-Anyway, the failure path is not currently prioritized on my side since
-liberofs is not a public library for now; I will apply the patches I
-picked first, and if you have more time, I hope the remaining ones
-could be polished a bit if possible.
-
-Thanks,
-Gao Xiang
 
