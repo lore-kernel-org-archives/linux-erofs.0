@@ -1,39 +1,39 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1875606A683
-	for <linux-erofs@archiver.kernel.org>; Tue, 29 Dec 2026 11:18:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD069606A31F
+	for <linux-erofs@archiver.kernel.org>; Tue, 29 Dec 2026 11:23:12 +0000 (UTC)
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jz9gX5lMQz2yrC;
-	Tue, 29 Dec 2026 22:18:32 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=115.124.28.66
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798543112;
-	cv=none; b=EcYWUw+U9872jrTMjhZ2NirmdcRFGreJxKKcw7Q5YExemEviO/iYGu8eAGNh5i3X+etYb89q11jxKamya9KrpR3aNBnSUFkdRCBF+e2+Xwuu7uZQQDZl5YU3Q/RS/Gmwulujpdr/ujX8ogb7yD4RmOfbcAyxjtLLHfm5hOIH33RTgNQkesvr5ANxOQJRKV5vGx0zEDNPq4y/cAtbFgi6fqLsNTgpny/DHMgwFfo/E3RvBZMQG0XnnuvFslWQ6pAJOzjooTQi/9iWjv+WVlLZlmT2hkiJIYcEeYAELvTnCry0+zzRqn97GIzs///2IUYuh45ZkQL9TkCaI83NyTQqyA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jz9mv2T19z3090;
+	Tue, 29 Dec 2026 22:23:11 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=115.124.28.55
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798543391;
+	cv=none; b=ImKiopX1eokwJzP7ydVP9wfIlJAc8wj5m6KfMTA6GJlMeRx1n8IZmu/PutQjrvoyLemLbSgu32oPMWU/YU/lbpxF24wUUbELzkZB0l4qjh/4uLqujMYAElSV/ZlhMd1qxQqKm8RpWokq4HqJqgD2mEfQAc3/gU66rqpzeXe3Fi4ysEwzYHHNTv9tNO48Px37d1wMNXK6SC7tSl3eYFXnlL84X3Eqc1n0tkqLrpFxdJ2qPxASi5pmwtscTc7nJRcKMfsiiQT/oGJLIumLfVFRP/Y+1C9fODrKqZq0v4AOtyVYxuNV9GGFXzHiIKW1k6NBc84JCqv+Z0per0lfenYmWA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798543112; c=relaxed/relaxed;
-	bh=sFrVELrVZwwoMaK0Tx4cJZKj/HUWCtkIUBizNuJR1w4=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=QeQ5l5BRl/uS7+oNm8xR0SEgEAGB5sBY0xsB5ficRF4mlfbsNqH3C8xatYSGLSavVCdab0nzNfNxJ2LdJRnyZdl7J3HCM2v6JiSEESCd5wFO/G6Nk/QO+YSmlzg4leAHd5rToRXlqYSVlAwuoSx3aEuXQZ9iV2jeW3SGqKm0eGo0/2rrqm9WO8P3WtArebiMgzbn3oiSXOtprG3W76YmLxK6eLZuHMi+UXb4Bw5LiQxeaq6SO4cso1AMSgZlJEqND0Gu7Ryj5xLkg1xxu5o7Z1cASusWnquYC5Z9S0Eb7MVOhLBaIQVW3uiDRn4lW+5ZWEbsxe7P7KCrUJzhVdrhMg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=cyzhu.com; spf=pass (client-ip=115.124.28.66; helo=out28-66.mail.aliyun.com; envelope-from=hudson@cyzhu.com; receiver=lists.ozlabs.org) smtp.mailfrom=cyzhu.com
+	t=1798543391; c=relaxed/relaxed;
+	bh=3Y07mIUg9XAgULOhOnQ+o0f99vuFMWlwCNGcYKt/ggA=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=nvCZ6xJoa5Mz7R7Dy+u8wZ82IanKzEUWsMfEZU8+NTQ9nwHAogUua5ZMTwRaAxUIGe9pFYRIODJGmo3FGD9Nny/33OqAFAkckSzXnBUE2IO2cUw/SGv6ZkxIRMHiPr15Yul2jQteLMMqascSCbWu2q9drISRxh361RBdBjbytX6g2wvH0IpSJMJqH4N8UTFOLMobgDXT62MnY2kmZw1020oyIUAyNnV3n4XA057sdAJGjEp6vzIWsARkPMQSkxrztBIN8UOtgFEXUUFUK5/Wt8ubZk1vhlBcAgh7GdlgG63tlGwcPjNvpVbDkKWDuD5kjuph+oLj/JEUr1vfRQFXUQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=cyzhu.com; spf=pass (client-ip=115.124.28.55; helo=out28-55.mail.aliyun.com; envelope-from=hudson@cyzhu.com; receiver=lists.ozlabs.org) smtp.mailfrom=cyzhu.com
 Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=cyzhu.com
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=cyzhu.com (client-ip=115.124.28.66; helo=out28-66.mail.aliyun.com; envelope-from=hudson@cyzhu.com; receiver=lists.ozlabs.org)
-Received: from out28-66.mail.aliyun.com (out28-66.mail.aliyun.com [115.124.28.66])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=cyzhu.com (client-ip=115.124.28.55; helo=out28-55.mail.aliyun.com; envelope-from=hudson@cyzhu.com; receiver=lists.ozlabs.org)
+Received: from out28-55.mail.aliyun.com (out28-55.mail.aliyun.com [115.124.28.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jz9gW0cnjz2yng
-	for <linux-erofs@lists.ozlabs.org>; Tue, 29 Dec 2026 22:18:28 +1100 (AEDT)
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.9191398|0.1744528;CH=green;DM=|AD|false|;DS=CONTINUE|ham_regular_dialog|0.00583631-0.000840164-0.993324;FP=6987458111772050902|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=hudson@cyzhu.com;NM=1;PH=DS;RN=3;RT=3;SR=0;TI=SMTPD_---.kYtSfTp_1798543098;
-Received: from HUDSONZHU-MC1.tencent.com(mailfrom:hudson@cyzhu.com fp:SMTPD_---.kYtSfTp_1798543098 cluster:ay29)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jz9mt1qMCz2yqN
+	for <linux-erofs@lists.ozlabs.org>; Tue, 29 Dec 2026 22:23:09 +1100 (AEDT)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.265499|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0445235-0.00421522-0.951261;FP=10261491694496695968|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032056217;MF=hudson@cyzhu.com;NM=1;PH=DS;RN=3;RT=3;SR=0;TI=SMTPD_---.kYoeA1S_1798543382;
+Received: from HUDSONZHU-MC1.tencent.com(mailfrom:hudson@cyzhu.com fp:SMTPD_---.kYoeA1S_1798543382 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Tue, 29 Dec 2026 19:18:18 +0800
+          Tue, 29 Dec 2026 19:23:03 +0800
 From: ChengyuZhu6 <hudson@cyzhu.com>
 To: linux-erofs@lists.ozlabs.org
 Cc: Gao Xiang <xiang@kernel.org>,
 	Chengyu Zhu <hudsonzhu@tencent.com>
-Subject: [PATCH] erofs: fix STATX_DIOALIGN for files using inode sharing
-Date: Tue, 29 Dec 2026 19:18:16 +0800
-Message-ID: <20261229111816.8002-1-hudson@cyzhu.com>
+Subject: [PATCH] erofs: show superblock_share in mount options
+Date: Tue, 29 Dec 2026 19:23:01 +0800
+Message-ID: <20261229112301.17328-1-hudson@cyzhu.com>
 X-Mailer: git-send-email 2.51.0
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
@@ -56,59 +56,36 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Chengyu Zhu <hudsonzhu@tencent.com>
 
-On a block-backed EROFS mount, statx() reports the device's direct I/O
-alignment requirements for every uncompressed regular file. For files
-using erofs_ishare_fops, however, erofs_ishare_file_open() rejects
-O_DIRECT with -EINVAL before any I/O takes place.
+A file-backed EROFS mount with superblock_share looks like a private
+mount in /proc/self/mountinfo and /proc/self/mounts. Recreating the
+mount from the reported options silently drops the sharing policy.
 
-Only report the device alignments for uncompressed files using
-erofs_file_fops. Keep STATX_DIOALIGN in the result mask and leave both
-alignments at zero for files using erofs_ishare_fops.
+The option also affects the mount after setup. As long as the flag is
+set, erofs_fc_reconfigure() rejects remounts with -EBUSY even if no
+other mount uses the superblock.
 
-Check the file operations selected by erofs_fill_inode() because files
-without a usable fingerprint can still use the regular file operations
-on an inode_share mount.
+Have erofs_show_options() print superblock_share when the flag is set,
+just as it does for inode_share.
 
-Fixes: 34096ba919fd ("erofs: support unencoded inodes for page cache share")
+Fixes: cd4108319bb3 ("erofs: reuse superblock for file-backed mounts")
 Signed-off-by: Chengyu Zhu <hudsonzhu@tencent.com>
 ---
-Tested on x86-64 with CoreDNS v1.11.1, Alpine 3.22.8 and Ubuntu Base
-24.04.5. For each file tree, mkfs.erofs 1.9 built two uncompressed
-images with --xattr-inode-digest=trusted.erofs.digest. Both were
-mounted on read-only loop devices with inode_share,domain_id=realtest.
+ fs/erofs/super.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-For the six files tested, statx() returned 512 for both alignments
-before the fix and zero for both afterwards. STATX_DIOALIGN remained
-set and open(O_DIRECT) returned EINVAL in both runs.
-
-With sharing disabled, the same three binaries retained their 512-byte
-alignments and passed an aligned 4 KiB direct read.
-
- fs/erofs/inode.c | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
-
-diff --git a/fs/erofs/inode.c b/fs/erofs/inode.c
-index 26ea3790ff21..c5c11ace0067 100644
---- a/fs/erofs/inode.c
-+++ b/fs/erofs/inode.c
-@@ -327,14 +327,12 @@ int erofs_getattr(const struct mnt_idmap *idmap, const struct path *path,
- 				  STATX_ATTR_IMMUTABLE);
+diff --git a/fs/erofs/super.c b/fs/erofs/super.c
+index 4f615c5dc1e2..f6183806aab3 100644
+--- a/fs/erofs/super.c
++++ b/fs/erofs/super.c
+@@ -1214,6 +1214,8 @@ static int erofs_show_options(struct seq_file *seq, struct dentry *root)
+ 		seq_printf(seq, ",fsoffset=%llu", sbi->dif0.fsoff);
+ 	if (test_opt(opt, INODE_SHARE))
+ 		seq_puts(seq, ",inode_share");
++	if (test_opt(opt, SUPERBLOCK_SHARE))
++		seq_puts(seq, ",superblock_share");
+ 	return 0;
+ }
  
- 	/*
--	 * Return the DIO alignment restrictions if requested.
--	 *
--	 * In EROFS, STATX_DIOALIGN is only supported in bdev-based mode
--	 * and uncompressed inodes, otherwise we report no DIO support.
-+	 * Files using erofs_ishare_fops reject O_DIRECT at open time.
-+	 * Other files on the same mount may still support direct I/O.
- 	 */
- 	if ((request_mask & STATX_DIOALIGN) && S_ISREG(inode->i_mode)) {
- 		stat->result_mask |= STATX_DIOALIGN;
--		if (bdev && !compressed) {
-+		if (bdev && !compressed && inode->i_fop == &erofs_file_fops) {
- 			stat->dio_mem_align = bdev_dma_alignment(bdev) + 1;
- 			stat->dio_offset_align = bdev_logical_block_size(bdev);
- 		}
 
 base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 
