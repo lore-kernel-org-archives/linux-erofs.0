@@ -2,45 +2,45 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CE1B606A68E
-	for <linux-erofs@archiver.kernel.org>; Tue, 29 Dec 2026 06:00:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 181D3606A31F
+	for <linux-erofs@archiver.kernel.org>; Tue, 29 Dec 2026 06:01:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mXYK7Y9y
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WsvKew/v
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jz2cn6KWmz30VT;
-	Tue, 29 Dec 2026 17:00:41 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:1004:224b::c6"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798524041;
-	cv=none; b=C4jZQET3Rozo2J9iqWwT0CMephHX2OETVu4zY+RiTJ2BUBk599oTzSYCyfJ/7dZhBpGGzCWUFSR0RwM+Qd1WsHpCCAdb5upMTjKJNexrBbqw4jx4pe1MyGpE3zDaD+dXZEdSfHdB0ppEREpfF3kkFVnAI5LMlLdgqgCdvNJrFY6KgpbrGxjnyYAhsmvVUiidmxaz+OGlppcffjxzobxV/jzG62asx3lWQ8dUhcKVPpvNxrwcdpIr6coNmgUlAKkmPH6AvImCcl51nx6kzgiIyjfZqH/eJqbtiCHLMYox58lgKuRj0EpUNauzAIWq3ebTUdf+iHKedVRjBqWWYnjMAA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jz2dz5jMCz30V4;
+	Tue, 29 Dec 2026 17:01:43 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:203:375::a3"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798524103;
+	cv=none; b=K6W+tgB1TR8C/cI4suN0QK2txueIpG1OVzdvbreqhOdm4IORN7Q367n9NrZzjsJE0qlvlxaSjnNLl1qea6fEn581N7YF2O3fPQlbUtfP4H1ZGqbBvndKEmBf7WKYE0vCLkL/n78LED2lWixmEwHhqdZ7ZAnHeLz2WXkyzsz7W/mD/09WoPCFWoS1d8rEG52MSGVB4XPkpic+d96Ug7pjFeK/xQNQJ5iCgX8nUE4EH4dl1e4eh30DeqBKflAtAzOSiW956B2IL5WrX0LPTEVcrwHvv55SHgQpjaetezfq79xOYYznTd/7EAP+70s5D1CPCHlNdiLnWcCMCokamJz5WA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798524041; c=relaxed/relaxed;
-	bh=uyllHNVPZGG89qoZ/UC43Ztlyh+CeP8q+fsog63SPZo=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=JmwIgVoVTsHu7XkpMSWt8U42yFAhc13e6ZTyILv2Ji4TMuCNGDwXtx6B2SBoK/DHTzj2QHaa+rZlaDso16KQfJsjIJSMewQpDI44O1NjxExE/tFo86dCIIUS2/WnGY03xlEdXrqZqu9iiJistQqYXjI945MGq9/1YEQoVqERdH19zKC6IbW4LVTv0UKIX89ANAaOsmPTw7pgtORZ1c1TMm3jZM44UBkQ1leFjnojHxk669Moo++/r7pJL0p/RKW2Al1pPwdwaBnkb9BxYoTLYz8k6l9XdsPPzPA2cKB6bxWLqr/rvhYjmfOCwT7VfNSDPtQwtUGvJbo+Kl0skG2+aA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mXYK7Y9y; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:1004:224b::c6; helo=out-198.mta0.migadu.com; envelope-from=cui.tao@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
+	t=1798524103; c=relaxed/relaxed;
+	bh=Vd/GSeM3KnBHssRYKH4fXWr1/K4AY4WPy2TACOtyVjs=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=Nhi/6Lf/ve7xWOd7suAxBGxbqxDN5x89qHuUZptymmfpSPLWEbzOy1r324oU0Rlce3d9qk23qQE9wbzVEuNFOvRO70wa5gIIMlqL8t+Wo+8YEJnTvtvuBp4B2D3UIwMnXJuzmq1McKGNA/LlL8KcDLsdmjgi8U83E3U5S+5JOde4hn9HRWC3sXREiEfJrC7XGpwirsDmJgAsy1IpI2U7c59zSfZUBas3atWPibBDKYrDNZLI5tyR17WxT855o8YJNdSYgW/oR8YSmMOyJsKAi+3ZVuszsigfUJSOu1fTSeN6C79SNPfkSWjMiDHf4kqZFr4AkHSzYNVROJUq5AAZdg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WsvKew/v; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:203:375::a3; helo=out-163.mta1.migadu.com; envelope-from=cui.tao@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mXYK7Y9y;
+	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WsvKew/v;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:1004:224b::c6; helo=out-198.mta0.migadu.com; envelope-from=cui.tao@linux.dev; receiver=lists.ozlabs.org)
-Received: from out-198.mta0.migadu.com (out-198.mta0.migadu.com [IPv6:2001:41d0:1004:224b::c6])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:203:375::a3; helo=out-163.mta1.migadu.com; envelope-from=cui.tao@linux.dev; receiver=lists.ozlabs.org)
+X-Greylist: delayed 80 seconds by postgrey-1.37 at boromir; Tue, 29 Dec 2026 17:01:42 AEDT
+Received: from out-163.mta1.migadu.com (out-163.mta1.migadu.com [IPv6:2001:41d0:203:375::a3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp384r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jz2cm7279z2xlq
-	for <linux-erofs@lists.ozlabs.org>; Tue, 29 Dec 2026 17:00:40 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jz2dy3jTHz2xlq
+	for <linux-erofs@lists.ozlabs.org>; Tue, 29 Dec 2026 17:01:42 +1100 (AEDT)
 X-Envelope-To: linux-erofs@lists.ozlabs.org
-DKIM-Signature: a=rsa-sha256; bh=CvDjykhRcLXAHkgxmcG8FNjhTqAEUEChUJu6ubap02c=;
+DKIM-Signature: a=rsa-sha256; bh=3DSMsAY8inv7REpr7meKfwVgsInlPHlktGZt74PUWKw=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798524021; v=1; x=1799128821;
- b=mXYK7Y9yclWXd/d9XRi7nutkyNY+nLMYEJ8L8yKfedE5vHCLVYS2X8XNKe81h6dn27sEXKHC
- x+npIA2ortu9F+A0apgtxmQ4mxJTzCE8x0oPvTrSASfGUiTw7MtGD8muojyR2eep5sFgnZiID6a
- sbfa5LrtfZmreG4aqtgKSX+M=
+ t=1798524082; v=1; x=1799128882;
+ b=WsvKew/voPAmC7oWw1jDQwiysqktyfH2kC1EdCfvDPyYoMcfTQ35gA5y5g7szDyMF9etpwTj
+ 8dusFTu2dSELtdFY0ANECP+pGRA7ZJxnxrUn1MQEXxjV8FTBIfCBwd9SLmYCLFPxrlpqLdMKmCD
+ hfhv9HLUh+ymA+sV8g5Y5aNA=
 X-Envelope-To: linux-erofs@lists.ozlabs.org
-Received: by smtp.migadu.com with ESMTPS id 29b9bd7726769fad;
-	Tue, 29 Dec 2026 06:00:21 +0000
-X-Mizu-Trace-ID: 29b9bd7726769fad
+Received: by smtp.migadu.com with ESMTPS id ac33267c8d87da85;
+	Tue, 29 Dec 2026 06:00:02 +0000
+X-Mizu-Trace-ID: ac33267c8d87da85
 X-Migadu-Flow: FLOW_OUT
 From: Tao Cui <cui.tao@linux.dev>
 To: linux-erofs@lists.ozlabs.org
@@ -55,12 +55,10 @@ Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
 	cui.tao@linux.dev,
 	Tao Cui <cuitao@kylinos.cn>
-Subject: [PATCH 2/2] erofs: reject fragment mappings on the packed inode
-Date: Tue, 29 Dec 2026 13:59:44 +0800
-Message-ID: <20261229055945.677287-3-cui.tao@linux.dev>
+Subject: [PATCH 0/2] erofs: fix compressed mapping validation for corrupted images
+Date: Tue, 29 Dec 2026 13:59:42 +0800
+Message-ID: <20261229055945.677287-1-cui.tao@linux.dev>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261229055945.677287-1-cui.tao@linux.dev>
-References: <20261229055945.677287-1-cui.tao@linux.dev>
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -73,72 +71,45 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Tao Cui <cuitao@kylinos.cn>
 
-The packed inode stores fragments of other files and can itself
-be compressed.
+Hi all,
 
-If a corrupted image maps the packed inode's own data through
-fragments, z_erofs_read_fragment() can read from the packed inode's
-own page cache while filling a folio of that inode.  This can
-result in a recursive folio lock and leave the task blocked
-indefinitely.
+This series fixes two missing checks when parsing compressed
+mapping metadata in zmap.c.
 
-Reject fragment mappings on the packed inode in z_erofs_fill_inode()
-before marking the inode as initialized.  Both whole-file fragments
-and tail fragments are represented by Z_EROFS_ADVISE_FRAGMENT_PCLUSTER
-at this point.
+Patch 1 rejects invalid physical addresses in 4-byte extent
+records to prevent an out-of-bounds read and incorrect physical
+mappings.
 
-Fixes: b15b2e307c3a ("erofs: support on-disk compressed fragments data")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tao Cui <cuitao@kylinos.cn>
----
-Tested on x86_64 QEMU with next-20261221.
+Patch 2 rejects fragment mappings on the packed inode to prevent
+recursive folio locking when reading fragments.
 
-Without this patch, mounting a corrupted image with a fragment
-mapping on the packed inode hangs with the following call trace:
+Both issues were reproduced with corrupted EROFS images on
+x86_64 QEMU running next-20261221.  Test results are included
+in the individual patches.
 
-  z_erofs_read_fragment
-  z_erofs_scan_folio
-  z_erofs_read_folio
-  erofs_bread
-  erofs_read_metadata
-  erofs_xattr_prefixes_init
-  erofs_fill_super
+The two fixes are independent and can be backported separately.
 
-With this patch, mounting the same image fails immediately with
--EFSCORRUPTED:
+Thanks,
+Tao
 
-  erofs (device 0:64): read error -117 @ 0 of nid 2
+Tao Cui (2):
+  erofs: reject invalid physical addresses in 4-byte extent records
+  erofs: reject fragment mappings on the packed inode
 
-A valid image with a compressed packed inode, created with
-mkfs.erofs 1.9.4 -E fragments -z lz4, still mounts successfully
-and all file contents match the originals.
+ fs/erofs/zmap.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/fs/erofs/zmap.c b/fs/erofs/zmap.c
-index b39eeb74a65f..89db024a9c23 100644
---- a/fs/erofs/zmap.c
-+++ b/fs/erofs/zmap.c
-@@ -721,6 +721,12 @@ static int z_erofs_fill_inode(struct inode *inode, struct erofs_map_blocks *map)
- 			goto out_unlock;
- 	}
- done:
-+	if ((vi->z_advise & Z_EROFS_ADVISE_FRAGMENT_PCLUSTER) &&
-+	    inode == EROFS_SB(sb)->packed_inode) {
-+		err = -EFSCORRUPTED;
-+		goto out_unlock;
-+	}
-+
- 	/* paired with smp_mb() at the beginning of the function */
- 	smp_mb();
- 	set_bit(EROFS_I_Z_INITED_BIT, &vi->flags);
+
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
 -- 
 2.53.0
 
