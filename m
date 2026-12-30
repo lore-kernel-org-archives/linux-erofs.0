@@ -2,54 +2,54 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9F75606A31F
-	for <linux-erofs@archiver.kernel.org>; Wed, 30 Dec 2026 02:36:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6E27606A31F
+	for <linux-erofs@archiver.kernel.org>; Wed, 30 Dec 2026 02:36:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9/UQ0/M
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aFwJtYIm
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jzZ2X1jwhz2ybQ;
-	Wed, 30 Dec 2026 13:36:20 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798598180;
-	cv=none; b=XZ+uPyVDv8nBx3e3isXmhyjEV+6hsC1dPB4DqeJ+TrUdWk6itA0+aU5EGPN83jtMHKp1FM+gKpMcLGNuUZo9vV9RpXitHbgfloaSGFVNm7u3iEQxQRnTg1l9sscsdiUXjhjOl8YKcSVs/0FkVNpfkXaTQ+n8KwCJs2Gl2xqen9nTnO+20ENv4zv62LAWnPer3je0nmPZAzhVmxkrQQIf4ywcOQyEMCa3gp+xMKNPfdwIW/IeEaoSMcO/nJmtbpByukQECKQrRQc6oRUNwd7OrQ9d3n9sFFFBZD98GIHzSn5whlhTjOkxqzFSsvhQN76AeInP3r26T31CczMdsBCuLQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jzZ2Z0Fbcz2yng;
+	Wed, 30 Dec 2026 13:36:22 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798598181;
+	cv=none; b=XLbLp7QfALPKvoYoZkRWenice/OKtQJlGMZicj5HSzBCJbYGztvKPedfwGUQMpOxEPRmag74YvnfLmvNyocsLHr+DfOzwwv6uMPW91AbvrSK4KDRpkRfwtcpLe4yKdUtXrjcP/0cEYtZ+I13wzZGDS6nN7jpitBwcsHhjmSJ59s74At50G4tEU2OXDVjDQTd5gA60ZeanA7h9XThfHr10kqINhoVXRFhdjvxIpZ9dGOul2v9wnr+3NmcamF9f1XkZv/PeiXXEVlpfKBbEowQINiTpXpvLvnEpd/pCuPoumds17/hD4/n2VD0aw8kRJ5WMj8YvGnLD3yEDc0UGhtqBQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798598180; c=relaxed/relaxed;
-	bh=seWKre3Tklt9tHfDD3vhKnyGHqRka9NrIx97CMWt2bQ=;
+	t=1798598181; c=relaxed/relaxed;
+	bh=VDJevHsw5T3CcZBt3XuB9OiK53tppXLLicIdYMSRIww=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=c+sa+ATLiur22I+KjvCBBjlAIlgtzgwYCt2Nar51/EWh4EpqUErlw1ZanKpPTbTUyQ+cfqXNKDCySsDf6oaEnJWBgkSZ2Djpsh8dOaFzxfOy53BWOgZTJ5ko5wTO68xqmNUa0jRbPeeckwRfMScBzTRA01CDuy4/z/hpWRj0fKSw2pifhK0x4QFTO2yfMj3je7i/lGCYu9iQx9GC1jdEgt6UMU3np/R9DXlCacpBZUlhn/vBu87nXHJwT0mqDXkryps7l4XMlKBgV3ivCT+wWOx0UktOYBd7QyoTqFM8zxnDiD8YSkJ8Tl9iJ+ShWD7xRp5mNeQhKsDiow2QS20H6Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9/UQ0/M; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version; b=FL3pCaMpgdmsCXAx8o0hLL+LLy4aMQ8577WnnlUBGU9BIJ0wKrS/dfyGqPq3FitKw8G0RxKRe0DYju3KeyuJ/kitdkd0MH5Go+kXAjU/dgN8TUbR6awpUxdE7sh4xio7Tf7RO5pFxzUwuaVmwl38ozFqa+aLAGPSynno5dMdYDNrqZcztXkJ57tQFComxzL35kRVM1LtT201c4SDMzivmkGe1e2e8+zPf3+LAr3J0PrCrIBZjdBaVMulFfcK7rhF6ei9J4GAZatd8kJsoLwxvqdzNzYkqh0bxeTyP1SM93qmhyT1ifa2Me/X9NWv9VtgLhDP/LhY6j2mU/pRcrFqxA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aFwJtYIm; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9/UQ0/M;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aFwJtYIm;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jzZ2W372Fz2xrC
-	for <linux-erofs@lists.ozlabs.org>; Wed, 30 Dec 2026 13:36:19 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jzZ2Y23wXz2xrC
+	for <linux-erofs@lists.ozlabs.org>; Wed, 30 Dec 2026 13:36:21 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 5648860DF6
-	for <linux-erofs@lists.ozlabs.org>; Wed, 30 Dec 2026 02:36:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 253C61F000D9;
-	Wed, 30 Dec 2026 02:36:15 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 3F80B60E39
+	for <linux-erofs@lists.ozlabs.org>; Wed, 30 Dec 2026 02:36:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31E811F000DE;
+	Wed, 30 Dec 2026 02:36:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798598177;
-	bh=seWKre3Tklt9tHfDD3vhKnyGHqRka9NrIx97CMWt2bQ=;
+	s=k20260515; t=1798598179;
+	bh=VDJevHsw5T3CcZBt3XuB9OiK53tppXLLicIdYMSRIww=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P9/UQ0/MlLeaYgg6bCvUBl7NxSw3Y0ghw6nutkpsQjjGjzrJKrLqDCtC7TOHRFIZn
-	 Oer2wAeyPfFshdiXGnFibb6enSatEz8gwFj6E3BYAvVg9Jn9mXVGMCBFXhQ6sHN6Ns
-	 MrdVCBI8HGhd3El5lFjm+7DnXAy/i0HsMNd3Q8NhcdE4nNnA7ip4+p30UgHUrUgDVe
-	 YDWmpk7CvR/53acr6vbyO7TrRkg+HMTKCx1nwSPfjq9FbMqsPr6EeLcqRavVKg6zvd
-	 l5LsnQV+EnVUHK7jHrRjj2FGXilRl4E96rIwS2k0nb8DOAzD3zDOMBcEBWADYuat2n
-	 WdLOmH5vJIF3A==
+	b=aFwJtYImotxKjx+msLLvDAPwzgEKYpMEpSnSIS8FQEL9zlK6NwPxQgAGmfxj+VU0w
+	 5UWTda0uEraoNo3/tn1/DpdaFwBnAA0U52b1yKFPW0HCa9bfR8lBm36PwJoxDEIg9/
+	 PILJ4FLpOdnBGumNunvQjoXGjYZ323UsNcKJ4UWSw8eSh+bAQdUrAuyctagwHjG4cB
+	 tRlIdDGukU2nq6ObyLHZw/AjNxcOfHNQhdMCisUc2ISQFTE7CQngsU1vfZSd6aVxb5
+	 VgDJNb8mPjW8EUlM7wKxRKq2/j47CfNjrHDPjNJIr5Mk1lf5whQaHpPl1XkzBcMnh4
+	 WzndYKRgOvETQ==
 From: Gao Xiang <xiang@kernel.org>
 To: linux-erofs@lists.ozlabs.org
 Cc: Gao Xiang <xiang@kernel.org>
-Subject: [PATCH 3/5] erofs-utils: lib: check overlay opaque xattr values
-Date: Wed, 30 Dec 2026 02:35:50 +0000
-Message-ID: <20261230023553.33785-3-xiang@kernel.org>
+Subject: [PATCH 4/5] erofs-utils: lib: clean up partial trees on import errors
+Date: Wed, 30 Dec 2026 02:35:51 +0000
+Message-ID: <20261230023553.33785-4-xiang@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261230023553.33785-1-xiang@kernel.org>
 References: <20261230023553.33785-1-xiang@kernel.org>
@@ -72,83 +72,114 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-trusted.overlay.opaque=x is an xwhiteout hint, not an opaque marker.
-Treating its presence as opacity makes incremental TAR imports skip
-loading base directory entries, silently dropping unchanged children.
+Dropping the root inode after a TAR parse or rebuild error only frees
+its immediate dentries.  Nested inodes and buffered file data remain
+referenced, which can trigger the diskbuf cleanup assertion.
 
-Set the opaque flag only for the single-byte value "y" in TAR, local
-and on-disk xattr imports.  Replace existing non-opaque hints when
-setting an opaque marker to avoid duplicate xattrs.
+Share the partial-tree cleanup between TAR parsing and mkfs error
+handling before tree dumping starts taking ownership of inode references.
+Drop owned inode references, but skip borrowed placeholders and on-disk
+NIDs.
 
-Fixes: e2e2f52f9109 ("erofs-utils: lib: avoid duplicate overlay opaque xattrs")
+Fixes: 95d315fd7958 ("erofs-utils: introduce tarerofs")
+Fixes: cdd34def670b ("erofs-utils: mkfs: introduce rebuild mode")
 Assisted-by: OpenCode:gpt-6.1-sol
 Signed-off-by: Gao Xiang <xiang@kernel.org>
 ---
- lib/tar.c   |  7 +++++--
- lib/xattr.c | 11 +++++++++--
- 2 files changed, 14 insertions(+), 4 deletions(-)
+ lib/liberofs_rebuild.h |  2 ++
+ lib/rebuild.c          | 17 +++++++++++++++++
+ lib/tar.c              |  2 ++
+ mkfs/main.c            |  8 +++++++-
+ 4 files changed, 28 insertions(+), 1 deletion(-)
 
-diff --git a/lib/tar.c b/lib/tar.c
-index 093a90e..c1db10b 100644
---- a/lib/tar.c
-+++ b/lib/tar.c
-@@ -425,8 +425,11 @@ int tarerofs_apply_xattrs(struct erofs_inode *inode, struct list_head *xattrs)
- 			continue;
- 		if (erofs_is_ovl_xattr(item->kv, EROFS_OVL_XATTR_ORIGIN))
- 			inode->origin = true;
--		if (erofs_is_ovl_xattr(item->kv, EROFS_OVL_XATTR_OPAQUE))
--			inode->opaque |= S_ISDIR(inode->i_mode);
-+		if (erofs_is_ovl_xattr(item->kv, EROFS_OVL_XATTR_OPAQUE)) {
-+			erofs_clear_ovl_xattr(inode, EROFS_OVL_XATTR_OPAQUE);
-+			inode->opaque = S_ISDIR(inode->i_mode) &&
-+					vsz == 1 && v[0] == 'y';
-+		}
- 		ret = erofs_vfs_setxattr(inode, item->kv, v, vsz);
- 		if (ret == -ENODATA)
- 			erofs_err("Failed to set xattr(%s)=%.*s to file %s",
-diff --git a/lib/xattr.c b/lib/xattr.c
-index e83e75d..4b99eab 100644
---- a/lib/xattr.c
-+++ b/lib/xattr.c
-@@ -516,7 +516,9 @@ static int read_xattrs_from_file(struct erofs_sb_info *sbi, const char *path,
- 		if (inode) {
- 			if (erofs_is_ovl_xattr(key, EROFS_OVL_XATTR_ORIGIN))
- 				inode->origin = true;
--			if (erofs_is_ovl_xattr(key, EROFS_OVL_XATTR_OPAQUE))
-+			if (erofs_is_ovl_xattr(key, EROFS_OVL_XATTR_OPAQUE) &&
-+			    item->len[1] == 1 &&
-+			    item->kvbuf[EROFS_XATTR_KSIZE(item->len)] == 'y')
- 				inode->opaque |= S_ISDIR(inode->i_mode);
- 			ret = erofs_inode_xattr_add(&inode->i_xattrs, item);
- 			if (ret < 0)
-@@ -645,6 +647,9 @@ int erofs_set_ovl_xattr(struct erofs_inode *inode, enum erofs_ovl_xattr type,
- 			return 0;
- 		*flag = true;
- 	}
-+	/* Replace a non-opaque hint such as "x" with the opaque marker. */
-+	if (type == EROFS_OVL_XATTR_OPAQUE)
-+		erofs_removexattr(inode, erofs_ovl_xattr_names[type]);
- 	return erofs_vfs_setxattr(inode, erofs_ovl_xattr_names[type], value, size);
+diff --git a/lib/liberofs_rebuild.h b/lib/liberofs_rebuild.h
+index 38b0b82..66beb4a 100644
+--- a/lib/liberofs_rebuild.h
++++ b/lib/liberofs_rebuild.h
+@@ -20,6 +20,8 @@ struct erofs_rebuild_params {
+ struct erofs_dentry *erofs_rebuild_get_dentry(struct erofs_inode *pwd,
+ 		char *path, bool aufs, bool *whout, bool *opq, bool to_head);
+ 
++void erofs_rebuild_cleanup_tree(struct erofs_inode *inode);
++
+ int erofs_rebuild_load_tree(struct erofs_rebuild_params *params);
+ 
+ int erofs_rebuild_load_basedir(struct erofs_inode *dir, u64 *nr_subdirs,
+diff --git a/lib/rebuild.c b/lib/rebuild.c
+index 0184dd3..0a93cd5 100644
+--- a/lib/rebuild.c
++++ b/lib/rebuild.c
+@@ -243,6 +243,23 @@ struct erofs_dentry *erofs_rebuild_get_dentry(struct erofs_inode *pwd,
+ 					  to_head, 0);
  }
  
-@@ -763,7 +768,6 @@ int erofs_read_xattrs_from_disk(struct erofs_inode *inode)
- 				ret = -EINVAL;
- 				goto out;
- 			}
--			inode->opaque = true;
++void erofs_rebuild_cleanup_tree(struct erofs_inode *inode)
++{
++	struct erofs_dentry *d, *n;
++
++	list_for_each_entry_safe(d, n, &inode->i_subdirs, d_child) {
++		list_del(&d->d_child);
++		/* Unresolved entries borrow their parent inode, not a reference. */
++		if (d->type != EROFS_FT_UNKNOWN &&
++		    !(d->flags & EROFS_DENTRY_FLAG_VALIDNID) && d->inode) {
++			if (!is_dot_dotdot(d->name))
++				erofs_rebuild_cleanup_tree(d->inode);
++			erofs_iput(d->inode);
++		}
++		free(d);
++	}
++}
++
+ static int erofs_rebuild_map_dev(struct erofs_rebuild_params *params,
+ 				 struct erofs_inode *inode, struct erofs_map_dev *mdev)
+ {
+diff --git a/lib/tar.c b/lib/tar.c
+index c1db10b..6d26e48 100644
+--- a/lib/tar.c
++++ b/lib/tar.c
+@@ -1269,6 +1269,8 @@ out:
+ 		free(eh.path);
+ 	free(eh.link);
+ 	tarerofs_remove_xattrs(&eh.xattrs);
++	if (ret < 0)
++		erofs_rebuild_cleanup_tree(root);
+ 	return ret;
+ 
+ invalid_tar:
+diff --git a/mkfs/main.c b/mkfs/main.c
+index 5006dec..caac4ae 100644
+--- a/mkfs/main.c
++++ b/mkfs/main.c
+@@ -1863,6 +1863,7 @@ int main(int argc, char **argv)
+ 	};
+ 	struct erofs_inode *root = NULL;
+ 	bool tar_index_512b = false;
++	bool tree_dump_started = false;
+ 	struct timeval t;
+ 	FILE *blklst = NULL;
+ 	int err;
+@@ -2167,6 +2168,8 @@ int main(int argc, char **argv)
  		}
+ 	}
  
- 		ret = erofs_getxattr(inode, key, NULL, 0);
-@@ -787,6 +791,9 @@ int erofs_read_xattrs_from_disk(struct erofs_inode *inode)
- 
- 		if (erofs_is_ovl_xattr(key, EROFS_OVL_XATTR_ORIGIN))
- 			inode->origin = true;
-+		if (erofs_is_ovl_xattr(key, EROFS_OVL_XATTR_OPAQUE) &&
-+		    size == 1 && *(char *)value == 'y')
-+			inode->opaque = true;
- 		ret = erofs_vfs_setxattr(inode, key, value, size);
- 		free(value);
- 		if (ret)
++	/* Dump jobs may take ownership of inode references from here on. */
++	tree_dump_started = true;
+ 	err = erofs_importer_load_tree(&importer, manifest_file ||
+ 				       source_mode != EROFS_MKFS_SOURCE_LOCALDIR,
+ 				       incremental_mode);
+@@ -2208,8 +2211,11 @@ int main(int argc, char **argv)
+ 		fclose(vmdk_dcf);
+ 	}
+ exit:
+-	if (root)
++	if (root) {
++		if (!tree_dump_started)
++			erofs_rebuild_cleanup_tree(root);
+ 		erofs_iput(root);
++	}
+ 	z_erofs_dedupe_exit();
+ 	blklst = erofs_blocklist_close();
+ 	if (blklst)
 -- 
 2.47.3
 
