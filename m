@@ -1,61 +1,55 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55933606A31F
-	for <linux-erofs@archiver.kernel.org>; Tue, 29 Dec 2026 22:08:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F21A606A31F
+	for <linux-erofs@archiver.kernel.org>; Wed, 30 Dec 2026 02:36:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DKuxe4mB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yxzz8YbP
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jzS5Y2syPz30W5;
-	Wed, 30 Dec 2026 09:08:33 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798582113;
-	cv=none; b=WMMBJjWkv1scUAChKcHaA4TfsN1EopcdsJj5l0aUrGkeATDuI5vToNjtvjRlDMl5YXL+JJmU68tUyryAqq2My7inmnEAylU/UbOpVi9lstiINdmcEw1VVuQX9OFkYftP57itE60nkhSjqZYX3ik5xxOif5YNXfqbrizeB0Dnxhb4ZDXUaX3AzhtNQx4xeNcrZdq9aHhd8JPo2fTeMPxFsCzlSKH2r9WHw+RP9gDh4ffXi98YcHmYQMJO07+91wlZBSmaiRE0CyPuV3lf3Gp3wUSClmoDdiSgQ/3ykP9HjKeNWe+PMRCIG9Z4UyIzdstlqw/1VhBchCMtQNAHpU1l3w==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jzZ2R3pC6z2ySN;
+	Wed, 30 Dec 2026 13:36:15 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798598175;
+	cv=none; b=FdcMdJF1NuxMaptcbmcFBxXCeKpBE1s6pyLngR5NT90Ll43fPRh1DhrVHSE+GZzosiEJ2s/2RSpbl/1yAZPPb+UPx6Uvj9eAkuyB6ZhLSU0gWXA65+FJlXLBwuKAR4FKNiay9819caogDBTPCQzRQ91lzwTzvOwANRTwQnGgiHBoGWoN/wavHRPrqAzdDM5WKJAWQvCXya4b6Gz9Nx6IZMfHLJm+EWWLJ/NfICPtb83AghN3I3zM43WtMRH0jLIUx4cU4iam/kn9Wsp2YnHjFw/Vjg9T/PFY3ge1Dkbz203AjC4bW49lj2oP3gOkd/W3JGxNsXVlSmaAlmZ7n04JhA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798582113; c=relaxed/relaxed;
-	bh=TRiNlg5WBERKF38f1b7/971/4pbP232/WSOy1YHVsNA=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=dYqddWqhFVRxJy1QNZGVtOOHKnfPi6vJw+lV7X3kw2OL7Ogj5diUaVYHbrtaAmlz35K6b1W4tMvz2mRE0FhPdIRjypZKZsSVQOCnd0P/NxkcRQqEsN5zxxNCdks9O7YvBNIR16tUl1WvOCOM9f4W9/rBazUqYMgkWYOLYlWZbcZsYDKiIiQb6O0r8p5QSUmkP7Rux1LcYmlnkYq2siwdOXD2YBemcjz4NKkwixlyaqTqCJkAAyxo1qqEdHMsfQKDQSv8Ur11X6brjfVzGB6KanA4tgG718mndRhAoRzTp1fUVICWQILBQ1nHxHJ+a5/1QOic720tc8SLnB1PAkIMSQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DKuxe4mB; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1798598175; c=relaxed/relaxed;
+	bh=IDP1FdG1QHCq6+3Pch7DFvJlW7nkZgaqWGJNmzlslvQ=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=hi/BVj5+/pYzJGymP2xp0m7ZLN0PA1xzqrhtKiGWSvXMYgw6P1KZYCld8m4G3grqD1DzdwQt7P38rrqiJ+pUZTJNjtQe174UUl/Cr6XzGlUsxmJzBFxpmLEtIQtr8hsoz0gNTbJ08feusY7vLB9Qd6PQIQTvixHndviqjXpyPdcxZMaQthu4diGwaL0ufZ3MBKWI4fheJ6d/kh032n0ihUnvfLPE7GMrfgRn9Yx8Am9DskY5Hm+EXwKpIZ1goP4jbjg56v/zu/ygaKCENepOFiIRKcEBWwOf/KpmNFNzD6aqIf0yNsH6JKmJqPQnfT5TGFccCJYSj8l/4nbYLd2r5Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yxzz8YbP; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DKuxe4mB;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yxzz8YbP;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jzS5X39hbz2yrC
-	for <linux-erofs@lists.ozlabs.org>; Wed, 30 Dec 2026 09:08:32 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jzZ2Q5Bfcz2xrC
+	for <linux-erofs@lists.ozlabs.org>; Wed, 30 Dec 2026 13:36:14 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 64AE34185E;
-	Tue, 29 Dec 2026 22:08:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FCBC1F000D9;
-	Tue, 29 Dec 2026 22:08:29 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 922D2440AD
+	for <linux-erofs@lists.ozlabs.org>; Wed, 30 Dec 2026 02:36:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7A261F000DA;
+	Wed, 30 Dec 2026 02:36:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798582110;
-	bh=TRiNlg5WBERKF38f1b7/971/4pbP232/WSOy1YHVsNA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DKuxe4mB5+fWwNi4onM3yk4upBkR3Rz9HSR/RG4S/FCJFj+8Gdec4dJhpul71xMii
-	 KkFL0Q2cEjFPAF9Vnz+Y7d+KpBTiUAGO2s97AZUJ0/P/L25ELh4L/iKbEJ8gj9r8P1
-	 XF0AYaZzQbFSAnBAQncJutx6jYFSFvdA6HnQ90VREpCfb1m7Sua/ZBTJWIRAd3z5ii
-	 0RKaCVy3ky4/MpuSkGFtsav31fTV0RWArmfLctXdd2TLuv7xRu2hrCaarrrp99TxqX
-	 YMo3ghcWWkL3+ytSN9OGnjVG7skMZ4JFbQAQZXMJzKhS2GbeNvDlAKKy4zLrJBkCSw
-	 LYwy28mYqLj2w==
-Date: Tue, 29 Dec 2026 23:08:23 +0100
+	s=k20260515; t=1798598172;
+	bh=IDP1FdG1QHCq6+3Pch7DFvJlW7nkZgaqWGJNmzlslvQ=;
+	h=From:To:Cc:Subject:Date;
+	b=Yxzz8YbPudztWmyQXMmIzQx0y5RF2I3H1btI1TxBcyZjayAdVCLcjWyGGPMSIBp9V
+	 KZ3QiyIgGcF/BB/lqi7V0ziD6zPuJbWfFMQ9w88VQWIr1IIDSBfgcfD6NNS6+oKBKu
+	 7QIakGWpCC1+7//VYLzJMoSyo5dk5GgXPgQ1NYhKPadXOu/R4W7Zcxc5awG1yXBYxd
+	 +NHQxp8qVimCHVkSh3yS3yP2vp+ZFU3ZGVP3rldsf1lTOJBjX/NN3CQsZdBNDfhCl8
+	 1aY92Wgq++BN8Cj011ZjQ7BgHrzxCysOTDY7vh+yAskTbwSwrjeBlPQNnTR8fTymw+
+	 /SIDMlaQSOPxA==
 From: Gao Xiang <xiang@kernel.org>
-To: Jeongik Cha <jeongik@google.com>
-Cc: Gao Xiang <xiang@kernel.org>, linux-erofs@lists.ozlabs.org,
-	Sandeep Dhavale <dhavale@google.com>
-Subject: Re: [PATCH] AOSP: erofs-utils: mkfs: support permitted-only file
- capabilities
-Message-ID: <azQvV5zIagKA0kF4@MacBookPro.fritz.box>
-Mail-Followup-To: Jeongik Cha <jeongik@google.com>,
-	Gao Xiang <xiang@kernel.org>, linux-erofs@lists.ozlabs.org,
-	Sandeep Dhavale <dhavale@google.com>
-References: <20261229131928.1355570-1-jeongik@google.com>
+To: linux-erofs@lists.ozlabs.org
+Cc: Gao Xiang <xiang@kernel.org>
+Subject: [PATCH 1/5] erofs-utils: lib: fix compact inode timestamp overflow
+Date: Wed, 30 Dec 2026 02:35:48 +0000
+Message-ID: <20261230023553.33785-1-xiang@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -67,61 +61,57 @@ List-Subscribe: <mailto:linux-erofs+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261229131928.1355570-1-jeongik@google.com>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 29, 2026 at 01:19:28PM +0000, Jeongik Cha wrote:
-> A file capability without VFS_CAP_FLAGS_EFFECTIVE lets callers whose
-> bounding set lacks the capability still execve the binary instead of
-> failing with EPERM, while callers that have the capability in their
-> bounding set receive it in their permitted set and can raise it
-> explicitly when needed.
-> 
-> When building Android images with a canned fs_config file, read
-> capabilities_permitted_only via the new get_canned_fs_config() helper
-> in Android libcutils (<private/canned_fs_config.h>) when
-> HAVE_GET_CANNED_FS_CONFIG is defined, and omit VFS_CAP_FLAGS_EFFECTIVE
-> from the security.capability vfs_cap_data header when true:
-> 
->     #define HAVE_GET_CANNED_FS_CONFIG 1
-> 
->     struct canned_fs_config_entry {
->         unsigned uid;
->         unsigned gid;
->         unsigned mode;
->         uint64_t capabilities;
->         bool capabilities_permitted_only;
->     };
-> 
->     bool get_canned_fs_config(const char* path,
->                               struct canned_fs_config_entry* entry);
-> 
-> Keep the HAVE_GET_CANNED_FS_CONFIG guard so erofs-utils remains
-> buildable against older Android libcutils headers.
-> 
-> Behavior change: when HAVE_GET_CANNED_FS_CONFIG is defined and a path
-> is missing from the canned fs_config, erofs_droid_inode_fsconfig() now
-> logs an error via erofs_err() and returns -ENOENT instead of aborting
-> inside libcutils's legacy canned_fs_config().
-> 
-> Assisted-by: Gemini
-> Signed-off-by: Jeongik Cha <jeongik@google.com>
-> ---
-> Note: The companion Android libcutils change adding get_canned_fs_config()
-> and HAVE_GET_CANNED_FS_CONFIG is currently under review. I will follow up
-> once it lands (or resend a v2 if the header interface changes).
->
+48-bit compact inodes store mtimes as unsigned 32-bit offsets from the
+epoch, but inode selection does not check whether the offsets fit.
 
-Thanks, I've just applied since I have no Android env anymore so I just
-trust you guys (LLMs didn't find anything either).
+Blob-index rebuilds and large tar indexes can enable 48-bit addressing
+after importer initialization, leaving the epoch at the build time.
+Older mtimes then underflow and are read back 2^32 seconds too late.
 
-Thanks,
-Gao Xiang
+Use extended inodes for offsets outside the 32-bit range, and assert
+the range when writing compact inodes.  Leave the epoch unchanged to
+avoid invalidating other compact inode timestamps.
+
+Fixes: d41a717721a2 ("erofs-utils: mkfs: support 48-bit block addressing for unencoded inodes")
+Assisted-by: OpenCode:gpt-6.1-sol
+Signed-off-by: Gao Xiang <xiang@kernel.org>
+---
+ lib/inode.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/lib/inode.c b/lib/inode.c
+index 00405ba..0a75790 100644
+--- a/lib/inode.c
++++ b/lib/inode.c
+@@ -855,6 +855,7 @@ int erofs_iflush(struct erofs_inode *inode)
+ 
+ 	switch (inode->inode_isize) {
+ 	case sizeof(struct erofs_inode_compact):
++		DBG_BUGON(inode->i_mtime - sbi->epoch > UINT32_MAX);
+ 		fmt |= 0 | (inode->datalayout << 1);
+ 		u.dic.i_xattr_icount = cpu_to_le16(icount);
+ 		u.dic.i_mode = cpu_to_le16(inode->i_mode);
+@@ -1263,8 +1264,10 @@ static bool erofs_should_use_inode_extended(struct erofs_importer *im,
+ 	if (inode->i_nlink > USHRT_MAX)
+ 		return true;
+ 	if (!erofs_is_special_identifier(path) &&
+-	    !erofs_sb_has_48bit(inode->sbi) &&
+ 	    inode->i_mtime != inode->sbi->epoch) {
++		/* Compact mtimes are unsigned 32-bit offsets in 48-bit layouts. */
++		if (erofs_sb_has_48bit(inode->sbi))
++			return inode->i_mtime - inode->sbi->epoch > UINT32_MAX;
+ 		if (!params->ignore_mtime)
+ 			return true;
+ 		inode->i_mtime = inode->sbi->epoch;
+-- 
+2.47.3
+
 
