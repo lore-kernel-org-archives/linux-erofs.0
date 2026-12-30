@@ -2,54 +2,54 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2040B606A31F
-	for <linux-erofs@archiver.kernel.org>; Wed, 30 Dec 2026 02:36:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9F75606A31F
+	for <linux-erofs@archiver.kernel.org>; Wed, 30 Dec 2026 02:36:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gF+j4SMH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9/UQ0/M
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jzZ2T5K97z2ySg;
-	Wed, 30 Dec 2026 13:36:17 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798598177;
-	cv=none; b=Qi9VJdG1y+Rb5Dush+7te/Rqv1wDvDEy722NjDQO+B/hZ2BDXwHffX6U/qnL5TEK3ziStToAIWG6yRab4vunAtmx1JZhOCEgvusx4QenHkZlS4jbT8dHja/OwPBhnJVSNHZwuTbu72dGwZn8ndFmd0Y54RvydDRyBdlrqbLyKGhxd85pXnPGL2p1XHV6j6IaqqbHiLZCvZdFr/eGtYKdOITLAOcXI9wb7vLQCvrjx0kGbaboyfiCRL6895G1wiW/ihChr18bnAvHDiE2nBBgsgfQ39coR5W6uuXOUwRLiOoP/av/QhCFXjv9vRIW0YqGgGRJsII9EvrBPnQFh3wU3w==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jzZ2X1jwhz2ybQ;
+	Wed, 30 Dec 2026 13:36:20 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798598180;
+	cv=none; b=XZ+uPyVDv8nBx3e3isXmhyjEV+6hsC1dPB4DqeJ+TrUdWk6itA0+aU5EGPN83jtMHKp1FM+gKpMcLGNuUZo9vV9RpXitHbgfloaSGFVNm7u3iEQxQRnTg1l9sscsdiUXjhjOl8YKcSVs/0FkVNpfkXaTQ+n8KwCJs2Gl2xqen9nTnO+20ENv4zv62LAWnPer3je0nmPZAzhVmxkrQQIf4ywcOQyEMCa3gp+xMKNPfdwIW/IeEaoSMcO/nJmtbpByukQECKQrRQc6oRUNwd7OrQ9d3n9sFFFBZD98GIHzSn5whlhTjOkxqzFSsvhQN76AeInP3r26T31CczMdsBCuLQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798598177; c=relaxed/relaxed;
-	bh=7kMCJjJkg6ol0Z2F0B//IShFSrl8GgvkaeknDAYe9wY=;
+	t=1798598180; c=relaxed/relaxed;
+	bh=seWKre3Tklt9tHfDD3vhKnyGHqRka9NrIx97CMWt2bQ=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=hlHivwCDpPGEbolCAY2sre4LoZFMknKpfIXh/rcaBtJFM/GJqphUDgqa786P0wacfh9yKqILM0YpiLXTSyjy0mjWXaToFwjzHQfe2bTtHnA/Z8Wpa9OPQQWaPLYOsGZI6YSa2Ae649Boz5V3Z57OFlmI6FaOJ25w9loWy+cLV43aM2oeEL69SA3sCdN27EJkuGnwPoNAd5/zA6m9TDt2HGXoeW3gHaoq3KrXuqw4EreaxVuFbHKlg905DFzEnRmk2DcwCfxsTSTO9jQwk3CsZUfzI1swcJL+IzJT2385+C9waeYxbfBo7Y0gNuNH5WmTre1IbcjRFtDXpUaykyPeIg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gF+j4SMH; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 MIME-Version; b=c+sa+ATLiur22I+KjvCBBjlAIlgtzgwYCt2Nar51/EWh4EpqUErlw1ZanKpPTbTUyQ+cfqXNKDCySsDf6oaEnJWBgkSZ2Djpsh8dOaFzxfOy53BWOgZTJ5ko5wTO68xqmNUa0jRbPeeckwRfMScBzTRA01CDuy4/z/hpWRj0fKSw2pifhK0x4QFTO2yfMj3je7i/lGCYu9iQx9GC1jdEgt6UMU3np/R9DXlCacpBZUlhn/vBu87nXHJwT0mqDXkryps7l4XMlKBgV3ivCT+wWOx0UktOYBd7QyoTqFM8zxnDiD8YSkJ8Tl9iJ+ShWD7xRp5mNeQhKsDiow2QS20H6Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9/UQ0/M; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gF+j4SMH;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9/UQ0/M;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=xiang@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jzZ2T1Mwwz2xrC
-	for <linux-erofs@lists.ozlabs.org>; Wed, 30 Dec 2026 13:36:17 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jzZ2W372Fz2xrC
+	for <linux-erofs@lists.ozlabs.org>; Wed, 30 Dec 2026 13:36:19 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AD85860DEC
-	for <linux-erofs@lists.ozlabs.org>; Wed, 30 Dec 2026 02:36:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2AB61F000DA;
-	Wed, 30 Dec 2026 02:36:13 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 5648860DF6
+	for <linux-erofs@lists.ozlabs.org>; Wed, 30 Dec 2026 02:36:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 253C61F000D9;
+	Wed, 30 Dec 2026 02:36:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798598174;
-	bh=7kMCJjJkg6ol0Z2F0B//IShFSrl8GgvkaeknDAYe9wY=;
+	s=k20260515; t=1798598177;
+	bh=seWKre3Tklt9tHfDD3vhKnyGHqRka9NrIx97CMWt2bQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gF+j4SMHRDR42t6dZSSEC+l0uUUdBqkZ9CuaSc/OhzBo8hbVNVffY/VC9eaUILBKN
-	 Vb+Iz/lwxQitWjuxodozVQQAL7BX6vL2UvhuM9SnNegilzUoI3rie875gns50Kpk1i
-	 0d/8vQraOcHXt5GrulHNa9IbXOkbizOSYqYAntYZBkC4UkG27IEbAghV2kGVppkP3r
-	 eshbMTaaie3ap9WUaVoAvjTS0YBzlC5EZFu+nrRf/PfiHD4qu0tY2fYJnOVP17qiLM
-	 zW2KzJd4ZmnE5YwFJdvXvvzGv/w32Sm8qxjMYdhAaUda0o2GnGq5DIYiCur31HMZLy
-	 y0UH5k1U2JfSg==
+	b=P9/UQ0/MlLeaYgg6bCvUBl7NxSw3Y0ghw6nutkpsQjjGjzrJKrLqDCtC7TOHRFIZn
+	 Oer2wAeyPfFshdiXGnFibb6enSatEz8gwFj6E3BYAvVg9Jn9mXVGMCBFXhQ6sHN6Ns
+	 MrdVCBI8HGhd3El5lFjm+7DnXAy/i0HsMNd3Q8NhcdE4nNnA7ip4+p30UgHUrUgDVe
+	 YDWmpk7CvR/53acr6vbyO7TrRkg+HMTKCx1nwSPfjq9FbMqsPr6EeLcqRavVKg6zvd
+	 l5LsnQV+EnVUHK7jHrRjj2FGXilRl4E96rIwS2k0nb8DOAzD3zDOMBcEBWADYuat2n
+	 WdLOmH5vJIF3A==
 From: Gao Xiang <xiang@kernel.org>
 To: linux-erofs@lists.ozlabs.org
 Cc: Gao Xiang <xiang@kernel.org>
-Subject: [PATCH 2/5] erofs-utils: mkfs: reject --blobdev in tar/OCI index mode
-Date: Wed, 30 Dec 2026 02:35:49 +0000
-Message-ID: <20261230023553.33785-2-xiang@kernel.org>
+Subject: [PATCH 3/5] erofs-utils: lib: check overlay opaque xattr values
+Date: Wed, 30 Dec 2026 02:35:50 +0000
+Message-ID: <20261230023553.33785-3-xiang@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261230023553.33785-1-xiang@kernel.org>
 References: <20261230023553.33785-1-xiang@kernel.org>
@@ -72,39 +72,83 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Tar and OCI index modes use the device table for source data.  Combining
-them with --blobdev truncates the blob file and can overwrite the indexed
-device size with zero.  If the blob path aliases the input tarball, the
-input is destroyed too.
+trusted.overlay.opaque=x is an xwhiteout hint, not an opaque marker.
+Treating its presence as opacity makes incremental TAR imports skip
+loading base directory entries, silently dropping unchanged children.
 
-Reject these combinations during option parsing, before opening output
-devices.  Keep --blobdev available for full-data imports.
+Set the opaque flag only for the single-byte value "y" in TAR, local
+and on-disk xattr imports.  Replace existing non-opaque hints when
+setting an opaque marker to avoid duplicate xattrs.
 
-Fixes: 54dd7ebd10b5 ("erofs-utils: mkfs: enable `--blobdev` for flat inode layouts")
+Fixes: e2e2f52f9109 ("erofs-utils: lib: avoid duplicate overlay opaque xattrs")
 Assisted-by: OpenCode:gpt-6.1-sol
 Signed-off-by: Gao Xiang <xiang@kernel.org>
 ---
- mkfs/main.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ lib/tar.c   |  7 +++++--
+ lib/xattr.c | 11 +++++++++--
+ 2 files changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/mkfs/main.c b/mkfs/main.c
-index 2896d10..5006dec 100644
---- a/mkfs/main.c
-+++ b/mkfs/main.c
-@@ -1554,6 +1554,13 @@ static int mkfs_parse_options_cfg(struct erofs_importer_params *params,
- 	if (manifest_file && source_mode != EROFS_MKFS_SOURCE_LOCALDIR)
- 		return -EINVAL;
+diff --git a/lib/tar.c b/lib/tar.c
+index 093a90e..c1db10b 100644
+--- a/lib/tar.c
++++ b/lib/tar.c
+@@ -425,8 +425,11 @@ int tarerofs_apply_xattrs(struct erofs_inode *inode, struct list_head *xattrs)
+ 			continue;
+ 		if (erofs_is_ovl_xattr(item->kv, EROFS_OVL_XATTR_ORIGIN))
+ 			inode->origin = true;
+-		if (erofs_is_ovl_xattr(item->kv, EROFS_OVL_XATTR_OPAQUE))
+-			inode->opaque |= S_ISDIR(inode->i_mode);
++		if (erofs_is_ovl_xattr(item->kv, EROFS_OVL_XATTR_OPAQUE)) {
++			erofs_clear_ovl_xattr(inode, EROFS_OVL_XATTR_OPAQUE);
++			inode->opaque = S_ISDIR(inode->i_mode) &&
++					vsz == 1 && v[0] == 'y';
++		}
+ 		ret = erofs_vfs_setxattr(inode, item->kv, v, vsz);
+ 		if (ret == -ENODATA)
+ 			erofs_err("Failed to set xattr(%s)=%.*s to file %s",
+diff --git a/lib/xattr.c b/lib/xattr.c
+index e83e75d..4b99eab 100644
+--- a/lib/xattr.c
++++ b/lib/xattr.c
+@@ -516,7 +516,9 @@ static int read_xattrs_from_file(struct erofs_sb_info *sbi, const char *path,
+ 		if (inode) {
+ 			if (erofs_is_ovl_xattr(key, EROFS_OVL_XATTR_ORIGIN))
+ 				inode->origin = true;
+-			if (erofs_is_ovl_xattr(key, EROFS_OVL_XATTR_OPAQUE))
++			if (erofs_is_ovl_xattr(key, EROFS_OVL_XATTR_OPAQUE) &&
++			    item->len[1] == 1 &&
++			    item->kvbuf[EROFS_XATTR_KSIZE(item->len)] == 'y')
+ 				inode->opaque |= S_ISDIR(inode->i_mode);
+ 			ret = erofs_inode_xattr_add(&inode->i_xattrs, item);
+ 			if (ret < 0)
+@@ -645,6 +647,9 @@ int erofs_set_ovl_xattr(struct erofs_inode *inode, enum erofs_ovl_xattr type,
+ 			return 0;
+ 		*flag = true;
+ 	}
++	/* Replace a non-opaque hint such as "x" with the opaque marker. */
++	if (type == EROFS_OVL_XATTR_OPAQUE)
++		erofs_removexattr(inode, erofs_ovl_xattr_names[type]);
+ 	return erofs_vfs_setxattr(inode, erofs_ovl_xattr_names[type], value, size);
+ }
  
-+	if (mkfscfg.blobdev_path &&
-+	    ((source_mode == EROFS_MKFS_SOURCE_TAR && erofstar.index_mode) ||
-+	     (source_mode == EROFS_MKFS_SOURCE_OCI && mkfs_oci_tarindex_mode))) {
-+		erofs_err("--blobdev is incompatible with tar/OCI index mode");
-+		return -EINVAL;
-+	}
-+
- 	/* TODO: can be implemented with (deviceslot) mapped_blkaddr */
- 	if (mkfscfg.blobdev_path &&
- 	    cfg.c_force_chunkformat == FORCE_INODE_BLOCK_MAP) {
+@@ -763,7 +768,6 @@ int erofs_read_xattrs_from_disk(struct erofs_inode *inode)
+ 				ret = -EINVAL;
+ 				goto out;
+ 			}
+-			inode->opaque = true;
+ 		}
+ 
+ 		ret = erofs_getxattr(inode, key, NULL, 0);
+@@ -787,6 +791,9 @@ int erofs_read_xattrs_from_disk(struct erofs_inode *inode)
+ 
+ 		if (erofs_is_ovl_xattr(key, EROFS_OVL_XATTR_ORIGIN))
+ 			inode->origin = true;
++		if (erofs_is_ovl_xattr(key, EROFS_OVL_XATTR_OPAQUE) &&
++		    size == 1 && *(char *)value == 'y')
++			inode->opaque = true;
+ 		ret = erofs_vfs_setxattr(inode, key, value, size);
+ 		free(value);
+ 		if (ret)
 -- 
 2.47.3
 
