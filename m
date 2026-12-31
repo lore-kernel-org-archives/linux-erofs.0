@@ -1,44 +1,66 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95942606A31F
-	for <linux-erofs@archiver.kernel.org>; Thu, 31 Dec 2026 08:36:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AF3B606A31F
+	for <linux-erofs@archiver.kernel.org>; Thu, 31 Dec 2026 09:33:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VK3vLATh
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4k0Kz93zTQz30V2;
-	Thu, 31 Dec 2026 19:36:05 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=115.124.28.87
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798706165;
-	cv=none; b=ISm5jVPKWnvRYHP4ZF3oT5T6vmR4CPXptACY3jdCuoGmJkM18f5wXbl8F0wvkYOzcgVSwu9qNlBzI3SZdxoaUmt6anGCc+1Z5MSV9N1P2/aVykGWp40XYNdrbugyPzyBHmYC7WlKskHfHKjZ0VZKfuvZQcpw4Jx36vl4stS1Dh0NzyIgimQVykxqZCo5pV5+PG+gmJ0jB+pZWMMVuNEbZ3lSPoJvJioODNwz+FSeECO26vwQ/xohe+JUIs57Ahc349+FKVpcJlqaLw8x4yX2rsukJJuimUsLy8Y/2OGtMOYKXl4VZmoGYi0efE9d2Ihfmn1oEamKty6aHrqtq91fGg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4k0MFK4Js5z2yY1;
+	Thu, 31 Dec 2026 20:33:25 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2001:41d0:1004:224b::68"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798709605;
+	cv=none; b=YnnsBrUdhBxUQc9ex/fAPkCpQ7KBgwgb8tu+05v7CAWASpFUr0rqADuuuUcgoGvRi1mcTQQ12y551WJJyDnuHRKUBs1UuYihj2FVq4zZCePYoQq0WzirbD95W9DpxxFEbYZ4P2yoy8IPg/CJzHWklLpUMAIEVVgXFSii6lqHYpmczlTaYTX0xuLP7B94n3Lvz93QsmMyXEA4xV+AvzMGbRfWprkMoOkbUIk5tqzXbN+Isu7jrWV2ORaMopSUvjde+K/uAzxg64Gb7JDW3wXS2axRm7YJ+tZM9YfzzDjrMCxyhYwTo35vIgsminbxCzubBahBmHRC2JHbwgAqgEU7PQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798706165; c=relaxed/relaxed;
-	bh=ubUtfyhk2SSVU2C+NYt2zz/I8qlhV5e1ll2NuaTHu9Y=;
+	t=1798709605; c=relaxed/relaxed;
+	bh=B28dZ+uU374hi0ynZaKyNbOiEOfc0ttoDHUM2Jf2R3c=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=i5fV9xIhL4TaVZTYBWo8fLu1WZk/sBZAa+JeAsR3Fng1zLTBqxsg67mdQn2QXeH4WQ+heloW0qj+/gnJKbq2CHXai4/I2r/HvxL1pSFTkfT7KXaw0vL6l7KwsTpYaKB3ZphAEhbToV4rHTUC0C+JuJQ0T7fuKqu6QzRmuKkDLAB6/ewfb/xq9s38D1mrqfnAlPJO/1QqhgLi+57mk2x0ifzC8tWe7JS6QIGWmGMYfQ1HcY94NQIyKnSGm3/QGChXrxxu9tt1YnRiBnC5e3wJO/wfxxEwmjJ7q40ch8mODtkV4UGgHyVABXCc68SprvuNo2Io1vnsRNl1DegI5reHkw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=cyzhu.com; spf=pass (client-ip=115.124.28.87; helo=out28-87.mail.aliyun.com; envelope-from=hudson@cyzhu.com; receiver=lists.ozlabs.org) smtp.mailfrom=cyzhu.com
-Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=cyzhu.com
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=cyzhu.com (client-ip=115.124.28.87; helo=out28-87.mail.aliyun.com; envelope-from=hudson@cyzhu.com; receiver=lists.ozlabs.org)
-Received: from out28-87.mail.aliyun.com (out28-87.mail.aliyun.com [115.124.28.87])
+	 MIME-Version; b=ZB8SU8JbtMeqQvmP2/L2kWt8DTalGYYoRWrsDsAbeWlqHw41Gb3uuVxCS5CJLA2XfPUEQJIRGGYCbIq0MJIPeUat+xWjv98E6OCLQUiAMMhqeoR549orLcptOmBF4kB+44xzZo+MZbckCP/hoc++ZQLg2R8Fj4DiGqeZ9ElFvoYnzWZkNl9MoK29O0DuMWTTl/ETlu4ypaKPzoHZq3y04UyR6s9n9liXB4muo0vjNpeTH7HyYs5tp3VYMkeyVP+qazC678WhIFPBwpSOeSHAhwb5BxTJPxRFsE9Yy6MmT8xKTBDWi4e8ztmjJtFrLjUccqv92TB+jdDHyX6U1O8hcQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev; dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VK3vLATh; dkim-atps=neutral; spf=pass (client-ip=2001:41d0:1004:224b::68; helo=out-104.mta0.migadu.com; envelope-from=cui.tao@linux.dev; receiver=lists.ozlabs.org) smtp.mailfrom=linux.dev
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: lists.ozlabs.org;
+	dkim=pass (1024-bit key; unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VK3vLATh;
+	dkim-atps=neutral
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.dev (client-ip=2001:41d0:1004:224b::68; helo=out-104.mta0.migadu.com; envelope-from=cui.tao@linux.dev; receiver=lists.ozlabs.org)
+Received: from out-104.mta0.migadu.com (out-104.mta0.migadu.com [IPv6:2001:41d0:1004:224b::68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange secp384r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4k0Kz82QhBz2yRc
-	for <linux-erofs@lists.ozlabs.org>; Thu, 31 Dec 2026 19:36:03 +1100 (AEDT)
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.06894166|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0731938-0.000466109-0.92634;FP=14654834502697223410|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024159255;MF=hudson@cyzhu.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kaHPrP4_1798706153;
-Received: from HUDSONZHU-MC1.tencent.com(mailfrom:hudson@cyzhu.com fp:SMTPD_---.kaHPrP4_1798706153 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Thu, 31 Dec 2026 16:35:54 +0800
-From: ChengyuZhu6 <hudson@cyzhu.com>
-To: linux-erofs@lists.ozlabs.org
-Cc: Gao Xiang <xiang@kernel.org>,
-	Chengyu Zhu <hudsonzhu@tencent.com>,
-	Mikhail Malyshev <mike.malyshev@gmail.com>
-Subject: [PATCH 4/4] erofs-utils: lib: use positional reads for diskbuf fallback
-Date: Thu, 31 Dec 2026 16:35:43 +0800
-Message-ID: <20261231083543.28948-5-hudson@cyzhu.com>
-X-Mailer: git-send-email 2.51.0
-In-Reply-To: <20261231083543.28948-1-hudson@cyzhu.com>
-References: <20261231083543.28948-1-hudson@cyzhu.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4k0MFF72Zsz2ySp
+	for <linux-erofs@lists.ozlabs.org>; Thu, 31 Dec 2026 20:33:19 +1100 (AEDT)
+X-Envelope-To: linux-erofs@lists.ozlabs.org
+DKIM-Signature: a=rsa-sha256; bh=B7CmvsJ4+ujW4tTC8GbbI8wnheQu/0Lmgceafl8hXN4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798709576; v=1; x=1799314376;
+ b=VK3vLAThDROjaP7dK19HGVppbwduQyVv7/v8ng4CwZK1j/pDocycLTkHY0u7fes4eMwqfq4m
+ h0HRdl99LL9riVsm2+XDIWLKK6jdJXK/AHeEAuIEvFWuYK9sKjGBCfeMUGJNU+fzQ6NPvnw/J87
+ 05/pyUY9k51MC+iGo0dD4zBg=
+X-Envelope-To: linux-erofs@lists.ozlabs.org
+Received: by smtp.migadu.com with ESMTPS id 1256188b96d0adcb;
+	Thu, 31 Dec 2026 09:32:56 +0000
+X-Mizu-Trace-ID: 1256188b96d0adcb
+X-Migadu-Flow: FLOW_OUT
+From: Tao Cui <cui.tao@linux.dev>
+To: noiroao@gmail.com
+Cc: chao@kernel.org,
+	cui.tao@linux.dev,
+	dhavale@google.com,
+	guochunhai@vivo.com,
+	hongbohbli@tencent.com,
+	jefflexu@163.com,
+	linux-erofs@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	xiang@kernel.org,
+	zbestahu@gmail.com,
+	Tao Cui <cuitao@kylinos.cn>
+Subject: Re: [PATCH v2] erofs: tell 4-byte extent records by their size
+Date: Thu, 31 Dec 2026 17:32:44 +0800
+Message-ID: <20261231093245.1488336-1-cui.tao@linux.dev>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261231070400.1549757-1-noiroao@gmail.com>
+References: <20261231070400.1549757-1-noiroao@gmail.com>
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -51,98 +73,41 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-21.9 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chengyu Zhu <hudsonzhu@tencent.com>
+On Wed, Dec 31, 2026 at 03:04:00PM +0800, Chih-Chun Tsai wrote:
+> z_erofs_map_blocks_ext() walks 4-byte and 8-byte extent records in the
+> same loop and takes pa == EROFS_NULL_ADDR to mean 8-byte ones.  For
+> 4-byte records, however, pa comes from the disk, so a corrupted image
+> can hold that very value.  ext->pstart_lo is then read from its 4-byte
+> records too, and for a record at the end of a metadata page that field
+> lies in the page after it:
+>
+>   BUG: KASAN: use-after-free in z_erofs_map_blocks_iter (fs/erofs/zmap.c:553 fs/erofs/zmap.c:780)
+>   Read of size 4 by task dd/67
+>   Call Trace:
+>    z_erofs_map_blocks_iter (fs/erofs/zmap.c:553 fs/erofs/zmap.c:780)
+>    z_erofs_pcluster_readmore (fs/erofs/zdata.c:1822)
+>    z_erofs_readahead (fs/erofs/zdata.c:1902)
+>    read_pages (mm/readahead.c:174)
+>    page_cache_ra_unbounded (mm/readahead.c:315)
+>    filemap_read (mm/filemap.c:2874)
+>    erofs_file_read_iter (fs/erofs/data.c:469)
+>
+> Go by the record size instead, as the code above the loop does, and drop
+> the marker, which nothing reads any more.
+>
+> Found with a coverage-guided fuzzer that mounts generated images in a
+> virtual machine.  An AI coding assistant (Claude) traced the cause and
+> wrote the patch and this text.
 
-Compression workers can read the same diskbuf handle while the
-writer copies an incompressible file.  On synchronous Windows
-handles even an offset-based ReadFile updates the file pointer.
-A seek followed by sequential reads can therefore copy data from
-another file.
+Reviewed-by: Tao Cui <cuitao@kylinos.cn>
 
-On native Windows, track the read position for each flat diskbuf
-copy, including the inline tail.  Chunked files bypass this path,
-so read each diskbuf chunk at its known offset.
-
-On Windows 11 with NTFS, unpatched experimental miscopied files
-from the TAR in issue #65 in 2/5 default and 3/8 eight-worker runs.
-With this series, all 87 files matched by SHA-256 on every run,
-including tests with inline data and 4 KiB chunks.
-
-Fixes: f9ceb52fa646 ("erofs-utils: add native Windows support")
-Reported-by: Mikhail Malyshev <mike.malyshev@gmail.com>
-Link: https://github.com/erofs/erofs-utils/issues/65
-Signed-off-by: Chengyu Zhu <hudsonzhu@tencent.com>
----
- lib/blobchunk.c |  7 ++++++-
- lib/inode.c     | 24 ++++++++++++++++++++++++
- 2 files changed, 30 insertions(+), 1 deletion(-)
-
-diff --git a/lib/blobchunk.c b/lib/blobchunk.c
-index b91c599..90eb4f8 100644
---- a/lib/blobchunk.c
-+++ b/lib/blobchunk.c
-@@ -553,7 +553,12 @@ int erofs_blob_write_chunked_file(struct erofs_inode *inode, int fd,
- 		}
- 
- 		len = min_t(u64, inode->i_size - pos, chunksize);
--		ret = erofs_io_read(&vf, chunkdata, len);
-+#if defined(_WIN32) && !defined(__CYGWIN__)
-+		if (inode->datasource == EROFS_INODE_DATA_SOURCE_DISKBUF)
-+			ret = erofs_io_pread(&vf, chunkdata, len, startoff + pos);
-+		else
-+#endif
-+			ret = erofs_io_read(&vf, chunkdata, len);
- 		if (ret < 0)
- 			goto err;
- 		if (ret != len) {
-diff --git a/lib/inode.c b/lib/inode.c
-index 2e4db90..bf088de 100644
---- a/lib/inode.c
-+++ b/lib/inode.c
-@@ -703,6 +703,24 @@ static int erofs_write_unencoded_data(struct erofs_inode *inode,
- 	return 0;
- }
- 
-+#if defined(_WIN32) && !defined(__CYGWIN__)
-+/* A positional read on a synchronous Windows handle moves its file pointer. */
-+static ssize_t erofs_diskbuf_read(struct erofs_vfile *vf, void *buf, size_t len)
-+{
-+	struct erofs_vfile src = { .fd = vf->fd };
-+	ssize_t ret;
-+
-+	ret = erofs_io_pread(&src, buf, len, vf->offset);
-+	if (ret > 0)
-+		vf->offset += ret;
-+	return ret;
-+}
-+
-+static struct erofs_vfops erofs_diskbuf_read_ops = {
-+	.read = erofs_diskbuf_read,
-+};
-+#endif
-+
- static int erofs_write_unencoded_file(const struct erofs_importer *im,
- 				      struct erofs_inode *inode, int fd, u64 fpos)
- {
-@@ -726,6 +744,12 @@ static int erofs_write_unencoded_file(const struct erofs_importer *im,
- 		return erofs_write_unencoded_data(inode, &vf, fpos, true, device_id);
- 	}
- 
-+#if defined(_WIN32) && !defined(__CYGWIN__)
-+	if (inode->datasource == EROFS_INODE_DATA_SOURCE_DISKBUF) {
-+		vf.ops = &erofs_diskbuf_read_ops;
-+		vf.offset = fpos;
-+	}
-+#endif
- 	inode->datalayout = EROFS_INODE_FLAT_INLINE;
- 	/* fallback to all data uncompressed */
- 	return erofs_write_unencoded_data(inode, &vf, fpos,
+Thanks,
+Tao
 
