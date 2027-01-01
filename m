@@ -2,77 +2,45 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED496606A683
-	for <linux-erofs@archiver.kernel.org>; Thu, 31 Dec 2026 20:45:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qEgf5CYc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAADA606A31F
+	for <linux-erofs@archiver.kernel.org>; Fri,  1 Jan 2027 02:21:01 +0000 (UTC)
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4k0f8M5lFqz2xNC;
-	Fri, 01 Jan 2027 07:45:07 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c001::2" arc.chain=microsoft.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798749907;
-	cv=pass; b=OO0CuxWdeZmqZpfH11hx/QfZTYnIziYNn0qdgCe55SP+vYlK2y1Re41hNI03MExkFmeLwtw/S7PExjnVaROzbideIg3kPzlh4YcKCr6jS6OvOvg1cZhdSZBWEaGgVgBTpb5pcM9Ylg2P2qQ3CN+rDqzOOniRLoxBEpLTz3tJHV7A/P/pKUHAC2DJPRzAVC/N78qHdI9Zbq3gGjfoft689dv7LH8ejFsXZOjSS0YpuJwsxwmc4EbrvW+LfOD9bmaHyivwa8bQj98spJR6+3PVDRsN2cOMLf9oXzdE+zZff30UQw0vQj8+hk/ehbOMP25a8irGOwmPpZsjEJiTroTMLA==
-ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798749907; c=relaxed/relaxed;
-	bh=gRn+AgviADdSZ3gNoLtV+abcP1W8E+0Jyw9IcwuuS+I=;
-	h=Message-ID:Date:Subject:To:Cc:References:From:In-Reply-To:
-	 Content-Type:MIME-Version; b=OtGVroT1S2kNn+t11WXDTq9Li3aMjpdF/n1iL5ebHe4k4M1FTaKcvt+PQJdVAIouSbaY7FMbbK2wHQbX5/pzLwAJ1kAjHgLrcsqhYy3DY55rwfp7r+ab6erRD4EIoRTueSidqGDyeBWhRTiYa5JFyWXcPWZmKGrKDZcAlM8QkpVb+e4eJd8WS/qk+7iyI3Nqx1TXhwRYEkgv8pPJ81FrQS4WPQ/Pxu+Lm3OdkByPBACCxifmPMm6Wb06QANfviSpfvrkwX1mBhOC7NBiEZlp+8PjUKsWxSP99Fsl/oAstpTBJ4CLTspZPt/7s3c5f5b44Cv+wKowPHX8uq8iN0GmbA==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com; dkim=pass (2048-bit key; unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qEgf5CYc; dkim-atps=neutral; spf=pass (client-ip=2a01:111:f403:c001::2; helo=sj2pr03cu001.outbound.protection.outlook.com; envelope-from=lkarpinski@nvidia.com; receiver=lists.ozlabs.org) smtp.mailfrom=nvidia.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qEgf5CYc;
-	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=nvidia.com (client-ip=2a01:111:f403:c001::2; helo=sj2pr03cu001.outbound.protection.outlook.com; envelope-from=lkarpinski@nvidia.com; receiver=lists.ozlabs.org)
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazlp170120002.outbound.protection.outlook.com [IPv6:2a01:111:f403:c001::2])
+	by lists.ozlabs.org (Postfix) with ESMTP id 4k0nbw0yQ0z2yR1;
+	Fri, 01 Jan 2027 13:21:00 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=74.125.231.200
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798770060;
+	cv=none; b=iU6qeS+KaY+SraolLfRxoZopXmLpFqtnEIfQnfcMYJefIDdopHxf1qSDrbdidLyZ7ftPMA5963ixIo3r3qj4hgVzOKP5isSFzabRTa9aWsUGEVLn6X+O/oaChSAiOB1XApLDPj6GEs5XFG03aW3iprX50tr6IoBxjjH482pPf/LXkdfhY5g48djhphU7rr4das9g7wudEQezPB35K2bRhfOFcTtE7jNyaC4sodnfdM3i3CzmFXWrX7gdSzpxJC6vocPge/nTBuzXMPUW4GGUCbmngVm0kUN8GN8hT/WAtQYnBDpnPgLoDQUinV1kdI5I7HNZoK7KNtbO7iGKZzk65Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1798770060; c=relaxed/relaxed;
+	bh=kEGz6ZID++xZSpcOz/TNjYMM0VkGHKc7XfkC+78VMqk=;
+	h=MIME-Version:Date:Message-ID:Subject:From:To:Content-Type; b=C6lvQ02EpBUleMl1pCWODsIL3Amn5XOJGTbklA4jlEV+BVdTEhDcv/zYuULUul3zQ/UjoW24KOfeHLfagXH3a0w4OgmSc+Ue4Sr2/EM2R3tVrkVl8xQyqUfZe59UWJwLGIZ2+o/MeIIJYg4Aud4ynwxxl6Bkj9gZZDyrI85Y+QHCTJZqhPKY6ECl4bdGJ2J0qAzyZdSqvwFxUbGxL58qOAixYQl6OUvFriBuBGmFErWhEXQwmGJKSstHNc5lZ5p1fvyvOZ2KWk9K/RXhn6Xsi39vhkfnE0Km8h3wOXoP6PIGJKyK7Jyobj5+BdGQbQfj4fi4RijPpNBzyr7mhOsLvA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com; spf=pass (client-ip=74.125.231.200; helo=mail-oi2-f8.google.com; envelope-from=3gg03awkbankntuf5gg9m5kkd8.bjjbg9pn9m7jio9io.7jh@m3kw2wvrgufz5godrsrytgd7.apphosting.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=m3kw2wvrgufz5godrsrytgd7.apphosting.bounces.google.com
+Authentication-Results: lists.ozlabs.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=m3kw2wvrgufz5godrsrytgd7.apphosting.bounces.google.com (client-ip=74.125.231.200; helo=mail-oi2-f8.google.com; envelope-from=3gg03awkbankntuf5gg9m5kkd8.bjjbg9pn9m7jio9io.7jh@m3kw2wvrgufz5godrsrytgd7.apphosting.bounces.google.com; receiver=lists.ozlabs.org)
+Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4k0f8L4MGjz2ySH
-	for <linux-erofs@lists.ozlabs.org>; Fri, 01 Jan 2027 07:45:05 +1100 (AEDT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ysyGc7UrolsOJpasLH+o4NiRvispT8NluG8OEZSTlI/Vl+gS8ci/XI1udpT3/zXpFUSSujSGUXKnVdY4iyYjyuAwopcd4u3WP7gD0gY4jwcB/JVbjLadO9CIKEdhtK8vDXhWh2XRbXVjotg1K/XUW+84F/G67vTCQmcBSBg5N3XFAz3LASojlvnAdg30uTum4xR+MArBLQ+aBivKEgcBMkbY2RdGam9Mw68aWForzQVfSSSQuBMEO1cOnh+zACKO6ioe4QX9todUe6x4Y4j9A8qBGqEkeyfEFID9r+uuDPO20rWAkZqE0MM0jN4CXTkL5SCJ20M9yctOJvByFygMuA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=gRn+AgviADdSZ3gNoLtV+abcP1W8E+0Jyw9IcwuuS+I=;
- b=eEIkQSV/jd22Tcc0q0E9HgTCzAB3FwoHuyLpWl2TzCzVfQVlkEkx4tN7loDc/f9/P5gKU6heSllxUQLwjwQWIUKLfjByEt6QkrIhVlYmtB3LRk/L/56l008D0tr/IrVyPw748I/ZSVLuva8PY64OwA4JTpyUxLgNQwVfvGFypNyk8lyFqfVT4RMHK+AInVSC1z/AVJ2g2CnC7jqPmSAmt80FaTITWxcLx2mwfNlucrjVA+xX5FrZEHrZRr2kn0m8qgPkI0gVllgQUtyy4qOdcHv0Kn/bkIC/oyWriIjTAjpJDpWbtriJ8vu0XBJWyrmY+LFUy51Fj0zkFAPPQfcIoQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=gRn+AgviADdSZ3gNoLtV+abcP1W8E+0Jyw9IcwuuS+I=;
- b=qEgf5CYcaMSRGflt6hteXovppm+hDNCwcfIE5SE/7XhYDEK31tozoA8kE1z/mlCtqPKlwByDYlOfOjXUG2Stf0F/EQvBgANnj00HPbu0zcP/O8Cl/l2T3U6h3Np91sjN1EzbYgxUB/XIGMNOXb/k8biFwi6hT3rGgVqmrabv36NDc9pP1Urb1Dqm6oghVICmxrOspdpxj/w1SpufCxdJu91qL3jNibeU26vfShJgZ+OrZ/KD2uTVL0g2TEVnADA5Q1qjwYOP++zUnrDdtH1iw+idWjLsg3ncsUyQOIg0vUDmK+CSGPeVkZ0F3IFSXjCoaODEBV/3NCUZr+PXtJNwIA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from PH0PR12MB999112.namprd12.prod.outlook.com
- (2603:10b6:510:38c::12) by MN0PR12MB6223.namprd12.prod.outlook.com
- (2603:10b6:208:3c1::12) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Thu, 31 Dec
- 2026 20:44:47 +0000
-Received: from PH0PR12MB999112.namprd12.prod.outlook.com
- ([fe80::3c97:f642:2ba7:1a5f]) by PH0PR12MB999112.namprd12.prod.outlook.com
- ([fe80::3c97:f642:2ba7:1a5f%5]) with mapi id 15.21.0779.008; Thu, 31 Dec 2026
- 20:44:47 +0000
-Message-ID: <eee92c38-f668-49bb-bbb9-1f0a464382c2@nvidia.com>
-Date: Thu, 31 Dec 2026 15:44:45 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/3] erofs-utils: rebuild: check LZMA and Zstandard
- decoder limits
-To: "wy.xu" <sereno.xu@deepseek.com>, linux-erofs@lists.ozlabs.org
-Cc: jcalmels@nvidia.com
-References: <20261215-compressed_inodes-v3-0-5c161302ad6f@nvidia.com>
- <20261215-compressed_inodes-v3-1-5c161302ad6f@nvidia.com>
- <3e4175b1-6199-4edb-8be2-f179d6c49c36@deepseek.com>
-Content-Language: en-CA
-From: Lucas Karpinski <lkarpinski@nvidia.com>
-In-Reply-To: <3e4175b1-6199-4edb-8be2-f179d6c49c36@deepseek.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: BY1P220CA0046.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:a03:59e::8) To PH0PR12MB999112.namprd12.prod.outlook.com
- (2603:10b6:510:38c::12)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4k0nbt2hT1z2yQJ
+	for <linux-erofs@lists.ozlabs.org>; Fri, 01 Jan 2027 13:20:57 +1100 (AEDT)
+Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-58602f55a18so3284464b6e.0
+        for <linux-erofs@lists.ozlabs.org>; Thu, 31 Dec 2026 18:20:57 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798770050; x=1799374850;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kEGz6ZID++xZSpcOz/TNjYMM0VkGHKc7XfkC+78VMqk=;
+        b=AeoROuTqHgrWY78EeeFgba+yOhtl90tJqpFRAWwPD9AhHH9Ce3ZcvFAeBPhBQH18e+
+         Vb/z4b9qrmQv9XORJPGRySOYHG/s1h638cDOEzjtGJFVdwmSRDHIREJp6b5q+W5mWQqY
+         LbaROltOR9T6Sj2YalMDxDRFzrG11EkMGe5ZbDSK5EfuHYtXZ45KLCO37rg26POG21Q1
+         3pSrUa6pdPY0Xl4UMpM7c/U4ZHhJB3HZA4xFin1dnyh4V+R6Bc3Tgkkf0oAeHv+zmhxY
+         UlYWScmuqasijgM3Y57+ENg92Ncp+2GgOP88l3Q1pi3tz3pUHOpjTXxH3xxSdlvCKIzC
+         S2Tw==
+X-Forwarded-Encrypted: i=1; AL+hErEH+OBaY8KmVwSypp3hWsbs8nYKkPw5Z65r6qUrqaCJ1C1CclmicKs6xM2CIYOIJaQMFcN/34vNxtOpEg==@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uEdfPaVC5R2vrx+YwqwNGVSp/Bad34xYA/KJbVxkhJCLdHjOWtT
+	SWRQoW/hNqTGwy8ziYzZ6HYLrrJkXfZjlHg6Wywt0JtLWLL+JSGefD3lnCVH9h+b2Auut/emuqB
+	ivOmi+33rHLAWURPxcXtU3Qtnyfu4cpRW2ooyBgtA1UOBz9xE2M4UZML/uqI=
 X-Mailing-List: linux-erofs@lists.ozlabs.org
 List-Id: <linux-erofs.lists.ozlabs.org>
 List-Help: <mailto:linux-erofs+help@lists.ozlabs.org>
@@ -84,104 +52,267 @@ List-Subscribe: <mailto:linux-erofs+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH0PR12MB999112:EE_|MN0PR12MB6223:EE_
-X-MS-Office365-Filtering-Correlation-Id: 56553ef7-2d14-4a84-8589-08df677ee8a3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|376014|366016|261223233116899003|22082099003|261028144727099003|18002099003|261102123227099003|10067099003|261026140227099003|261026121527099003|261022115727099003|261021121427099003|261022075727099003|261022105027099003|6133799003|11063799006|56012099006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	cY/OGSCPw1z6xs0iwPDivDyLqywEGqkFtrhgjTN3Rzrj+LBjoDRb2hO0MoY1k53ctx817eOin+up2Z8O5rG+pcW1V1OWsdI5WAZ8HZhDizGxgTBPMLJoVAtu4OqfDFcDmPYFTZeFy5piCpKJyu6Vz3H+r1+kQMxK2s8dACD8JEZxEBcRNN1yOLSW1tpFBausYTJERoWlPzDNpO/9NjfE54JC69BGQMhgzgq2c5+PTsgPVcButoGOxvN34ZlUWnO7WA+tn3yo48ggb2fSjaZCdOa+kamS9qcCCYP08tSEi5+YMKJZCovgn25r0JH0IIMgf1Yqwkff8pSrd5cnvAAUJe4PMumPkQZLKCtYycDzoWpDBugYX7GZcWoqQV8XC0JYSeX64VyrCTEF1yPfE7jocCfUf/twZ21cAX2MVxiWVh/jDHIGD6Z4TSEC05OzrOtxZOmz6JB4RG1AO4NxVBybigHhhMwR/bxJ9TvT+epn9Br2wjAf9qksqntLzfAL+saxtEtwcBl29IOqzxN9Saqkh8Vnzb4NXIdoNzofq5f6rc4gZX5lAd0XoUoZR9qi7Zv+Rh5kjeBpFdqQCxfPNQYISPDXILlor77PV9vWEEB74nRinp7KWqeM/jkxij/OQIrY5gzd21cEElI9ycpOHIIXDAe07nydVAp9aNd29LyfyaM=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH0PR12MB999112.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(376014)(366016)(261223233116899003)(22082099003)(261028144727099003)(18002099003)(261102123227099003)(10067099003)(261026140227099003)(261026121527099003)(261022115727099003)(261021121427099003)(261022075727099003)(261022105027099003)(6133799003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?RlFKc1ZSaWFuYjBvQ0JvUFRIUjFpeisvcnIzNGwzdnJsNzdCcnRJb0ZpdTg1?=
- =?utf-8?B?SG5ERjliOVhMVlBXWFVBcVEzSm9ieFdXS2ZyZHdJTm1aZmxXQkxQNFMzbE5r?=
- =?utf-8?B?R0IxNHo2c2FJa0J6bDhpNmJkWTEwdmdPbzV0UWRoZ1Q1SWdGSkdnY05SMUNj?=
- =?utf-8?B?R3c5dkVqZ2taaTlSbk5MUVRzZ3JFdTJhSnlHbW5IRFFXK2thVUdkckh5VlVx?=
- =?utf-8?B?eTJXTzJZK0x3RG9uWUlKV2lKL3BaK1h5V1dzbTRkMjdiRXBqZGluSG1yeWRn?=
- =?utf-8?B?L1djbEdJNi9oRkVzMlpwTkZzd2NzanZLcHR4Vkx0c2N3bzdna3RZcVN4WUJH?=
- =?utf-8?B?ejYyUWVJalE2d1c2TDY0T2FLRldySzVjLzFVSytub3NkRDA1azVhVTFrd1RL?=
- =?utf-8?B?eXRaemtpbGpHeEhiTnVNTm5TVUJIcVdBdjFFTjZWWCtQUUtRNi9oaDVCZkFY?=
- =?utf-8?B?c2RiVDhSa1dBYmRtSE5laHh0UmxKZ2ExbXB5YVpMeGpRVVM1UXpPVHdNVnJq?=
- =?utf-8?B?Rzh1bGxOcHlPa1drcUZWWExOY1RQL0Q5emtmWXZjOHljck1kTWZHZVZkdTd6?=
- =?utf-8?B?KzNZOVJnSzhzQzJzQ2xqbSt5ZFQyTUtCSDNZSTRWUTZ3ZnRteU9UR1pzUDFt?=
- =?utf-8?B?WUlIdW5Nc2pHMmMzSnpLRjh0Tll3RXVWMUZydmNqTHFmZjJoWVNkdGFyclNW?=
- =?utf-8?B?Unc4N3krK2dSV0IxVGFBUHh1bUY5OU1qTnhxMGRtM09GTUloK1g5ejhCVU5I?=
- =?utf-8?B?WXYwalZWMjdyNjVxcDZYWHZnamhBQnk4TWhVNzZKSDdOQjE5SEpyamtPb1Fh?=
- =?utf-8?B?N3paeHhkQXBJREhwVkJjTDVFTlBlZHdBUmNmdmVqc3F1SlkvRUJjOVJkQXlV?=
- =?utf-8?B?ZHJOaHRYNThkUG54Zjg0QkhiZW8zQzRuQ1I3c0tCelJ0TkFWMm5HZEpPYkZG?=
- =?utf-8?B?NmY0REVzKzJ6R0N4c3JnNmwzUzNodWEvZ1FkRGR0emY1SUtCZVhKMUcybnIy?=
- =?utf-8?B?b2JNSDk2ZGpLd0dOR0JNUStmT0xmMURlYXJ3djRnQzJ5TUU3bkp3VEVRaG5p?=
- =?utf-8?B?MmJtdzd4U2RiSWxsWnpRRndXTUxQMjVxR2tHNFFUVjZqYXd2S05ZdHRPcmll?=
- =?utf-8?B?bUtDK0M5UGRVN2h6Z2hyZ3JOWlo2YkZRTmVhSzl1elJKbkVNYnZHeTRGd3Vq?=
- =?utf-8?B?RHF5Z0xiWUVUeGRGa1VRQmM2TGVKV2EyODc5eE1PaVdkMldLazdoK3BXUG5z?=
- =?utf-8?B?UGRuY1BoL3U5dzhDTWFxN1hiMkczMnhUUFVhL2tpaVlNL1NFSUZVKzYvbzRz?=
- =?utf-8?B?SWZCK3RBVVgzU3E4WmdXN0ZCQ2YzN01ia21PbjlQbjhFQjJwNk5qZ0lkcWpG?=
- =?utf-8?B?RFR5bks4dmRsTzhIVWtYSjhnVGFlakJSTERqelFMU0R2NWsyOGUzNDQ5R0JN?=
- =?utf-8?B?ekprQ2NRb1NBR3k3aERkcEpodjg3RVNkNmdHdDFFM2VWdWU5OUticGdCSk9K?=
- =?utf-8?B?Nmx0amhXMVhmbDMvdG1IYWRlSzk2MHBpU2NYdkxnL1FVNkRFbjBoZmFyQ1Zo?=
- =?utf-8?B?VFNHZjhCdFZjWVhFWkFYWEZURDNsK1hnYTJKQkZjMXIzdndzSzlyOHJsRHhL?=
- =?utf-8?B?QW9WVGE4MkhvLzJTZmZyNGxuWDAvUG1BK01OSXNPc0daSGZIWGw0UEpCbU1v?=
- =?utf-8?B?alBDUGJhTWNwTGp0Y3YxNTlkb0wxY3hneWNxS1Qxc0psK1NKeS94T1RYSm1a?=
- =?utf-8?B?eFhoRWUwWFhveG9VN0x3OE9EL0J5RWJTdGtuODJ0NXh5NHFRRTI3UlZJSkFW?=
- =?utf-8?B?akRIb0UrMTQ5Qk5ZTVQ0bXNuYTYxYTNrUlBIUno0dk43OEhaT1gydTZDQnc2?=
- =?utf-8?B?MmRxVHVua29aTnhwVWlweTZNQnIyZC9QUGI0SXZMbFEwTU1DcVBBbDJQZVN3?=
- =?utf-8?B?em5KUlhTb1BiQ29PVUdTSWkwZGV2aDVUREsyS3RtTXhvdjAvK3R6THdPVFhm?=
- =?utf-8?B?WXZnK2ZSSmRQS2VJUzJ5REtDY2RpdDJQSFBLMVdnZVhLOVFlRHR0WEowTEpW?=
- =?utf-8?B?S2R5OVNsc2FQemdjcW1hZ0pWL0xEenFuaE14MHo5VUJLQWtNQzVtS0NmUUlh?=
- =?utf-8?B?aGpzbGZqdXBuaFJmQjlraWY4NkZwakpBN083akhEWFdhZW53WkN5SHRLQUNr?=
- =?utf-8?B?MFNSS3BWOUg0OXd5Z2MwUGFGQmZGSWwrVHF4c09KTXkvbDFsUi9ZMXUzb2Qy?=
- =?utf-8?B?VjhyZ24zWmg1VnNMUFRuWGYxUnI0S2ZxRS9vZ0lTZVFMT2VHMmsvbHRHWjlj?=
- =?utf-8?B?cHFmRkx0QkN6VW5wYkdvbi9GYlBJZS9rRHVoekJpOVBTVk5GSmhYUT09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 56553ef7-2d14-4a84-8589-08df677ee8a3
-X-MS-Exchange-CrossTenant-AuthSource: PH0PR12MB999112.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 20:44:47.7463
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: QBVN9ySYJcYVooTCaOSRC0kS8ahJlTT0DgES8oaNcNht7dZTiDnRur6qXkol3aibhkXoWSS+9rCzy7v6eiZ51Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB6223
-X-Spam-Status: No, score=-13.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Received: by 2002:a05:6808:1a25:b0:595:972d:4f3 with SMTP id
+ 5614622812f47-595972d0c92mr9696380b6e.1.1798770050470; Thu, 31 Dec 2026
+ 18:20:50 -0800 (PST)
+Date: Thu, 31 Dec 2026 18:20:50 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b370d82.c414113d.21e78.1374.GAE@google.com>
+Subject: [syzbot] [erofs?] memory leak in prepare_creds (8)
+From: syzbot <syzbot+77e62b4a65499623a9e7@syzkaller.appspotmail.com>
+To: brauner@kernel.org, chao@kernel.org, gscrivan@redhat.com, jack@suse.cz, 
+	linux-erofs@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, paul@paul-moore.com, sergeh@kernel.org, 
+	syzkaller-bugs@googlegroups.com, xiang@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,FROM_LOCAL_HEX,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-28 12:48 a.m., wy.xu wrote:
-> Hi, 
-> 
-> On 12/16/26 4:34 AM, Lucas Karpinski wrote:
->> Keep each image's advertised LZMA dictionary size and Zstandard window
->> size in its compression configuration. Reject blob-index references
->> when the destination advertises a smaller limit than the source.
->>
->> On incremental builds, retain the existing limits and reject encoder
->> settings that would exceed them.
->>
->> Signed-off-by: Lucas Karpinski <lkarpinski@nvidia.com>
-> 
-> 
-> AI agent reports this issue seems sensible when reviewing:
-> 
-> 1. DEFLATE window size compatibility
-> Should we also check the DEFLATE window size? Rebuilding an image
-> created with-zdeflate,dictsize=32768 using -zdeflate,dictsize=4096
-> succeeds, but the copied compressed data may require a larger window
-> than advertised by the destination image. 
-> 
-> 
-> Thanks
+Hello,
 
-Hi Wenyuan,
+syzbot found the following issue on:
 
-I'll address that, this is an issue in blob-index builds as well.
+HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=15300383580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=4f1796844377b032
+dashboard link: https://syzkaller.appspot.com/bug?extid=77e62b4a65499623a9e7
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=14dae5e9580000
 
-Thanks
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/a022563ec3e0/disk-a79543c1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/affe5d663df0/vmlinux-a79543c1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/92b6b7fcc5d5/bzImage-a79543c1.xz
+
+The issue was bisected by AI to:
+
+commit 058884d234889bac5f71f77bc317adf7868a0f6d
+Author: Giuseppe Scrivano <gscrivan@redhat.com>
+Date:   Tue Aug 4 05:58:42 2026 +0000
+
+    erofs: accept source file descriptor via fsconfig
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=c824acfa-5c33-41ab-8205-a3d05a0a9913
+
+AI-generated root cause summary:
+In `fs/erofs/super.c`, `erofs_fc_parse_source()` accepts `FSCONFIG_SET_FD`
+(`fs_value_is_file`) for the `"source"` mount parameter and unconditionally
+steals the `struct file` reference into `sbi->dif0.file` without checking
+`CONFIG_EROFS_FS_BACKED_BY_FILE` or validating the file (e.g., via
+`file_check_backing()` or rejecting pseudo-filesystem / `[fscontext]` files),
+deferring those checks until `erofs_fc_get_tree()`. When a caller sets an erofs
+`fs_context`'s `"source"` fd to its own `[fscontext]` fd (or forms a cycle
+between two `[fscontext]` fds), a permanent reference cycle is created:
+`file->private_data` -> `fs_context->s_fs_info` -> `erofs_sb_info->dif0.file` ->
+`file`. Because closing the fd never drops `file->f_count` to zero,
+`fscontext_release()` / `put_fs_context()` / `erofs_fc_free()` never run,
+permanently leaking the `struct file`, `fs_context`, `erofs_sb_info`,
+`erofs_dev_context`, `fc_log`, `fc->source`, and referenced `cred` / LSM blob /
+namespaces. The `"device"` parameter (`Opt_device`) in `erofs_fc_parse_param()`
+has the same flaw, checking only `FMODE_READ` (which `[fscontext]` satisfies via
+`O_RDWR`) before storing `param->file` in `dif->file`.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=77e62b4a65499623a9e7
+
+AI patch candidate, your feedback is welcome:
+erofs: validate backing files before storing them
+https://lore.kernel.org/all/0ba5f05b-0d78-4e92-b7b6-a31a244d5f84@mail.kernel.org/T/
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+77e62b4a65499623a9e7@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 058884d23488 ("erofs: accept source file descriptor via fsconfig")
+
+2026/12/27 22:37:13 executed programs: 82
+2026/12/27 22:37:19 executed programs: 96
+2026/12/27 22:37:26 executed programs: 110
+2026/12/27 22:37:32 executed programs: 124
+BUG: memory leak
+unreferenced object 0xffff88810354b3c0 (size 184):
+  comm "syz-executor", pid 5799, jiffies 4294941766
+  hex dump (first 32 bytes):
+    02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  backtrace (crc 3ca50189):
+    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
+    slab_post_alloc_hook mm/slub.c:4783 [inline]
+    slab_alloc_node mm/slub.c:5093 [inline]
+    kmem_cache_alloc_noprof+0x2dd/0x3f0 mm/slub.c:5107
+    prepare_creds+0x22/0x570 kernel/cred.c:186
+    copy_creds+0x44/0x290 kernel/cred.c:287
+    copy_process+0xe2a/0x3030 kernel/fork.c:2208
+    kernel_clone+0x101/0x710 kernel/fork.c:2837
+    __do_sys_clone+0x7f/0xb0 kernel/fork.c:2979
+    do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+    do_syscall_64+0xe9/0x540 arch/x86/entry/syscall_64.c:89
+    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+BUG: memory leak
+unreferenced object 0xffff888127218200 (size 32):
+  comm "syz-executor", pid 5799, jiffies 4294941766
+  hex dump (first 32 bytes):
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+    f8 b0 0a 00 81 88 ff ff 00 00 00 00 00 00 00 00  ................
+  backtrace (crc 3ed76659):
+    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
+    slab_post_alloc_hook mm/slub.c:4783 [inline]
+    slab_alloc_node mm/slub.c:5093 [inline]
+    __do_kmalloc_node mm/slub.c:5600 [inline]
+    __kmalloc_noprof+0x352/0x520 mm/slub.c:5626
+    _kmalloc_noprof include/linux/slab.h:988 [inline]
+    _kzalloc_noprof include/linux/slab.h:1305 [inline]
+    lsm_blob_alloc+0x4d/0x80 security/security.c:219
+    lsm_cred_alloc security/security.c:236 [inline]
+    security_prepare_creds+0x2d/0x290 security/security.c:2921
+    prepare_creds+0x317/0x570 kernel/cred.c:216
+    copy_creds+0x44/0x290 kernel/cred.c:287
+    copy_process+0xe2a/0x3030 kernel/fork.c:2208
+    kernel_clone+0x101/0x710 kernel/fork.c:2837
+    __do_sys_clone+0x7f/0xb0 kernel/fork.c:2979
+    do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+    do_syscall_64+0xe9/0x540 arch/x86/entry/syscall_64.c:89
+    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+BUG: memory leak
+unreferenced object 0xffff888128df3b40 (size 192):
+  comm "syz.0.17", pid 5986, jiffies 4294941767
+  hex dump (first 32 bytes):
+    80 4a bf 85 ff ff ff ff 00 00 00 00 00 00 00 00  .J..............
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  backtrace (crc 141bad35):
+    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
+    slab_post_alloc_hook mm/slub.c:4783 [inline]
+    slab_alloc_node mm/slub.c:5093 [inline]
+    __kmalloc_cache_noprof+0x2e1/0x3f0 mm/slub.c:5746
+    _kmalloc_noprof include/linux/slab.h:984 [inline]
+    _kzalloc_noprof include/linux/slab.h:1305 [inline]
+    alloc_fs_context+0x38/0x4a0 fs/fs_context.c:267
+    __do_sys_fsopen fs/fsopen.c:145 [inline]
+    __se_sys_fsopen fs/fsopen.c:121 [inline]
+    __x64_sys_fsopen+0xe1/0x200 fs/fsopen.c:121
+    do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+    do_syscall_64+0xe9/0x540 arch/x86/entry/syscall_64.c:89
+    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+BUG: memory leak
+unreferenced object 0xffff888129fcdc00 (size 512):
+  comm "syz.0.17", pid 5986, jiffies 4294941767
+  hex dump (first 32 bytes):
+    80 0a 28 13 81 88 ff ff 00 00 00 00 00 00 00 00  ..(.............
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  backtrace (crc f161a594):
+    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
+    slab_post_alloc_hook mm/slub.c:4783 [inline]
+    slab_alloc_node mm/slub.c:5093 [inline]
+    __kmalloc_cache_noprof+0x2e1/0x3f0 mm/slub.c:5746
+    _kmalloc_noprof include/linux/slab.h:984 [inline]
+    _kzalloc_noprof include/linux/slab.h:1305 [inline]
+    erofs_init_fs_context+0x26/0x120 fs/erofs/super.c:1005
+    alloc_fs_context+0x1c4/0x4a0 fs/fs_context.c:295
+    __do_sys_fsopen fs/fsopen.c:145 [inline]
+    __se_sys_fsopen fs/fsopen.c:121 [inline]
+    __x64_sys_fsopen+0xe1/0x200 fs/fsopen.c:121
+    do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+    do_syscall_64+0xe9/0x540 arch/x86/entry/syscall_64.c:89
+    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+BUG: memory leak
+unreferenced object 0xffff88812a576980 (size 64):
+  comm "syz.0.17", pid 5986, jiffies 4294941767
+  hex dump (first 32 bytes):
+    00 00 00 00 04 00 00 01 00 00 00 00 00 00 00 00  ................
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  backtrace (crc 8506e4da):
+    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
+    slab_post_alloc_hook mm/slub.c:4783 [inline]
+    slab_alloc_node mm/slub.c:5093 [inline]
+    __kmalloc_cache_noprof+0x2e1/0x3f0 mm/slub.c:5746
+    _kmalloc_noprof include/linux/slab.h:984 [inline]
+    _kzalloc_noprof include/linux/slab.h:1305 [inline]
+    erofs_init_fs_context+0x4d/0x120 fs/erofs/super.c:1009
+    alloc_fs_context+0x1c4/0x4a0 fs/fs_context.c:295
+    __do_sys_fsopen fs/fsopen.c:145 [inline]
+    __se_sys_fsopen fs/fsopen.c:121 [inline]
+    __x64_sys_fsopen+0xe1/0x200 fs/fsopen.c:121
+    do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+    do_syscall_64+0xe9/0x540 arch/x86/entry/syscall_64.c:89
+    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+BUG: memory leak
+unreferenced object 0xffff88812a4918a0 (size 96):
+  comm "syz.0.17", pid 5986, jiffies 4294941767
+  hex dump (first 32 bytes):
+    01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  backtrace (crc df068dc2):
+    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
+    slab_post_alloc_hook mm/slub.c:4783 [inline]
+    slab_alloc_node mm/slub.c:5093 [inline]
+    __kmalloc_cache_noprof+0x2e1/0x3f0 mm/slub.c:5746
+    _kmalloc_noprof include/linux/slab.h:984 [inline]
+    _kzalloc_noprof include/linux/slab.h:1305 [inline]
+    fscontext_alloc_log fs/fsopen.c:106 [inline]
+    __do_sys_fsopen fs/fsopen.c:152 [inline]
+    __se_sys_fsopen fs/fsopen.c:121 [inline]
+    __x64_sys_fsopen+0x12a/0x200 fs/fsopen.c:121
+    do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+    do_syscall_64+0xe9/0x540 arch/x86/entry/syscall_64.c:89
+    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+BUG: memory leak
+unreferenced object 0xffff888113280a80 (size 176):
+  comm "syz.0.17", pid 5986, jiffies 4294941767
+  hex dump (first 32 bytes):
+    00 00 00 00 03 00 0a 02 e0 60 a8 85 ff ff ff ff  .........`......
+    80 4c 4c 00 81 88 ff ff 40 3b df 28 81 88 ff ff  .LL.....@;.(....
+  backtrace (crc 5ff20c1c):
+    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
+    slab_post_alloc_hook mm/slub.c:4783 [inline]
+    slab_alloc_node mm/slub.c:5093 [inline]
+    kmem_cache_alloc_noprof+0x2dd/0x3f0 mm/slub.c:5107
+    alloc_empty_file+0x57/0x180 fs/file_table.c:262
+    alloc_file fs/file_table.c:396 [inline]
+    alloc_file_pseudo+0xd3/0x180 fs/file_table.c:427
+    __anon_inode_getfile+0xce/0x190 fs/anon_inodes.c:164
+    __anon_inode_getfd fs/anon_inodes.c:281 [inline]
+    anon_inode_getfd+0x68/0xc0 fs/anon_inodes.c:305
+    fscontext_create_fd fs/fsopen.c:97 [inline]
+    __do_sys_fsopen fs/fsopen.c:156 [inline]
+    __se_sys_fsopen fs/fsopen.c:121 [inline]
+    __x64_sys_fsopen+0x170/0x200 fs/fsopen.c:121
+    do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+    do_syscall_64+0xe9/0x540 arch/x86/entry/syscall_64.c:89
+    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+connection error: failed to recv *flatrpc.ExecutorMessageRawT: read tcp 127.0.0.1:45543->127.0.0.1:45556: read: connection reset by peer
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
 
